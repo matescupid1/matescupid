@@ -28,6 +28,7 @@ from skills import BUILTIN_TASKS, all_skills
 
 DEFAULT_STEPS = {"stand": 1_500_000, "walk": 25_000_000, "getup": 20_000_000}
 MOTION_STEPS = 2_000_000
+TRAVEL_STEPS = 10_000_000      # moving skills (run, walk styles) need longer
 ORDER_FIRST = ["stand"]
 ORDER_LAST = ["walk", "getup"]
 
@@ -72,6 +73,8 @@ def train_skill(skill, steps, envs, retrain):
         init = os.path.join(folder, "latest")
     elif not retrain and os.path.exists(os.path.join(folder, "final.zip")):
         init = os.path.join(folder, "final")
+    elif skill not in BUILTIN_TASKS and all_skills()[skill].get("cmd") and learned("walk"):
+        init = os.path.join("runs", "walk", "final")           # moving skill: start from walking
     elif skill != "stand" and skill != "getup" and learned("stand"):
         init = os.path.join("runs", "stand", "final")          # transfer balance
 
@@ -144,7 +147,7 @@ def main():
         if name not in sk:
             sys.exit(f"Unknown skill '{name}'. Run  python learn.py --list")
     for name in todo:
-        steps = args.steps or DEFAULT_STEPS.get(name, MOTION_STEPS)
+        steps = args.steps or DEFAULT_STEPS.get(name, TRAVEL_STEPS if sk[name].get("cmd") else MOTION_STEPS)
         if not train_skill(name, steps, args.envs, args.retrain):
             break
 

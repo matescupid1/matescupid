@@ -1,0 +1,546 @@
+{
+ "desc": "run like a person (CMU mocap 09_01)",
+ "loop": true,
+ "interp": "linear",
+ "cmd": [
+  0.22,
+  0.0,
+  0.0
+ ],
+ "source": "cmu_09_01_run.bvh",
+ "scale": 0.5,
+ "keys": [
+  {
+   "t": 0.0,
+   "pose": {
+    "L_hip_pitch": 0.1094,
+    "L_knee": 0.2272,
+    "L_ankle_pitch": -0.455,
+    "L_hip_roll": -0.0224,
+    "L_ankle_roll": 0.0224,
+    "R_hip_pitch": -0.3409,
+    "R_knee": 0.7924,
+    "R_ankle_pitch": -0.3359,
+    "R_hip_roll": -0.0709,
+    "R_ankle_roll": 0.0709,
+    "L_shoulder_pitch": -0.0337,
+    "L_shoulder_roll": 0.0,
+    "R_shoulder_pitch": 0.7162,
+    "R_shoulder_roll": -0.0
+   }
+  },
+  {
+   "t": 0.0198,
+   "pose": {
+    "L_hip_pitch": 0.1825,
+    "L_knee": 0.1461,
+    "L_ankle_pitch": -0.3741,
+    "L_hip_roll": -0.0144,
+    "L_ankle_roll": 0.0144,
+    "R_hip_pitch": -0.3538,
+    "R_knee": 0.6788,
+    "R_ankle_pitch": -0.2876,
+    "R_hip_roll": -0.048,
+    "R_ankle_roll": 0.048,
+    "L_shoulder_pitch": -0.041,
+    "L_shoulder_roll": 0.0302,
+    "R_shoulder_pitch": 0.7633,
+    "R_shoulder_roll": 0.0
+   }
+  },
+  {
+   "t": 0.0395,
+   "pose": {
+    "L_hip_pitch": 0.2766,
+    "L_knee": 0.0273,
+    "L_ankle_pitch": -0.2821,
+    "L_hip_roll": -0.0124,
+    "L_ankle_roll": 0.0124,
+    "R_hip_pitch": -0.346,
+    "R_knee": 0.5435,
+    "R_ankle_pitch": -0.2327,
+    "R_hip_roll": -0.0279,
+    "R_ankle_roll": 0.0279,
+    "L_shoulder_pitch": -0.0319,
+    "L_shoulder_roll": 0.0764,
+    "R_shoulder_pitch": 0.8082,
+    "R_shoulder_roll": 0.0
+   }
+  },
+  {
+   "t": 0.0593,
+   "pose": {
+    "L_hip_pitch": 0.309,
+    "L_knee": 0.0354,
+    "L_ankle_pitch": -0.3298,
+    "L_hip_roll": -0.0169,
+    "L_ankle_roll": 0.0169,
+    "R_hip_pitch": -0.3203,
+    "R_knee": 0.3987,
+    "R_ankle_pitch": -0.1748,
+    "R_hip_roll": -0.0155,
+    "R_ankle_roll": 0.0155,
+    "L_shoulder_pitch": -0.0046,
+    "L_shoulder_roll": 0.1143,
+    "R_shoulder_pitch": 0.83,
+    "R_shoulder_roll": 0.0
+   }
+  },
+  {
+   "t": 0.0791,
+   "pose": {
+    "L_hip_pitch": 0.2793,
+    "L_knee": 0.1712,
+    "L_ankle_pitch": -0.4006,
+    "L_hip_roll": -0.0295,
+    "L_ankle_roll": 0.0295,
+    "R_hip_pitch": -0.2892,
+    "R_knee": 0.2784,
+    "R_ankle_pitch": -0.1334,
+    "R_hip_roll": -0.0064,
+    "R_ankle_roll": 0.0064,
+    "L_shoulder_pitch": 0.0509,
+    "L_shoulder_roll": 0.1401,
+    "R_shoulder_pitch": 0.8272,
+    "R_shoulder_roll": 0.0
+   }
+  },
+  {
+   "t": 0.0988,
+   "pose": {
+    "L_hip_pitch": 0.2335,
+    "L_knee": 0.3242,
+    "L_ankle_pitch": -0.4459,
+    "L_hip_roll": -0.039,
+    "L_ankle_roll": 0.039,
+    "R_hip_pitch": -0.2587,
+    "R_knee": 0.2089,
+    "R_ankle_pitch": -0.1212,
+    "R_hip_roll": 0.0025,
+    "R_ankle_roll": -0.0025,
+    "L_shoulder_pitch": 0.1364,
+    "L_shoulder_roll": 0.1476,
+    "R_shoulder_pitch": 0.797,
+    "R_shoulder_roll": 0.0
+   }
+  },
+  {
+   "t": 0.1186,
+   "pose": {
+    "L_hip_pitch": 0.18,
+    "L_knee": 0.4846,
+    "L_ankle_pitch": -0.4872,
+    "L_hip_roll": -0.04,
+    "L_ankle_roll": 0.04,
+    "R_hip_pitch": -0.2243,
+    "R_knee": 0.1798,
+    "R_ankle_pitch": -0.1091,
+    "R_hip_roll": 0.0098,
+    "R_ankle_roll": -0.0098,
+    "L_shoulder_pitch": 0.2309,
+    "L_shoulder_roll": 0.1429,
+    "R_shoulder_pitch": 0.7509,
+    "R_shoulder_roll": 0.0
+   }
+  },
+  {
+   "t": 0.1384,
+   "pose": {
+    "L_hip_pitch": 0.118,
+    "L_knee": 0.6427,
+    "L_ankle_pitch": -0.5398,
+    "L_hip_roll": -0.0188,
+    "L_ankle_roll": 0.0188,
+    "R_hip_pitch": -0.2002,
+    "R_knee": 0.2178,
+    "R_ankle_pitch": -0.1533,
+    "R_hip_roll": 0.0184,
+    "R_ankle_roll": -0.0184,
+    "L_shoulder_pitch": 0.3127,
+    "L_shoulder_roll": 0.1298,
+    "R_shoulder_pitch": 0.6835,
+    "R_shoulder_roll": 0.0
+   }
+  },
+  {
+   "t": 0.1581,
+   "pose": {
+    "L_hip_pitch": 0.0508,
+    "L_knee": 0.7954,
+    "L_ankle_pitch": -0.602,
+    "L_hip_roll": 0.0256,
+    "L_ankle_roll": -0.0256,
+    "R_hip_pitch": -0.1987,
+    "R_knee": 0.3127,
+    "R_ankle_pitch": -0.2409,
+    "R_hip_roll": 0.042,
+    "R_ankle_roll": -0.042,
+    "L_shoulder_pitch": 0.4082,
+    "L_shoulder_roll": 0.1056,
+    "R_shoulder_pitch": 0.586,
+    "R_shoulder_roll": 0.0
+   }
+  },
+  {
+   "t": 0.1779,
+   "pose": {
+    "L_hip_pitch": -0.0331,
+    "L_knee": 0.9221,
+    "L_ankle_pitch": -0.6481,
+    "L_hip_roll": 0.0774,
+    "L_ankle_roll": -0.0774,
+    "R_hip_pitch": -0.1793,
+    "R_knee": 0.3764,
+    "R_ankle_pitch": -0.3102,
+    "R_hip_roll": 0.0539,
+    "R_ankle_roll": -0.0539,
+    "L_shoulder_pitch": 0.518,
+    "L_shoulder_roll": 0.0672,
+    "R_shoulder_pitch": 0.4624,
+    "R_shoulder_roll": 0.0
+   }
+  },
+  {
+   "t": 0.1976,
+   "pose": {
+    "L_hip_pitch": -0.1252,
+    "L_knee": 0.9986,
+    "L_ankle_pitch": -0.6628,
+    "L_hip_roll": 0.1127,
+    "L_ankle_roll": -0.1127,
+    "R_hip_pitch": -0.1286,
+    "R_knee": 0.3829,
+    "R_ankle_pitch": -0.3554,
+    "R_hip_roll": 0.0463,
+    "R_ankle_roll": -0.0463,
+    "L_shoulder_pitch": 0.6149,
+    "L_shoulder_roll": 0.0353,
+    "R_shoulder_pitch": 0.3338,
+    "R_shoulder_roll": 0.0
+   }
+  },
+  {
+   "t": 0.2174,
+   "pose": {
+    "L_hip_pitch": -0.2286,
+    "L_knee": 1.0224,
+    "L_ankle_pitch": -0.6258,
+    "L_hip_roll": 0.1212,
+    "L_ankle_roll": -0.1212,
+    "R_hip_pitch": -0.065,
+    "R_knee": 0.3668,
+    "R_ankle_pitch": -0.3872,
+    "R_hip_roll": 0.0395,
+    "R_ankle_roll": -0.0395,
+    "L_shoulder_pitch": 0.6786,
+    "L_shoulder_roll": 0.0182,
+    "R_shoulder_pitch": 0.2481,
+    "R_shoulder_roll": 0.0
+   }
+  },
+  {
+   "t": 0.2372,
+   "pose": {
+    "L_hip_pitch": -0.2862,
+    "L_knee": 0.9912,
+    "L_ankle_pitch": -0.6166,
+    "L_hip_roll": 0.1257,
+    "L_ankle_roll": -0.1257,
+    "R_hip_pitch": 0.0043,
+    "R_knee": 0.329,
+    "R_ankle_pitch": -0.3891,
+    "R_hip_roll": 0.0299,
+    "R_ankle_roll": -0.0299,
+    "L_shoulder_pitch": 0.7274,
+    "L_shoulder_roll": 0.0,
+    "R_shoulder_pitch": 0.178,
+    "R_shoulder_roll": -0.0221
+   }
+  },
+  {
+   "t": 0.2569,
+   "pose": {
+    "L_hip_pitch": -0.3333,
+    "L_knee": 0.9197,
+    "L_ankle_pitch": -0.5735,
+    "L_hip_roll": 0.1042,
+    "L_ankle_roll": -0.1042,
+    "R_hip_pitch": 0.0825,
+    "R_knee": 0.2744,
+    "R_ankle_pitch": -0.3651,
+    "R_hip_roll": 0.0127,
+    "R_ankle_roll": -0.0127,
+    "L_shoulder_pitch": 0.7698,
+    "L_shoulder_roll": 0.0,
+    "R_shoulder_pitch": 0.1489,
+    "R_shoulder_roll": -0.0355
+   }
+  },
+  {
+   "t": 0.2767,
+   "pose": {
+    "L_hip_pitch": -0.3582,
+    "L_knee": 0.8227,
+    "L_ankle_pitch": -0.5164,
+    "L_hip_roll": 0.063,
+    "L_ankle_roll": -0.063,
+    "R_hip_pitch": 0.1584,
+    "R_knee": 0.2007,
+    "R_ankle_pitch": -0.2961,
+    "R_hip_roll": -0.0002,
+    "R_ankle_roll": 0.0002,
+    "L_shoulder_pitch": 0.8051,
+    "L_shoulder_roll": 0.0,
+    "R_shoulder_pitch": 0.13,
+    "R_shoulder_roll": -0.0566
+   }
+  },
+  {
+   "t": 0.2965,
+   "pose": {
+    "L_hip_pitch": -0.3607,
+    "L_knee": 0.6942,
+    "L_ankle_pitch": -0.4582,
+    "L_hip_roll": 0.0264,
+    "L_ankle_roll": -0.0264,
+    "R_hip_pitch": 0.2607,
+    "R_knee": 0.0674,
+    "R_ankle_pitch": -0.196,
+    "R_hip_roll": -0.0149,
+    "R_ankle_roll": 0.0149,
+    "L_shoulder_pitch": 0.8348,
+    "L_shoulder_roll": 0.0,
+    "R_shoulder_pitch": 0.1366,
+    "R_shoulder_roll": -0.0828
+   }
+  },
+  {
+   "t": 0.3162,
+   "pose": {
+    "L_hip_pitch": -0.3493,
+    "L_knee": 0.5479,
+    "L_ankle_pitch": -0.3853,
+    "L_hip_roll": 0.0048,
+    "L_ankle_roll": -0.0048,
+    "R_hip_pitch": 0.3119,
+    "R_knee": 0.0287,
+    "R_ankle_pitch": -0.1542,
+    "R_hip_roll": -0.0249,
+    "R_ankle_roll": 0.0249,
+    "L_shoulder_pitch": 0.851,
+    "L_shoulder_roll": 0.0,
+    "R_shoulder_pitch": 0.1494,
+    "R_shoulder_roll": -0.1066
+   }
+  },
+  {
+   "t": 0.336,
+   "pose": {
+    "L_hip_pitch": -0.3198,
+    "L_knee": 0.399,
+    "L_ankle_pitch": -0.3194,
+    "L_hip_roll": 0.0015,
+    "L_ankle_roll": -0.0015,
+    "R_hip_pitch": 0.2707,
+    "R_knee": 0.181,
+    "R_ankle_pitch": -0.2375,
+    "R_hip_roll": -0.0081,
+    "R_ankle_roll": 0.0081,
+    "L_shoulder_pitch": 0.8411,
+    "L_shoulder_roll": 0.0,
+    "R_shoulder_pitch": 0.1696,
+    "R_shoulder_roll": -0.1236
+   }
+  },
+  {
+   "t": 0.3558,
+   "pose": {
+    "L_hip_pitch": -0.2867,
+    "L_knee": 0.2819,
+    "L_ankle_pitch": -0.2795,
+    "L_hip_roll": -0.0039,
+    "L_ankle_roll": 0.0039,
+    "R_hip_pitch": 0.2435,
+    "R_knee": 0.3059,
+    "R_ankle_pitch": -0.2993,
+    "R_hip_roll": 0.0071,
+    "R_ankle_roll": -0.0071,
+    "L_shoulder_pitch": 0.7997,
+    "L_shoulder_roll": 0.0,
+    "R_shoulder_pitch": 0.2084,
+    "R_shoulder_roll": -0.1312
+   }
+  },
+  {
+   "t": 0.3755,
+   "pose": {
+    "L_hip_pitch": -0.2548,
+    "L_knee": 0.2223,
+    "L_ankle_pitch": -0.2697,
+    "L_hip_roll": -0.0068,
+    "L_ankle_roll": 0.0068,
+    "R_hip_pitch": 0.1953,
+    "R_knee": 0.4413,
+    "R_ankle_pitch": -0.3413,
+    "R_hip_roll": 0.0152,
+    "R_ankle_roll": -0.0152,
+    "L_shoulder_pitch": 0.7393,
+    "L_shoulder_roll": 0.0,
+    "R_shoulder_pitch": 0.2624,
+    "R_shoulder_roll": -0.1291
+   }
+  },
+  {
+   "t": 0.3953,
+   "pose": {
+    "L_hip_pitch": -0.2286,
+    "L_knee": 0.2185,
+    "L_ankle_pitch": -0.2831,
+    "L_hip_roll": -0.0091,
+    "L_ankle_roll": 0.0091,
+    "R_hip_pitch": 0.1354,
+    "R_knee": 0.5849,
+    "R_ankle_pitch": -0.3844,
+    "R_hip_roll": 0.004,
+    "R_ankle_roll": -0.004,
+    "L_shoulder_pitch": 0.6561,
+    "L_shoulder_roll": 0.0,
+    "R_shoulder_pitch": 0.3038,
+    "R_shoulder_roll": -0.128
+   }
+  },
+  {
+   "t": 0.4151,
+   "pose": {
+    "L_hip_pitch": -0.2186,
+    "L_knee": 0.2998,
+    "L_ankle_pitch": -0.3753,
+    "L_hip_roll": -0.0177,
+    "L_ankle_roll": 0.0177,
+    "R_hip_pitch": 0.0755,
+    "R_knee": 0.7133,
+    "R_ankle_pitch": -0.4317,
+    "R_hip_roll": -0.0181,
+    "R_ankle_roll": 0.0181,
+    "L_shoulder_pitch": 0.5448,
+    "L_shoulder_roll": 0.0,
+    "R_shoulder_pitch": 0.3482,
+    "R_shoulder_roll": -0.11
+   }
+  },
+  {
+   "t": 0.4348,
+   "pose": {
+    "L_hip_pitch": -0.1995,
+    "L_knee": 0.3624,
+    "L_ankle_pitch": -0.4512,
+    "L_hip_roll": -0.0307,
+    "L_ankle_roll": 0.0307,
+    "R_hip_pitch": -0.0035,
+    "R_knee": 0.8328,
+    "R_ankle_pitch": -0.4538,
+    "R_hip_roll": -0.0535,
+    "R_ankle_roll": 0.0535,
+    "L_shoulder_pitch": 0.4036,
+    "L_shoulder_roll": 0.0,
+    "R_shoulder_pitch": 0.4136,
+    "R_shoulder_roll": -0.0747
+   }
+  },
+  {
+   "t": 0.4546,
+   "pose": {
+    "L_hip_pitch": -0.1535,
+    "L_knee": 0.3772,
+    "L_ankle_pitch": -0.5045,
+    "L_hip_roll": -0.0323,
+    "L_ankle_roll": 0.0323,
+    "R_hip_pitch": -0.106,
+    "R_knee": 0.9218,
+    "R_ankle_pitch": -0.4487,
+    "R_hip_roll": -0.0733,
+    "R_ankle_roll": 0.0733,
+    "L_shoulder_pitch": 0.2474,
+    "L_shoulder_roll": 0.0,
+    "R_shoulder_pitch": 0.4927,
+    "R_shoulder_roll": -0.0457
+   }
+  },
+  {
+   "t": 0.4743,
+   "pose": {
+    "L_hip_pitch": -0.0921,
+    "L_knee": 0.3668,
+    "L_ankle_pitch": -0.5366,
+    "L_hip_roll": -0.0326,
+    "L_ankle_roll": 0.0326,
+    "R_hip_pitch": -0.1936,
+    "R_knee": 0.9542,
+    "R_ankle_pitch": -0.4332,
+    "R_hip_roll": -0.0769,
+    "R_ankle_roll": 0.0769,
+    "L_shoulder_pitch": 0.1256,
+    "L_shoulder_roll": 0.0,
+    "R_shoulder_pitch": 0.5587,
+    "R_shoulder_roll": -0.0209
+   }
+  },
+  {
+   "t": 0.4941,
+   "pose": {
+    "L_hip_pitch": -0.0212,
+    "L_knee": 0.3277,
+    "L_ankle_pitch": -0.5367,
+    "L_hip_roll": -0.0348,
+    "L_ankle_roll": 0.0348,
+    "R_hip_pitch": -0.2663,
+    "R_knee": 0.9404,
+    "R_ankle_pitch": -0.4147,
+    "R_hip_roll": -0.0807,
+    "R_ankle_roll": 0.0807,
+    "L_shoulder_pitch": 0.0498,
+    "L_shoulder_roll": 0.0,
+    "R_shoulder_pitch": 0.6137,
+    "R_shoulder_roll": -0.001
+   }
+  },
+  {
+   "t": 0.5139,
+   "pose": {
+    "L_hip_pitch": 0.048,
+    "L_knee": 0.278,
+    "L_ankle_pitch": -0.5096,
+    "L_hip_roll": -0.0313,
+    "L_ankle_roll": 0.0313,
+    "R_hip_pitch": -0.311,
+    "R_knee": 0.8818,
+    "R_ankle_pitch": -0.376,
+    "R_hip_roll": -0.0855,
+    "R_ankle_roll": 0.0855,
+    "L_shoulder_pitch": 0.0013,
+    "L_shoulder_roll": 0.0,
+    "R_shoulder_pitch": 0.6655,
+    "R_shoulder_roll": 0.0
+   }
+  },
+  {
+   "t": 0.5336,
+   "pose": {
+    "L_hip_pitch": 0.1094,
+    "L_knee": 0.2272,
+    "L_ankle_pitch": -0.455,
+    "L_hip_roll": -0.0224,
+    "L_ankle_roll": 0.0224,
+    "R_hip_pitch": -0.3409,
+    "R_knee": 0.7924,
+    "R_ankle_pitch": -0.3359,
+    "R_hip_roll": -0.0709,
+    "R_ankle_roll": 0.0709,
+    "L_shoulder_pitch": -0.0337,
+    "L_shoulder_roll": 0.0,
+    "R_shoulder_pitch": 0.7162,
+    "R_shoulder_roll": -0.0
+   }
+  }
+ ]
+}

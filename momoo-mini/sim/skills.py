@@ -84,6 +84,7 @@ def load_custom():
             spec = json.load(fh)
         out[os.path.splitext(os.path.basename(f))[0]] = dict(
             desc=spec.get("desc", "custom skill"), loop=spec.get("loop", True),
+            interp=spec.get("interp", "smooth"), cmd=spec.get("cmd"),
             keys=[(k["t"], k["pose"]) for k in spec["keys"]])
     return out
 

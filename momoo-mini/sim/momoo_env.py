@@ -73,7 +73,10 @@ class MomooEnv(gym.Env):
                     if j in self.idx:           # joints this build doesn't have are skipped
                         q[self.idx[j]] = v
                 poses.append(np.clip(q, self.jrange[:, 0], self.jrange[:, 1]))
-            self.motion = dict(t=times, q=np.array(poses), T=float(times[-1]), loop=spec.get("loop", True))
+            self.motion = dict(t=times, q=np.array(poses), T=float(times[-1]), loop=spec.get("loop", True),
+                               interp=spec.get("interp", "smooth"), cmd=spec.get("cmd"))
+        # a moving skill (run, imported walk styles...) has a speed target to travel at
+        self.travel = bool(self.motion and self.motion["cmd"])
 
         self.action_scale = 0.9 if task == "getup" else 0.35
         self.sole = [mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_GEOM, f"{s}_sole") for s in "RL"]
@@ -86,7 +89,9 @@ class MomooEnv(gym.Env):
         obs_dim = 3 + 3 + 3 + self.nu * 3 + 2
         self.observation_space = spaces.Box(-np.inf, np.inf, (obs_dim,), np.float32)
         self.action_space = spaces.Box(-1.0, 1.0, (self.nu,), np.float32)
-        if self.motion:
+        if self.motion and self.travel:
+            self.max_steps = 1000
+        elif self.motion:
             reps = 2 if self.motion["loop"] else 1
             self.max_steps = int((self.motion["T"] * reps + 1.0) / CONTROL_DT)
         else:
@@ -103,7 +108,8 @@ class MomooEnv(gym.Env):
         i = int(np.clip(i, 0, len(mt["t"]) - 2))
         t0, t1 = mt["t"][i], mt["t"][i + 1]
         a = 0.0 if t1 <= t0 else (tt - t0) / (t1 - t0)
-        a = 0.5 - 0.5 * np.cos(np.pi * np.clip(a, 0, 1))        # smooth in/out
+        if mt["interp"] != "linear":                             # few keys: ease in/out
+            a = 0.5 - 0.5 * np.cos(np.pi * np.clip(a, 0, 1))
         return mt["q"][i] * (1 - a) + mt["q"][i + 1] * a
 
     def _phase(self):
@@ -154,6 +160,8 @@ class MomooEnv(gym.Env):
         self.m.geom_friction[:, 0] = self._fric0 * self.rng.uniform(0.6, 1.2)
 
     def _sample_cmd(self):
+        if self.travel:
+            return np.array(self.motion["cmd"], dtype=float)
         if self.task != "walk" or self.rng.random() < 0.1:
             return np.zeros(3)
         return np.array([self.rng.uniform(-0.05, 0.12), self.rng.uniform(-0.04, 0.04), self.rng.uniform(-0.4, 0.4)])
@@ -178,6 +186,14 @@ class MomooEnv(gym.Env):
             mujoco.mj_step(self.m, self.d)
         # start motion skills at a random point so every part gets practised
         self.t = float(self.rng.uniform(0, self.motion["T"])) if (self.motion and self.randomize) else 0.0
+        if self.motion and self.travel and self.randomize and self.rng.random() < 0.7:
+            mujoco.mj_resetData(self.m, self.d)                  # start mid-stride, already moving
+            self.d.qpos[self.qadr] = self.reference(self.t)
+            mujoco.mj_kinematics(self.m, self.d)
+            self.d.qpos[2] += 0.001 - min(self.d.geom_xpos[g][2] - self.m.geom_size[g][2] for g in self.sole)
+            self.d.qvel[0] = self.motion["cmd"][0] * self.rng.uniform(0.3, 1.0)
+            self.d.ctrl[:] = self.d.qpos[self.qadr]
+            mujoco.mj_forward(self.m, self.d)
         self.t0 = self.t
         self.steps = 0
         self.cmd = self._sample_cmd()
@@ -230,9 +246,14 @@ class MomooEnv(gym.Env):
         elif self.motion is not None:
             err = q - self.reference(self.t)
             track = float(np.exp(-np.sum(err ** 2) / 0.3))
-            r = (3.0 * track + 0.5 * upright + 0.3
-                 + 0.3 * float(np.sum(contact) == 2)
-                 - 0.5 * float(v[0] ** 2 + v[1] ** 2)
+            if self.travel:     # move like the clip AND travel at its speed
+                lin_err = (v[0] - self.cmd[0]) ** 2 + (v[1] - self.cmd[1]) ** 2
+                move = (2.0 * np.exp(-lin_err / 0.01) + 0.5 * np.exp(-(w[2] - self.cmd[2]) ** 2 / 0.1)
+                        - 0.5 * v[2] ** 2)
+                info["speed"] = float(v[0])
+            else:               # move in place
+                move = 0.3 * float(np.sum(contact) == 2) - 0.5 * float(v[0] ** 2 + v[1] ** 2)
+            r = (3.0 * track + 0.5 * upright + 0.3 + move
                  - 0.05 * float(w[0] ** 2 + w[1] ** 2)
                  - 0.01 * rate - 0.02 * torque_sq - 2e-5 * float(np.sum(qd ** 2)))
             terminated = bool(upright < 0.5 or z < 0.55 * self.stand_h)

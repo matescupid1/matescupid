@@ -21,6 +21,25 @@ It fit-checks every part against every servo, lays the parts flat in `print/`, b
 simulator model `sim/momoo_mini.xml`, and writes `robot_description.json` for the robot (servo
 IDs, directions, limits) and the Hub (limits for moves the brain invents). Retrain after changes.
 
+## Skills from animations (Mixamo, mocap)
+
+Any animation clip can become a skill: Momoo copies the motion onto its own joints and then
+learns in the simulator to do it without falling (and, for runs and walk styles, to travel
+at the clip's speed).
+
+```
+cd sim
+python import_motion.py clips/cmu_09_01_run.bvh run     # BVH (CMU mocap, Mixamo via Blender...)
+python import_motion.py my_mixamo_dance.fbx dance        # FBX needs Blender installed
+python learn.py run                                      # moving skills start from the walk brain
+python watch.py run                                      # watch it learn live
+```
+
+`--scale` (default 0.5) sets how much of the human leg swing to copy. The tempo is adapted to
+Momoo's size and servo speed. The included run comes from the free CMU motion-capture library
+(subject 9, clip 1). Real running (both feet in the air) is beyond SCS0009 servos; Momoo learns
+a fast jog in that style at ~0.2 m/s, about twice its walking speed.
+
 ## How it fits together
 
 ```

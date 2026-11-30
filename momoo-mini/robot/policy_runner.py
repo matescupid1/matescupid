@@ -44,11 +44,14 @@ class Skill:
         i = int(np.clip(np.searchsorted(mt["t"], tt, side="right") - 1, 0, len(mt["t"]) - 2))
         t0, t1 = mt["t"][i], mt["t"][i + 1]
         a = 0.0 if t1 <= t0 else (tt - t0) / (t1 - t0)
-        a = 0.5 - 0.5 * math.cos(math.pi * min(max(a, 0.0), 1.0))
+        if mt.get("interp", "smooth") != "linear":
+            a = 0.5 - 0.5 * math.cos(math.pi * min(max(a, 0.0), 1.0))
         return mt["q"][i] * (1 - a) + mt["q"][i + 1] * a
 
     def step(self, gravity_body, gyro_body, q, qd, cmd=(0.0, 0.0, 0.0)):
         """One 50 Hz control step. Returns joint targets (radians, simulator joint order)."""
+        if self.motion and self.motion.get("cmd"):
+            cmd = self.motion["cmd"]            # moving skill (e.g. run): trained at this speed
         if self.motion:
             ph = 2 * math.pi * (self.t % self.motion["T"]) / self.motion["T"]
         else:

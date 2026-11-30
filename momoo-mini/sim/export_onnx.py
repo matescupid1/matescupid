@@ -68,7 +68,8 @@ def export(skill):
     )
     if skill not in BUILTIN_TASKS:
         mt = env.motion
-        meta["motion"] = dict(t=mt["t"].tolist(), q=mt["q"].tolist(), T=mt["T"], loop=mt["loop"])
+        meta["motion"] = dict(t=mt["t"].tolist(), q=mt["q"].tolist(), T=mt["T"], loop=mt["loop"],
+                              interp=mt["interp"], cmd=mt["cmd"])
     with open(os.path.join(folder, "policy.json"), "w") as f:
         json.dump(meta, f, indent=1)
     # check: ONNX output == trained policy
