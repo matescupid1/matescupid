@@ -11,3 +11,4 @@ momoo-mini/cad/build/
 momoo-mini/sim/runs/_preview*
 momoo-mini/sim/clips/test_*
 momoo-mini/sim/skills/test_*
+momoo-mini/sim/*_eval.mp4
