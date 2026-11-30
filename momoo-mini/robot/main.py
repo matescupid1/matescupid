@@ -37,6 +37,10 @@ class Robot:
         self.current = self.skills.get("stand")
         self.cmd = (0.0, 0.0, 0.0)
         self.action_until = 0.0
+        for sk in self.skills.values():
+            missing = set(sk.joints) - set(config.JOINTS)
+            if missing:
+                print(f"[skills] {sk.name} was trained for joints this robot lacks: {sorted(missing)} - re-export it")
         self.last_heard = time.time()
         self.fallen = False
         if self.current is None:

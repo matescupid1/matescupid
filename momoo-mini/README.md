@@ -1,11 +1,25 @@
 # Momoo Mini
 
-A ~24 cm, 3D-printed walking and talking desk robot that learns like a toddler.
-10 Feetech SCS0009 micro servos, a Raspberry Pi Zero 2 W, a round screen face, and a
-"Hub" program on your laptop that hears, speaks, remembers, develops a personality and
-trains new moves in a physics simulator.
+A ~26 cm, 3D-printed walking and talking desk robot that learns like a toddler: white with
+pink accents, 16 Feetech SCS0009 micro servos (5 per leg incl. sideways ankles, 2 per arm, 2 neck),
+a Raspberry Pi Zero 2 W, a round screen face, and a "Hub" program on your laptop that hears,
+speaks, remembers, develops a personality and trains new moves in a physics simulator.
 
-![Momoo Mini](renders/momoo_mini_design.png)
+![Momoo Mini v2](renders/momoo_mini_v2.png)
+
+## Procedural design
+
+The whole robot is generated from the spec at the top of `cad/momoo_gen.py` (servo type, which
+joints exist, stance, feet, arms, head, colours). One command rebuilds everything consistently:
+
+```
+python make_robot.py                 # default spec
+python make_robot.py my_spec.json    # e.g. {"legs": {"hip_yaw": true, "spacing": 62}}
+```
+
+It fit-checks every part against every servo, lays the parts flat in `print/`, builds the
+simulator model `sim/momoo_mini.xml`, and writes `robot_description.json` for the robot (servo
+IDs, directions, limits) and the Hub (limits for moves the brain invents). Retrain after changes.
 
 ## How it fits together
 
@@ -23,8 +37,8 @@ trains new moves in a physics simulator.
 
 | Folder | What |
 |---|---|
-| `print/` | 13 STL files laid flat for printing (Bambu Lab A1) |
-| `cad/` | Parametric CAD (CadQuery) - change sizes and regenerate |
+| `print/` | 24 STL files laid flat for printing (Bambu Lab A1): white parts + pink accent parts |
+| `cad/` | Procedural generator `momoo_gen.py` (CadQuery) |
 | `sim/` | MuJoCo model + skill learning (`learn.py`, `play.py`, `record.py`, `export_onnx.py`) |
 | `hub/` | Laptop program: hearing, voice, toddler brain, trainer, dashboard |
 | `robot/` | Raspberry Pi program: servos, IMU, face, audio, skill runner, calibration |
@@ -45,7 +59,7 @@ The full step-by-step guide, parts list and wiring are in the project guide page
 
 | Part | State |
 |---|---|
-| CAD | All parts fit-checked against the servo model (no overlaps) |
-| Simulation | Model built from the real parts; stand learned; walking training included |
+| CAD | All 24 parts fit-checked against all 16 servos (no overlaps) |
+| Simulation | Model generated from the design; more push-resistant than v1; stand learned |
 | Hub | Tested offline (brain request/JSON, memory, move queue, dashboard) |
 | Robot code | Written to the parts' datasheets; **not yet tested on real hardware** |

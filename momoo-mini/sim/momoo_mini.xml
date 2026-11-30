@@ -1,4 +1,4 @@
-<mujoco model="momoo_mini">
+<mujoco model="Momoo Mini v2">
   <compiler angle="radian" meshdir="."/>
   <option timestep="0.002" integrator="implicitfast"/>
   <default>
@@ -10,24 +10,41 @@
     <mesh name="R_hip_cross" file="meshes/R_hip_cross.stl" scale="0.001 0.001 0.001"/>
     <mesh name="R_thigh" file="meshes/R_thigh.stl" scale="0.001 0.001 0.001"/>
     <mesh name="R_shin" file="meshes/R_shin.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="R_ankle_cross" file="meshes/R_ankle_cross.stl" scale="0.001 0.001 0.001"/>
     <mesh name="R_foot" file="meshes/R_foot.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="R_sole" file="meshes/R_sole.stl" scale="0.001 0.001 0.001"/>
     <mesh name="L_hip_cross" file="meshes/L_hip_cross.stl" scale="0.001 0.001 0.001"/>
     <mesh name="L_thigh" file="meshes/L_thigh.stl" scale="0.001 0.001 0.001"/>
     <mesh name="L_shin" file="meshes/L_shin.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="L_ankle_cross" file="meshes/L_ankle_cross.stl" scale="0.001 0.001 0.001"/>
     <mesh name="L_foot" file="meshes/L_foot.stl" scale="0.001 0.001 0.001"/>
-    <mesh name="body" file="meshes/body.stl" scale="0.001 0.001 0.001"/>
-    <mesh name="body_lid" file="meshes/body_lid.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="L_sole" file="meshes/L_sole.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="R_upper_arm" file="meshes/R_upper_arm.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="R_hand" file="meshes/R_hand.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="L_upper_arm" file="meshes/L_upper_arm.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="L_hand" file="meshes/L_hand.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="lid" file="meshes/lid.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="heart" file="meshes/heart.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="torso" file="meshes/torso.stl" scale="0.001 0.001 0.001"/>
     <mesh name="neck" file="meshes/neck.stl" scale="0.001 0.001 0.001"/>
     <mesh name="head" file="meshes/head.stl" scale="0.001 0.001 0.001"/>
     <mesh name="head_cap" file="meshes/head_cap.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="face_ring" file="meshes/face_ring.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="ears" file="meshes/ears.stl" scale="0.001 0.001 0.001"/>
     <mesh name="servo_R_hip_roll" file="meshes/servo_R_hip_roll.stl" scale="0.001 0.001 0.001"/>
     <mesh name="servo_R_hip_pitch" file="meshes/servo_R_hip_pitch.stl" scale="0.001 0.001 0.001"/>
     <mesh name="servo_R_knee" file="meshes/servo_R_knee.stl" scale="0.001 0.001 0.001"/>
-    <mesh name="servo_R_ankle" file="meshes/servo_R_ankle.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="servo_R_ankle_pitch" file="meshes/servo_R_ankle_pitch.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="servo_R_ankle_roll" file="meshes/servo_R_ankle_roll.stl" scale="0.001 0.001 0.001"/>
     <mesh name="servo_L_hip_roll" file="meshes/servo_L_hip_roll.stl" scale="0.001 0.001 0.001"/>
     <mesh name="servo_L_hip_pitch" file="meshes/servo_L_hip_pitch.stl" scale="0.001 0.001 0.001"/>
     <mesh name="servo_L_knee" file="meshes/servo_L_knee.stl" scale="0.001 0.001 0.001"/>
-    <mesh name="servo_L_ankle" file="meshes/servo_L_ankle.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="servo_L_ankle_pitch" file="meshes/servo_L_ankle_pitch.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="servo_L_ankle_roll" file="meshes/servo_L_ankle_roll.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="servo_R_shoulder_pitch" file="meshes/servo_R_shoulder_pitch.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="servo_R_shoulder_roll" file="meshes/servo_R_shoulder_roll.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="servo_L_shoulder_pitch" file="meshes/servo_L_shoulder_pitch.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="servo_L_shoulder_roll" file="meshes/servo_L_shoulder_roll.stl" scale="0.001 0.001 0.001"/>
     <mesh name="servo_neck_yaw" file="meshes/servo_neck_yaw.stl" scale="0.001 0.001 0.001"/>
     <mesh name="servo_neck_pitch" file="meshes/servo_neck_pitch.stl" scale="0.001 0.001 0.001"/>
     <texture name="grid" type="2d" builtin="checker" rgb1=".85 .85 .85" rgb2=".75 .75 .75" width="512" height="512"/>
@@ -36,82 +53,123 @@
   <worldbody>
     <light pos="0 -1 2" dir="0 0.5 -1" diffuse="0.8 0.8 0.8"/>
     <geom name="floor" type="plane" size="3 3 0.1" material="grid"/>
-    <body name="torso" pos="-0.01300 0.00000 0.11140">
+    <body name="torso" pos="-0.01300 0.00000 0.13590">
       <freejoint name="root"/>
-      <site name="imu" pos="0.00000 0.00000 0.01010"/>
-      <geom type="mesh" mesh="body" pos="0.01300 -0.00000 -0.11140" mass="0.0340" rgba="0.9 0.5 0.82 1" contype="1" conaffinity="1"/>
-      <geom type="mesh" mesh="body_lid" pos="0.01300 -0.00000 -0.11140" mass="0.0094" rgba="0.9 0.5 0.82 1" contype="1" conaffinity="1"/>
-      <geom type="mesh" mesh="servo_R_hip_roll" pos="0.01300 -0.00000 -0.11140" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
-      <geom type="mesh" mesh="servo_L_hip_roll" pos="0.01300 -0.00000 -0.11140" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
-      <geom type="mesh" mesh="servo_neck_yaw" pos="0.01300 -0.00000 -0.11140" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
-      <geom name="battery_2S_450" type="sphere" size="0.004" pos="0.00700 0.00000 0.01610" mass="0.0280" rgba="0 0 0 0" contype="0" conaffinity="0"/>
-      <geom name="pi_zero_2w" type="sphere" size="0.004" pos="-0.01400 0.00000 0.03410" mass="0.0110" rgba="0 0 0 0" contype="0" conaffinity="0"/>
-      <geom name="boards_ubec_amp" type="sphere" size="0.004" pos="0.01800 0.00000 0.03210" mass="0.0220" rgba="0 0 0 0" contype="0" conaffinity="0"/>
-      <geom name="speaker" type="sphere" size="0.004" pos="0.02900 0.00000 0.02410" mass="0.0060" rgba="0 0 0 0" contype="0" conaffinity="0"/>
-      <body name="neck" pos="0.00900 -0.00000 0.05402">
-        <joint name="neck_yaw" axis="0 0 1" range="-1.4 1.4"/>
-        <geom type="mesh" mesh="neck" pos="0.00400 0.00000 -0.16542" mass="0.0032" rgba="0.9 0.5 0.82 1" contype="1" conaffinity="1"/>
-        <body name="head" pos="0.00000 0.00000 0.03664">
-          <joint name="neck_pitch" axis="0 1 0" range="-0.5 0.5"/>
-          <geom type="mesh" mesh="head" pos="0.00400 0.00000 -0.20206" mass="0.0195" rgba="0.95 0.9 0.93 1" contype="1" conaffinity="1"/>
-          <geom type="mesh" mesh="head_cap" pos="0.00400 0.00000 -0.20206" mass="0.0121" rgba="0.95 0.9 0.93 1" contype="1" conaffinity="1"/>
-          <geom type="mesh" mesh="servo_neck_pitch" pos="0.00400 0.00000 -0.20206" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
-          <geom name="screen_mic" type="sphere" size="0.004" pos="0.02200 0.00000 0.01800" mass="0.0100" rgba="0 0 0 0" contype="0" conaffinity="0"/>
-          <geom type="cylinder" size="0.0163 0.0005" pos="0.02300 0.00000 0.02000" quat="0.7071 0 0.7071 0" rgba="0.05 0.05 0.08 1" contype="0" conaffinity="0" mass="0.0001"/>
-        </body>
-      </body>
-      <body name="R_hip" pos="0.00000 -0.02300 0.00000">
+      <site name="imu" pos="0.00000 0.00000 -0.00410"/>
+      <geom type="mesh" mesh="lid" pos="0.01300 -0.00000 -0.13590" mass="0.0119" rgba="0.95 0.95 0.96 1" contype="1" conaffinity="1"/>
+      <geom type="mesh" mesh="heart" pos="0.01300 -0.00000 -0.13590" mass="0.0004" rgba="0.93 0.42 0.66 1" contype="0" conaffinity="0"/>
+      <geom type="mesh" mesh="torso" pos="0.01300 -0.00000 -0.13590" mass="0.0482" rgba="0.95 0.95 0.96 1" contype="1" conaffinity="1"/>
+      <geom type="mesh" mesh="servo_R_hip_roll" pos="0.01300 -0.00000 -0.13590" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
+      <geom type="mesh" mesh="servo_L_hip_roll" pos="0.01300 -0.00000 -0.13590" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
+      <geom type="mesh" mesh="servo_R_shoulder_pitch" pos="0.01300 -0.00000 -0.13590" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
+      <geom type="mesh" mesh="servo_L_shoulder_pitch" pos="0.01300 -0.00000 -0.13590" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
+      <geom type="mesh" mesh="servo_neck_yaw" pos="0.01300 -0.00000 -0.13590" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
+      <geom name="battery_2S" type="sphere" size="0.004" pos="0.02900 0.00000 0.00690" mass="0.0280" rgba="0 0 0 0" contype="0" conaffinity="0"/>
+      <geom name="pi_zero_2w" type="sphere" size="0.004" pos="-0.01800 0.00000 0.02190" mass="0.0110" rgba="0 0 0 0" contype="0" conaffinity="0"/>
+      <geom name="power_servo_adapter_amp" type="sphere" size="0.004" pos="0.00000 0.00000 0.02990" mass="0.0250" rgba="0 0 0 0" contype="0" conaffinity="0"/>
+      <geom name="imu" type="sphere" size="0.004" pos="0.00000 0.00000 -0.00410" mass="0.0030" rgba="0 0 0 0" contype="0" conaffinity="0"/>
+      <geom name="speaker" type="sphere" size="0.004" pos="0.03200 0.00000 0.02990" mass="0.0060" rgba="0 0 0 0" contype="0" conaffinity="0"/>
+      <geom name="screen" type="sphere" size="0.004" pos="0.03400 0.00000 0.09975" mass="0.0080" rgba="0 0 0 0" contype="0" conaffinity="0"/>
+      <body name="R_hip" pos="0.00000 -0.02900 0.00000">
         <joint name="R_hip_roll" axis="1 0 0" range="-0.35 0.35"/>
-        <geom type="mesh" mesh="R_hip_cross" pos="0.01300 0.02300 -0.11140" mass="0.0049" rgba="0.9 0.5 0.82 1" contype="1" conaffinity="1"/>
+        <geom type="mesh" mesh="R_hip_cross" pos="0.01300 0.02900 -0.13590" mass="0.0046" rgba="0.95 0.95 0.96 1" contype="1" conaffinity="1"/>
         <body name="R_thigh" pos="0.00000 0.00000 -0.03180">
           <joint name="R_hip_pitch" axis="0 1 0" range="-1.4 1.0"/>
-          <geom type="mesh" mesh="R_thigh" pos="0.01300 0.02300 -0.07960" mass="0.0076" rgba="0.9 0.5 0.82 1" contype="1" conaffinity="1"/>
-          <geom type="mesh" mesh="servo_R_hip_pitch" pos="0.01300 0.02300 -0.07960" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
+          <geom type="mesh" mesh="R_thigh" pos="0.01300 0.02900 -0.10410" mass="0.0072" rgba="0.95 0.95 0.96 1" contype="1" conaffinity="1"/>
+          <geom type="mesh" mesh="servo_R_hip_pitch" pos="0.01300 0.02900 -0.10410" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
           <body name="R_shin" pos="0.02600 0.00000 -0.03520">
             <joint name="R_knee" axis="0 1 0" range="-1.2 1.2"/>
-            <geom type="mesh" mesh="R_shin" pos="-0.01300 0.02300 -0.04440" mass="0.0061" rgba="0.9 0.5 0.82 1" contype="1" conaffinity="1"/>
-            <geom type="mesh" mesh="servo_R_knee" pos="-0.01300 0.02300 -0.04440" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
-            <geom type="mesh" mesh="servo_R_ankle" pos="-0.01300 0.02300 -0.04440" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
-            <body name="R_foot" pos="-0.01300 0.00000 -0.02400">
-              <joint name="R_ankle" axis="0 1 0" range="-1.0 1.0"/>
-              <geom type="mesh" mesh="R_foot" pos="0.00000 0.02300 -0.02040" mass="0.0130" rgba="0.9 0.5 0.82 1" contype="0" conaffinity="0"/>
-              <geom name="R_sole" type="box" pos="0.00600 -0.00300 -0.01965" size="0.03100 0.01700 0.00075" mass="0.001" friction="1.0 0.02 0.002" rgba="0.3 0.3 0.3 1"/>
+            <geom type="mesh" mesh="R_shin" pos="-0.01300 0.02900 -0.06890" mass="0.0058" rgba="0.95 0.95 0.96 1" contype="1" conaffinity="1"/>
+            <geom type="mesh" mesh="servo_R_knee" pos="-0.01300 0.02900 -0.06890" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
+            <geom type="mesh" mesh="servo_R_ankle_pitch" pos="-0.01300 0.02900 -0.06890" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
+            <body name="R_ankle" pos="-0.01300 0.00000 -0.02400">
+              <joint name="R_ankle_pitch" axis="0 1 0" range="-1.0 1.0"/>
+              <geom type="mesh" mesh="R_ankle_cross" pos="0.00000 0.02900 -0.04490" mass="0.0046" rgba="0.95 0.95 0.96 1" contype="1" conaffinity="1"/>
+              <body name="R_foot" pos="0.00000 0.00000 -0.03180">
+                <joint name="R_ankle_roll" axis="1 0 0" range="-0.4 0.4"/>
+                <geom type="mesh" mesh="R_foot" pos="0.00000 0.02900 -0.01310" mass="0.0125" rgba="0.95 0.95 0.96 1" contype="1" conaffinity="1"/>
+                <geom type="mesh" mesh="R_sole" pos="0.00000 0.02900 -0.01310" mass="0.0061" rgba="0.93 0.42 0.66 1" contype="0" conaffinity="0"/>
+                <geom type="mesh" mesh="servo_R_ankle_roll" pos="0.00000 0.02900 -0.01310" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
+                <geom name="R_sole" type="box" pos="0.00400 0.00400 -0.01210" size="0.03700 0.02200 0.00100" mass="0.001" friction="1.0 0.02 0.002" rgba="0.93 0.42 0.66 1"/>
+              </body>
             </body>
           </body>
         </body>
       </body>
-      <body name="L_hip" pos="0.00000 0.02300 0.00000">
+      <body name="L_hip" pos="0.00000 0.02900 0.00000">
         <joint name="L_hip_roll" axis="1 0 0" range="-0.35 0.35"/>
-        <geom type="mesh" mesh="L_hip_cross" pos="0.01300 -0.02300 -0.11140" mass="0.0049" rgba="0.9 0.5 0.82 1" contype="1" conaffinity="1"/>
+        <geom type="mesh" mesh="L_hip_cross" pos="0.01300 -0.02900 -0.13590" mass="0.0046" rgba="0.95 0.95 0.96 1" contype="1" conaffinity="1"/>
         <body name="L_thigh" pos="0.00000 0.00000 -0.03180">
           <joint name="L_hip_pitch" axis="0 1 0" range="-1.4 1.0"/>
-          <geom type="mesh" mesh="L_thigh" pos="0.01300 -0.02300 -0.07960" mass="0.0076" rgba="0.9 0.5 0.82 1" contype="1" conaffinity="1"/>
-          <geom type="mesh" mesh="servo_L_hip_pitch" pos="0.01300 -0.02300 -0.07960" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
+          <geom type="mesh" mesh="L_thigh" pos="0.01300 -0.02900 -0.10410" mass="0.0072" rgba="0.95 0.95 0.96 1" contype="1" conaffinity="1"/>
+          <geom type="mesh" mesh="servo_L_hip_pitch" pos="0.01300 -0.02900 -0.10410" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
           <body name="L_shin" pos="0.02600 0.00000 -0.03520">
             <joint name="L_knee" axis="0 1 0" range="-1.2 1.2"/>
-            <geom type="mesh" mesh="L_shin" pos="-0.01300 -0.02300 -0.04440" mass="0.0061" rgba="0.9 0.5 0.82 1" contype="1" conaffinity="1"/>
-            <geom type="mesh" mesh="servo_L_knee" pos="-0.01300 -0.02300 -0.04440" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
-            <geom type="mesh" mesh="servo_L_ankle" pos="-0.01300 -0.02300 -0.04440" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
-            <body name="L_foot" pos="-0.01300 0.00000 -0.02400">
-              <joint name="L_ankle" axis="0 1 0" range="-1.0 1.0"/>
-              <geom type="mesh" mesh="L_foot" pos="0.00000 -0.02300 -0.02040" mass="0.0130" rgba="0.9 0.5 0.82 1" contype="0" conaffinity="0"/>
-              <geom name="L_sole" type="box" pos="0.00600 0.00300 -0.01965" size="0.03100 0.01700 0.00075" mass="0.001" friction="1.0 0.02 0.002" rgba="0.3 0.3 0.3 1"/>
+            <geom type="mesh" mesh="L_shin" pos="-0.01300 -0.02900 -0.06890" mass="0.0058" rgba="0.95 0.95 0.96 1" contype="1" conaffinity="1"/>
+            <geom type="mesh" mesh="servo_L_knee" pos="-0.01300 -0.02900 -0.06890" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
+            <geom type="mesh" mesh="servo_L_ankle_pitch" pos="-0.01300 -0.02900 -0.06890" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
+            <body name="L_ankle" pos="-0.01300 0.00000 -0.02400">
+              <joint name="L_ankle_pitch" axis="0 1 0" range="-1.0 1.0"/>
+              <geom type="mesh" mesh="L_ankle_cross" pos="0.00000 -0.02900 -0.04490" mass="0.0046" rgba="0.95 0.95 0.96 1" contype="1" conaffinity="1"/>
+              <body name="L_foot" pos="0.00000 0.00000 -0.03180">
+                <joint name="L_ankle_roll" axis="1 0 0" range="-0.4 0.4"/>
+                <geom type="mesh" mesh="L_foot" pos="0.00000 -0.02900 -0.01310" mass="0.0125" rgba="0.95 0.95 0.96 1" contype="1" conaffinity="1"/>
+                <geom type="mesh" mesh="L_sole" pos="0.00000 -0.02900 -0.01310" mass="0.0061" rgba="0.93 0.42 0.66 1" contype="0" conaffinity="0"/>
+                <geom type="mesh" mesh="servo_L_ankle_roll" pos="0.00000 -0.02900 -0.01310" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
+                <geom name="L_sole" type="box" pos="0.00400 -0.00400 -0.01210" size="0.03700 0.02200 0.00100" mass="0.001" friction="1.0 0.02 0.002" rgba="0.93 0.42 0.66 1"/>
+              </body>
             </body>
           </body>
+        </body>
+      </body>
+      <body name="R_upper_arm" pos="0.01300 -0.03432 0.03990">
+        <joint name="R_shoulder_pitch" axis="0 1 0" range="-3.0 3.0"/>
+        <geom type="mesh" mesh="R_upper_arm" pos="0.00000 0.03432 -0.17580" mass="0.0037" rgba="0.95 0.95 0.96 1" contype="1" conaffinity="1"/>
+        <geom type="mesh" mesh="servo_R_shoulder_roll" pos="0.00000 0.03432 -0.17580" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
+        <body name="R_hand" pos="0.00000 -0.02793 0.00000">
+          <joint name="R_shoulder_roll" axis="1 0 0" range="-1.6 0.0"/>
+          <geom type="mesh" mesh="R_hand" pos="0.00000 0.06225 -0.17580" mass="0.0077" rgba="0.93 0.42 0.66 1" contype="1" conaffinity="1"/>
+        </body>
+      </body>
+      <body name="L_upper_arm" pos="0.01300 0.03432 0.03990">
+        <joint name="L_shoulder_pitch" axis="0 1 0" range="-3.0 3.0"/>
+        <geom type="mesh" mesh="L_upper_arm" pos="0.00000 -0.03432 -0.17580" mass="0.0037" rgba="0.95 0.95 0.96 1" contype="1" conaffinity="1"/>
+        <geom type="mesh" mesh="servo_L_shoulder_roll" pos="0.00000 -0.03432 -0.17580" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
+        <body name="L_hand" pos="0.00000 0.02793 0.00000">
+          <joint name="L_shoulder_roll" axis="1 0 0" range="0.0 1.6"/>
+          <geom type="mesh" mesh="L_hand" pos="0.00000 -0.06225 -0.17580" mass="0.0077" rgba="0.93 0.42 0.66 1" contype="1" conaffinity="1"/>
+        </body>
+      </body>
+      <body name="neck" pos="0.01300 0.00000 0.04422">
+        <joint name="neck_yaw" axis="0 0 1" range="-1.3 1.3"/>
+        <geom type="mesh" mesh="neck" pos="0.00000 0.00000 -0.18012" mass="0.0030" rgba="0.95 0.95 0.96 1" contype="1" conaffinity="1"/>
+        <body name="head" pos="0.00000 0.00000 0.03653">
+          <joint name="neck_pitch" axis="0 1 0" range="-0.45 0.45"/>
+          <geom type="mesh" mesh="head" pos="0.00000 0.00000 -0.21665" mass="0.0209" rgba="0.95 0.95 0.96 1" contype="1" conaffinity="1"/>
+          <geom type="mesh" mesh="head_cap" pos="0.00000 0.00000 -0.21665" mass="0.0115" rgba="0.95 0.95 0.96 1" contype="1" conaffinity="1"/>
+          <geom type="mesh" mesh="face_ring" pos="0.00000 0.00000 -0.21665" mass="0.0005" rgba="0.93 0.42 0.66 1" contype="0" conaffinity="0"/>
+          <geom type="mesh" mesh="ears" pos="0.00000 0.00000 -0.21665" mass="0.0014" rgba="0.93 0.42 0.66 1" contype="0" conaffinity="0"/>
+          <geom type="mesh" mesh="servo_neck_pitch" pos="0.00000 0.00000 -0.21665" mass="0.0132" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
         </body>
       </body>
     </body>
   </worldbody>
   <actuator>
-    <position name="neck_yaw" joint="neck_yaw" ctrlrange="-3 3"/>
-    <position name="neck_pitch" joint="neck_pitch" ctrlrange="-3 3"/>
-    <position name="R_hip_roll" joint="R_hip_roll" ctrlrange="-3 3"/>
-    <position name="R_hip_pitch" joint="R_hip_pitch" ctrlrange="-3 3"/>
-    <position name="R_knee" joint="R_knee" ctrlrange="-3 3"/>
-    <position name="R_ankle" joint="R_ankle" ctrlrange="-3 3"/>
-    <position name="L_hip_roll" joint="L_hip_roll" ctrlrange="-3 3"/>
-    <position name="L_hip_pitch" joint="L_hip_pitch" ctrlrange="-3 3"/>
-    <position name="L_knee" joint="L_knee" ctrlrange="-3 3"/>
-    <position name="L_ankle" joint="L_ankle" ctrlrange="-3 3"/>
+    <position name="R_hip_roll" joint="R_hip_roll" ctrlrange="-3.1 3.1"/>
+    <position name="R_hip_pitch" joint="R_hip_pitch" ctrlrange="-3.1 3.1"/>
+    <position name="R_knee" joint="R_knee" ctrlrange="-3.1 3.1"/>
+    <position name="R_ankle_pitch" joint="R_ankle_pitch" ctrlrange="-3.1 3.1"/>
+    <position name="R_ankle_roll" joint="R_ankle_roll" ctrlrange="-3.1 3.1"/>
+    <position name="L_hip_roll" joint="L_hip_roll" ctrlrange="-3.1 3.1"/>
+    <position name="L_hip_pitch" joint="L_hip_pitch" ctrlrange="-3.1 3.1"/>
+    <position name="L_knee" joint="L_knee" ctrlrange="-3.1 3.1"/>
+    <position name="L_ankle_pitch" joint="L_ankle_pitch" ctrlrange="-3.1 3.1"/>
+    <position name="L_ankle_roll" joint="L_ankle_roll" ctrlrange="-3.1 3.1"/>
+    <position name="R_shoulder_pitch" joint="R_shoulder_pitch" ctrlrange="-3.1 3.1"/>
+    <position name="R_shoulder_roll" joint="R_shoulder_roll" ctrlrange="-3.1 3.1"/>
+    <position name="L_shoulder_pitch" joint="L_shoulder_pitch" ctrlrange="-3.1 3.1"/>
+    <position name="L_shoulder_roll" joint="L_shoulder_roll" ctrlrange="-3.1 3.1"/>
+    <position name="neck_yaw" joint="neck_yaw" ctrlrange="-3.1 3.1"/>
+    <position name="neck_pitch" joint="neck_pitch" ctrlrange="-3.1 3.1"/>
   </actuator>
 </mujoco>

@@ -27,10 +27,15 @@ def main():
     ap.add_argument("--scan", action="store_true")
     ap.add_argument("--zero", action="store_true")
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--list", action="store_true", help="print the joint -> servo ID table")
     a = ap.parse_args()
+    if a.list:
+        for n, (sid, d) in config.JOINTS.items():
+            print(f"ID {sid:2d}  {n:18s} direction {d:+d}  range {config.JOINT_RANGE[n]}")
+        return
     bus = SCSBus(config.SERVO_PORT, config.SERVO_BAUD)
     if a.set_id:
-        found = [i for i in range(1, 20) if bus.ping(i)]
+        found = [i for i in range(1, 30) if bus.ping(i)]
         if len(found) != 1:
             raise SystemExit(f"Connect exactly one servo (found {found}).")
         bus.set_id(found[0], a.set_id)

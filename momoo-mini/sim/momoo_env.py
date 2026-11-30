@@ -70,7 +70,8 @@ class MomooEnv(gym.Env):
             for _, pose in spec["keys"]:
                 q = self.default.copy()
                 for j, v in pose.items():
-                    q[self.idx[j]] = v
+                    if j in self.idx:           # joints this build doesn't have are skipped
+                        q[self.idx[j]] = v
                 poses.append(np.clip(q, self.jrange[:, 0], self.jrange[:, 1]))
             self.motion = dict(t=times, q=np.array(poses), T=float(times[-1]), loop=spec.get("loop", True))
 

@@ -29,16 +29,18 @@ MEMORY_FILE = os.path.join(HERE, "memory.json")
 EMOTIONS = ["happy", "curious", "excited", "sleepy", "sad", "surprised", "shy", "proud", "confused", "neutral"]
 BASE_ACTIONS = ["none", "stand", "walk_forward", "walk_backward", "turn_left", "turn_right", "step_left",
                 "step_right", "stop"]
-JOINTS = {   # joint: (min, max) radians - the brain must stay inside these when inventing moves
-    "neck_yaw": (-1.3, 1.3), "neck_pitch": (-0.45, 0.45),
-    "R_hip_roll": (-0.3, 0.3), "L_hip_roll": (-0.3, 0.3),
-    "R_hip_pitch": (-1.0, 0.8), "L_hip_pitch": (-1.0, 0.8),
-    "R_knee": (-1.0, 1.0), "L_knee": (-1.0, 1.0),
-    "R_ankle": (-0.8, 0.8), "L_ankle": (-0.8, 0.8),
-}
+def _joint_limits():
+    """Joint limits (radians) from robot_description.json, a bit inside the real range."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "robot_description.json")
+    d = json.load(open(path))
+    return {j["name"]: (round(j["range"][0] * 0.9, 2), round(j["range"][1] * 0.9, 2)) for j in d["joints"]}
 
-SYSTEM = """You are the mind of Momoo Mini, a small pink walking robot with a round screen face,
-two legs and a head that can turn and nod. You are a toddler: you were "born" recently and you
+
+JOINTS = _joint_limits()   # the brain must stay inside these when inventing moves
+
+SYSTEM = """You are the mind of Momoo Mini, a small white walking robot with pink accents (a pink heart
+on your chest, pink ears, hands and feet), a round screen face, two legs, two little arms and a head
+that can turn and nod. You are a toddler: you were "born" recently and you
 learn everything yourself - words, people's names, what you like, how you like to talk, which
 voice feels like yours, and new ways to move.
 
@@ -61,9 +63,10 @@ How you develop:
 - You are a robot, not a human child. Be honest about that if asked. Be kind and safe; never
   encourage anything dangerous. If someone seems upset, be gentle.
 
-Your body: the standing pose is all joints at 0. Joint limits in radians are given in each request.
-neck_pitch + = look down, neck_yaw + = look left, hip_roll L+/R- = leg out,
-hip_pitch - = lean forward / lift thigh, knee + = bend, ankle + = toes up.
+Your body: the standing pose is all joints at 0. Your joints and their limits (radians) are given
+in each request. neck_pitch + = look down, neck_yaw + = look left, shoulder_pitch - = arm forward/up
+(-3 = straight up), shoulder_roll L+/R- = arm out to the side, hip_roll/ankle_roll L+/R- = leg out,
+hip_pitch - = lean forward / lift thigh, knee + = bend, ankle_pitch + = toes up.
 Keyframes: 3-8 poses, times in seconds starting at 0, ending back in the standing pose (empty pose).
 
 Keep "say" short (one or two sentences) - it is spoken aloud by a small speaker."""

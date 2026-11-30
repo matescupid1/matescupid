@@ -5,24 +5,22 @@ HUB_URL = "http://192.168.1.50:8765"      # printed by hub.py on your laptop
 SERVO_PORT = "/dev/ttyUSB0"               # Waveshare Bus Servo Adapter (USB). Use /dev/serial0 for UART pins.
 SERVO_BAUD = 1_000_000
 
-# joint: servo ID (set with calibrate.py --set-id), direction (+1/-1).
-# Order and names must match the simulator.
-JOINTS = {
-    "neck_yaw":    (1, +1),
-    "neck_pitch":  (2, +1),
-    "R_hip_roll":  (3, +1),
-    "R_hip_pitch": (4, +1),
-    "R_knee":      (5, +1),
-    "R_ankle":     (6, +1),
-    "L_hip_roll":  (7, +1),
-    "L_hip_pitch": (8, +1),
-    "L_knee":      (9, +1),
-    "L_ankle":     (10, +1),
-}
+# Joints come from robot_description.json (made by make_robot.py), so the robot always matches
+# the design and the simulator: joint name -> (servo ID, direction +1/-1).
+# Give each servo its ID with calibrate.py --set-id; `python3 calibrate.py --list` prints the table.
+import json as _json
+import math as _math
+import os as _os
+
+_DESC = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "robot_description.json")))
+JOINTS = {j["name"]: (j["id"], j["dir"]) for j in _DESC["joints"]}
+JOINT_RANGE = {j["name"]: tuple(j["range"]) for j in _DESC["joints"]}
 OFFSETS_FILE = "offsets.json"             # written by calibrate.py (servo ticks at the standing pose)
 
-# SCS0009: 0..1023 over 300 degrees
-TICKS_PER_RAD = 1023 / (300 / 180 * 3.141592653589793)
+_SV = _DESC["servo_info"]                  # SCS0009: 0..1023 over 300 degrees
+TICKS_PER_RAD = (_SV["ticks"] - 1) / _math.radians(_SV["range_deg"])
+# If calibrate.py --test shows a joint moving the wrong way, override it here, e.g.:
+# JOINTS["L_knee"] = (JOINTS["L_knee"][0], -JOINTS["L_knee"][1])
 
 # IMU (BNO085 on I2C). Mount it flat in the body, arrow (+X) pointing forward.
 # If you mount it differently, set how its axes map to the robot's (X fwd, Y left, Z up).
