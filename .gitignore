@@ -8,3 +8,6 @@ momoo-mini/hub/last_reply.mp3
 momoo-mini/robot/offsets.json
 momoo-mini/robot/skills/
 momoo-mini/cad/build/
+momoo-mini/sim/runs/_preview*
+momoo-mini/sim/clips/test_*
+momoo-mini/sim/skills/test_*

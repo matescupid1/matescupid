@@ -9,3 +9,7 @@ imageio-ffmpeg
 onnx
 onnxscript
 onnxruntime
+fastapi
+uvicorn
+python-multipart
+pillow

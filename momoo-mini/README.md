@@ -21,6 +21,13 @@ It fit-checks every part against every servo, lays the parts flat in `print/`, b
 simulator model `sim/momoo_mini.xml`, and writes `robot_description.json` for the robot (servo
 IDs, directions, limits) and the Hub (limits for moves the brain invents). Retrain after changes.
 
+## Momoo Studio (the easy way)
+
+Double-click **`START_STUDIO.bat`**. A window opens in your browser with everything in one place:
+drop in a Mixamo `.fbx` (or `.bvh`), see the animation on Momoo, press **Train**, watch it learn
+live, test it with pushes, and it's exported for the robot automatically when training finishes.
+Importing Mixamo FBX files needs [Blender](https://www.blender.org) installed (free).
+
 ## Skills from animations (Mixamo, mocap)
 
 Any animation clip can become a skill: Momoo copies the motion onto its own joints and then
@@ -58,6 +65,7 @@ a fast jog in that style at ~0.2 m/s, about twice its walking speed.
 |---|---|
 | `print/` | 24 STL files laid flat for printing (Bambu Lab A1): white parts + pink accent parts |
 | `cad/` | Procedural generator `momoo_gen.py` (CadQuery) |
+| `studio/` | Momoo Studio app (`START_STUDIO.bat`) |
 | `sim/` | MuJoCo model + skill learning (`learn.py`, `play.py`, `record.py`, `export_onnx.py`) |
 | `hub/` | Laptop program: hearing, voice, toddler brain, trainer, dashboard |
 | `robot/` | Raspberry Pi program: servos, IMU, face, audio, skill runner, calibration |

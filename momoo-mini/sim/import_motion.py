@@ -113,19 +113,42 @@ def read_bvh(path):
     return [j["name"] for j in joints], pos[k:], dt
 
 
+def find_blender(quiet=False):
+    """Blender's program path: MOMOO_BLENDER, PATH, or the usual install folders."""
+    import glob
+    cands = [os.environ.get("MOMOO_BLENDER", ""), shutil.which("blender") or ""]
+    for root in (r"C:\Program Files\Blender Foundation", r"C:\Program Files (x86)\Steam\steamapps\common",
+                 os.path.expanduser(r"~\AppData\Local\Programs")):
+        cands += sorted(glob.glob(os.path.join(root, "Blender*", "blender.exe")), reverse=True)
+    cands += ["/Applications/Blender.app/Contents/MacOS/Blender", "/usr/bin/blender", "/snap/bin/blender"]
+    for c in cands:
+        if c and os.path.isfile(c):
+            return c
+    if not quiet:
+        sys.exit("FBX files need Blender (free from blender.org). Install it, or export the animation as BVH.")
+    return None
+
+
 def fbx_to_bvh(path):
-    blender = shutil.which("blender") or r"C:\Program Files\Blender Foundation\Blender 4.2\blender.exe"
-    if not os.path.exists(blender) and not shutil.which("blender"):
-        sys.exit("FBX needs Blender (blender.org). Or export the animation as BVH from Blender yourself.")
+    """Mixamo FBX -> BVH through Blender (runs in the background, no window)."""
+    blender = find_blender()
     out = os.path.join(tempfile.mkdtemp(), "clip.bvh")
-    script = (f"import bpy\nbpy.ops.wm.read_factory_settings(use_empty=True)\n"
-              f"bpy.ops.import_scene.fbx(filepath=r'{path}', automatic_bone_orientation=True)\n"
-              f"arm=[o for o in bpy.data.objects if o.type=='ARMATURE'][0]\n"
-              f"bpy.context.view_layer.objects.active=arm; arm.select_set(True)\n"
-              f"a=arm.animation_data.action; s,e=map(int,a.frame_range)\n"
-              f"bpy.context.scene.frame_start,bpy.context.scene.frame_end=s,e\n"
-              f"bpy.ops.export_anim.bvh(filepath=r'{out}', frame_start=s, frame_end=e, root_transform_only=False)\n")
-    subprocess.run([blender, "-b", "--python-expr", script], check=True, capture_output=True)
+    script = (
+        "import bpy\n"
+        "for o in list(bpy.data.objects): bpy.data.objects.remove(o)\n"
+        f"bpy.ops.import_scene.fbx(filepath={path!r}, automatic_bone_orientation=True)\n"
+        "arm = [o for o in bpy.data.objects if o.type == 'ARMATURE'][0]\n"
+        "bpy.context.view_layer.objects.active = arm\n"
+        "arm.select_set(True)\n"
+        "act = arm.animation_data.action\n"
+        "s, e = (int(round(x)) for x in act.frame_range)\n"
+        "sc = bpy.context.scene\n"
+        "sc.frame_start, sc.frame_end = s, e\n"
+        f"bpy.ops.export_anim.bvh(filepath={out!r}, frame_start=s, frame_end=e, root_transform_only=True)\n")
+    res = subprocess.run([blender, "-b", "--factory-startup", "--python-expr", script], capture_output=True, text=True)
+    if not os.path.exists(out):
+        sys.exit("Blender could not convert the FBX:\n" + (res.stderr or res.stdout)[-1500:])
+    print(f"converted {os.path.basename(path)} with Blender")
     return out
 
 

@@ -247,9 +247,12 @@ class MomooEnv(gym.Env):
             err = q - self.reference(self.t)
             track = float(np.exp(-np.sum(err ** 2) / 0.3))
             if self.travel:     # move like the clip AND travel at its speed
+                # gentler slopes so half-way attempts already pay (otherwise it learns to stand still)
+                leg = [i for i, n in enumerate(self.act_names) if "hip" in n or "knee" in n or "ankle" in n]
+                track = float(0.7 * np.exp(-np.sum(err[leg] ** 2) / 0.8) + 0.3 * np.exp(-np.sum(err ** 2) / 1.5))
                 lin_err = (v[0] - self.cmd[0]) ** 2 + (v[1] - self.cmd[1]) ** 2
-                move = (2.0 * np.exp(-lin_err / 0.01) + 0.5 * np.exp(-(w[2] - self.cmd[2]) ** 2 / 0.1)
-                        - 0.5 * v[2] ** 2)
+                move = (2.0 * np.exp(-lin_err / 0.03) + 1.0 * np.clip(v[0] / self.cmd[0], -0.5, 1.0)
+                        + 0.5 * np.exp(-(w[2] - self.cmd[2]) ** 2 / 0.1) - 0.5 * v[2] ** 2)
                 info["speed"] = float(v[0])
             else:               # move in place
                 move = 0.3 * float(np.sum(contact) == 2) - 0.5 * float(v[0] ** 2 + v[1] ** 2)

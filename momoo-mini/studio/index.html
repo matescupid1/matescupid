@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Momoo Studio</title>
+<style>
+:root{
+  --bg:#fbf7f9; --panel:#ffffff; --ink:#2b2230; --muted:#7d7184; --line:#efe3ea;
+  --pink:#e85d9a; --pink-soft:#fde7f1; --pink-ink:#b8336f; --ok:#2f9e6b; --ok-soft:#e3f5ec;
+  --warn:#c77d12; --warn-soft:#fdf1dc; --bad:#c9384a; --bad-soft:#fbe5e8; --blue:#3b6fd8; --blue-soft:#e6eefc;
+  --shadow:0 1px 2px rgba(60,20,40,.06),0 4px 16px rgba(60,20,40,.05); --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17131a; --panel:#211b25; --ink:#f1e9f0; --muted:#a698ad; --line:#342a3a;
+  --pink:#f07aae; --pink-soft:#3a2231; --pink-ink:#f7a3c8; --ok:#5cc996; --ok-soft:#1d3329;
+  --warn:#e3a54a; --warn-soft:#3a2d17; --bad:#ec6d7c; --bad-soft:#3d1f25; --blue:#7aa2f0; --blue-soft:#1e2a44;
+  --shadow:none;}}
+:root[data-theme="dark"]{
+  --bg:#17131a; --panel:#211b25; --ink:#f1e9f0; --muted:#a698ad; --line:#342a3a;
+  --pink:#f07aae; --pink-soft:#3a2231; --pink-ink:#f7a3c8; --ok:#5cc996; --ok-soft:#1d3329;
+  --warn:#e3a54a; --warn-soft:#3a2d17; --bad:#ec6d7c; --bad-soft:#3d1f25; --blue:#7aa2f0; --blue-soft:#1e2a44; --shadow:none;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px}
+.logo svg{width:26px;height:26px}
+.chips{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.chip{padding:4px 10px;border-radius:999px;font-size:12px;background:var(--line);color:var(--muted);white-space:nowrap}
+.chip.on{background:var(--pink-soft);color:var(--pink-ink)} .chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.warn{background:var(--warn-soft);color:var(--warn)}
+main{display:grid;grid-template-columns:280px 1fr;gap:16px;padding:16px 20px;max-width:1500px;margin:0 auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px}
+.card h2{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+aside{display:flex;flex-direction:column;gap:16px}
+.skills{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.group{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:10px 4px 4px}
+.skill{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:9px;cursor:pointer;border:1px solid transparent}
+.skill:hover{background:var(--bg)} .skill.sel{background:var(--pink-soft);border-color:color-mix(in srgb,var(--pink) 30%,transparent)}
+.skill .n{flex:1;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{font-size:11px;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.b-learned{background:var(--ok-soft);color:var(--ok)} .b-training{background:var(--pink);color:#fff}
+.b-queued{background:var(--blue-soft);color:var(--blue)} .b-progress{background:var(--warn-soft);color:var(--warn)} .b-new{background:var(--line);color:var(--muted)}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;cursor:pointer;transition:.15s;color:var(--muted)}
+.drop.hover,.drop:hover{border-color:var(--pink);background:var(--pink-soft);color:var(--pink-ink)}
+.drop b{color:var(--ink)}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+input[type=text],input[type=number],select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=range]{width:100%;accent-color:var(--pink)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+button{font:inherit;font-weight:600;border:0;border-radius:9px;padding:9px 14px;cursor:pointer;background:var(--line);color:var(--ink);white-space:nowrap}
+button:hover{filter:brightness(.96)} button:disabled{opacity:.5;cursor:default}
+button.primary{background:var(--pink);color:#fff} button.ghost{background:transparent;border:1px solid var(--line)}
+button.danger{background:var(--bad-soft);color:var(--bad)}
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
+.hint a{color:var(--pink-ink)}
+section.main{display:flex;flex-direction:column;gap:16px;min-width:0}
+.title{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.title h1{margin:0;font-size:24px}
+.title .desc{color:var(--muted);margin-top:2px}
+.title .actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+.viewer{position:relative;background:#0f0c12;border-radius:12px;aspect-ratio:16/10;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.viewer img{width:100%;height:100%;object-fit:contain;display:block}
+.viewer .empty{color:#a698ad;text-align:center;padding:20px}
+.vstatus{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:4px 9px;border-radius:7px}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.seg button{background:transparent;padding:6px 11px;font-weight:500}
+.seg button.on{background:var(--panel);box-shadow:var(--shadow);color:var(--pink-ink);font-weight:600}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:10px 0 6px}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--pink),#f59cc4);border-radius:999px;transition:width .6s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.stat{background:var(--bg);border-radius:9px;padding:8px 10px}
+.stat .k{font-size:11px;color:var(--muted)} .stat .v{font-size:16px;font-weight:650;font-variant-numeric:tabular-nums}
+canvas{width:100%;height:120px;display:block;margin-top:10px}
+pre{font:12px/1.5 var(--mono);background:var(--bg);border-radius:10px;padding:10px;margin:0;max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.result{background:var(--ok-soft);color:var(--ok);padding:8px 10px;border-radius:9px;font-size:13px;margin-top:10px}
+video{width:100%;border-radius:10px;margin-top:10px;background:#000}
+.muted{color:var(--muted)}
+.queue{font-size:12px;color:var(--muted);margin-top:8px}
+.queue span{display:inline-flex;align-items:center;gap:4px;background:var(--blue-soft);color:var(--blue);border-radius:999px;padding:2px 4px 2px 9px;margin:2px}
+.queue button{padding:0 6px;background:transparent;color:inherit}
+.toast{position:fixed;right:18px;bottom:18px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;opacity:0;transform:translateY(8px);transition:.2s;max-width:380px;z-index:10}
+.toast.show{opacity:1;transform:none}
+@media (max-width:1000px){main{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){main{padding:12px 16px}header{padding:10px 16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="18" rx="6" fill="var(--panel)" stroke="var(--pink)" stroke-width="2"/><circle cx="12" cy="12" r="2.2" fill="var(--ink)"/><circle cx="20" cy="12" r="2.2" fill="var(--ink)"/><path d="M13 16q3 2.5 6 0" stroke="var(--pink)" stroke-width="1.8" fill="none" stroke-linecap="round"/><rect x="9" y="22" width="14" height="7" rx="3" fill="var(--pink)"/></svg>
+    Momoo Studio
+  </div>
+  <div class="chips">
+    <span class="chip" id="chipTrain">idle</span>
+    <span class="chip" id="chipBlender">Blender: checking</span>
+    <span class="chip" id="chipCpu"></span>
+  </div>
+</header>
+
+<main>
+  <aside>
+    <div class="card">
+      <h2>Add an animation</h2>
+      <div class="drop" id="drop">
+        <div><b>Drop a Mixamo .fbx</b> or .bvh here</div>
+        <div style="font-size:12px;margin-top:4px">or click to choose a file</div>
+        <div id="fileName" style="margin-top:8px;font-weight:600;color:var(--pink-ink)"></div>
+      </div>
+      <input type="file" id="file" accept=".fbx,.bvh" hidden>
+      <label for="name">Skill name</label>
+      <input type="text" id="name" placeholder="e.g. run, dance, jump_for_joy">
+      <label for="scale">How much leg motion to copy: <b id="scaleV">50%</b></label>
+      <input type="range" id="scale" min="0.2" max="0.9" step="0.05" value="0.5">
+      <div class="row">
+        <div><label for="speed">Speed (m/s)</label><input type="number" id="speed" step="0.01" min="0" max="0.3" placeholder="auto"></div>
+        <div><label for="once">Plays</label><select id="once"><option value="false">on repeat</option><option value="true">once</option></select></div>
+      </div>
+      <button class="primary" id="importBtn" style="width:100%;margin-top:12px" disabled>Import animation</button>
+      <div class="hint">Mixamo: pick an animation, <b>Download</b> → Format FBX, Skin <b>Without Skin</b>, 30 fps.
+        For runs and walks leave <b>In Place</b> unticked so Momoo learns to travel.</div>
+      <pre id="importOut" style="display:none;margin-top:10px"></pre>
+    </div>
+
+    <div class="card">
+      <h2>Skills</h2>
+      <ul class="skills" id="skills"></ul>
+    </div>
+  </aside>
+
+  <section class="main">
+    <div class="card">
+      <div class="title">
+        <div>
+          <h1 id="sName">Pick a skill</h1>
+          <div class="desc" id="sDesc">Choose a skill on the left, or add an animation.</div>
+        </div>
+        <div class="actions">
+          <select id="steps" title="Training length" style="width:auto">
+            <option value="">Normal length</option>
+            <option value="2000000">Quick try (2M steps)</option>
+            <option value="5000000">5M steps</option>
+            <option value="20000000">Long (20M steps)</option>
+            <option value="40000000">Very long (40M steps)</option>
+          </select>
+          <button class="primary" id="trainBtn">Train</button>
+          <button class="danger" id="stopBtn" hidden>Stop</button>
+        </div>
+      </div>
+      <div class="queue" id="queue"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="row" style="margin-bottom:10px">
+          <div class="seg" id="modes" style="flex:0">
+            <button data-mode="live" class="on">Live: newest brain</button>
+            <button data-mode="reference">Target animation</button>
+            <button data-mode="off">Off</button>
+          </div>
+          <div style="flex:0;margin-left:auto"><button class="ghost" id="windowBtn" title="Interactive 3D window: arrow keys steer, Ctrl+right-drag pushes">Open 3D window</button></div>
+        </div>
+        <div class="viewer" id="viewer"><div class="empty">The simulation appears here.<br>Pick a skill to watch it.</div></div>
+        <div class="hint">Live view reloads Momoo's brain every time training saves (every ~2 min), so you see it improve. The 3D window lets you steer and push it.</div>
+      </div>
+
+      <div class="card">
+        <h2>Training</h2>
+        <div id="trainNone" class="muted">Not training. Press <b>Train</b> to start.</div>
+        <div id="trainBox" hidden>
+          <div class="row"><b id="tSkill"></b><span class="muted" id="tEta" style="text-align:right"></span></div>
+          <div class="bar"><div id="tBar" style="width:0"></div></div>
+          <div class="muted" id="tSteps" style="font-size:12px"></div>
+          <div class="stats">
+            <div class="stat"><div class="k">Score</div><div class="v" id="tReward">-</div></div>
+            <div class="stat"><div class="k">Stays up for</div><div class="v" id="tLen">-</div></div>
+            <div class="stat"><div class="k">Speed</div><div class="v" id="tRate">-</div></div>
+            <div class="stat"><div class="k">Running</div><div class="v" id="tTime">-</div></div>
+          </div>
+          <canvas id="chart"></canvas>
+          <div class="hint">Score and time-before-falling should climb. Pink = score, grey = seconds standing.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>Test &amp; robot</h2>
+        <div class="row">
+          <button id="testBtn">Test with pushes</button>
+          <button id="exportBtn">Export for robot</button>
+          <button class="danger" id="delBtn" hidden>Delete skill</button>
+        </div>
+        <div id="robotReady" class="hint"></div>
+        <div id="result" class="result" hidden></div>
+        <video id="video" controls hidden></video>
+      </div>
+      <div class="card">
+        <h2>Log</h2>
+        <pre id="log"></pre>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+let S = null, sel = null, mode = "live", file = null, videoStamp = {};
+try { sel = localStorage.getItem("momoo.sel"); } catch (e) {}
+
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 3500); }
+async function api(path, opts = {}) {
+  const r = await fetch(path, opts);
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  if (!r.ok) { toast(j.detail || "Something went wrong"); throw new Error(j.detail); }
+  return j;
+}
+const post = (p, body) => api(p, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? Math.round(n / 1e3) + "k" : String(n);
+const dur = s => s < 60 ? Math.round(s) + " s" : s < 3600 ? Math.round(s / 60) + " min" : (s / 3600).toFixed(1) + " h";
+
+/* ---------- skills list ---------- */
+const BADGE = { learned: "b-learned", training: "b-training", queued: "b-queued", "in progress": "b-progress", new: "b-new" };
+function renderSkills() {
+  const groups = [["animation", "From animations"], ["built-in", "Core"], ["motion", "Moves"]];
+  const ul = $("skills"); ul.innerHTML = "";
+  for (const [kind, label] of groups) {
+    const list = S.skills.filter(s => s.kind === kind);
+    if (!list.length) continue;
+    const g = document.createElement("li"); g.className = "group"; g.textContent = label; ul.appendChild(g);
+    for (const s of list) {
+      const li = document.createElement("li");
+      li.className = "skill" + (s.name === sel ? " sel" : "");
+      li.innerHTML = `<span class="n"></span><span class="badge ${BADGE[s.status]}">${s.status}</span>`;
+      li.querySelector(".n").textContent = s.name;
+      li.title = s.desc;
+      li.onclick = () => select(s.name);
+      ul.appendChild(li);
+    }
+  }
+}
+function select(name) {
+  sel = name; try { localStorage.setItem("momoo.sel", name); } catch (e) {}
+  const s = S.skills.find(x => x.name === name);
+  if (mode === "reference" && s && s.kind === "built-in") mode = "live";
+  setPreview();
+  render();
+}
+
+/* ---------- preview ---------- */
+function setPreview() {
+  const v = $("viewer");
+  if (!sel || mode === "off") { post("/api/preview", { skill: null }); v.innerHTML = '<div class="empty">Preview off.</div>'; return; }
+  post("/api/preview", { skill: sel, mode }).then(() => {
+    v.innerHTML = `<img alt="Simulation of ${sel}" src="/api/stream?t=${Date.now()}"><div class="vstatus" id="vstatus">starting...</div>`;
+  }).catch(() => {});
+  document.querySelectorAll("#modes button").forEach(b => b.classList.toggle("on", b.dataset.mode === mode));
+}
+document.querySelectorAll("#modes button").forEach(b => b.onclick = () => { mode = b.dataset.mode; setPreview(); });
+$("windowBtn").onclick = () => sel && post("/api/window/" + sel).then(() => toast("3D window opening - arrow keys steer, Ctrl + right-drag pushes"));
+
+/* ---------- main panel ---------- */
+function render() {
+  if (!S) return;
+  renderSkills();
+  const s = S.skills.find(x => x.name === sel);
+  $("sName").textContent = s ? s.name : "Pick a skill";
+  $("sDesc").textContent = s ? s.desc + (s.speed ? ` · travels at ${s.speed} m/s` : "") + (s.source ? ` · from ${s.source}` : "") : "Choose a skill on the left, or add an animation.";
+  const j = S.job;
+  const mine = j && s && j.skill === s.name;
+  $("trainBtn").disabled = !s || s.status === "training" || s.status === "queued";
+  $("trainBtn").textContent = s && (s.status === "learned" || s.status === "in progress") ? "Train more" : "Train";
+  $("stopBtn").hidden = !j;
+  $("stopBtn").textContent = j ? `Stop training ${j.skill}` : "Stop";
+  $("testBtn").disabled = !s || !!s.busy || s.status === "new";
+  $("testBtn").textContent = s && s.busy === "testing" ? "Testing..." : "Test with pushes";
+  $("exportBtn").disabled = !s || !!s.busy || s.status === "new";
+  $("delBtn").hidden = !s || s.kind !== "animation";
+  $("robotReady").textContent = s ? (s.robot_ready ? "✓ Ready for the robot (runs/" + s.name + "/policy.onnx). The Hub sends it to Momoo." : "Not exported for the robot yet - happens automatically when training finishes.") : "";
+  $("result").hidden = !(s && s.result); if (s && s.result) $("result").textContent = s.result;
+  const vid = $("video");
+  if (s && s.video) {
+    const key = s.name + (s.result || "");
+    if (videoStamp[s.name] !== key) { videoStamp[s.name] = key; vid.src = `/media/${s.name}_eval.mp4?t=${Date.now()}`; }
+    vid.hidden = false;
+  } else { vid.hidden = true; vid.removeAttribute("src"); }
+
+  // training card
+  $("chipTrain").className = "chip" + (j ? " on" : "");
+  $("chipTrain").textContent = j ? `training ${j.skill}` + (j.progress ? ` · ${Math.floor(100 * j.progress.done / j.progress.total)}%` : "") : "idle";
+  $("trainNone").hidden = !!j; $("trainBox").hidden = !j;
+  if (j) {
+    const p = j.progress;
+    $("tSkill").textContent = j.skill;
+    $("tBar").style.width = p ? Math.min(100, 100 * p.done / p.total) + "%" : "2%";
+    $("tSteps").textContent = p ? `${fmt(p.done)} of ${fmt(p.total)} practice steps` : "warming up the simulators...";
+    $("tEta").textContent = p ? `~${dur(Math.max(0, p.eta_min * 60))} left` : "";
+    $("tReward").textContent = p ? p.reward.toFixed(0) : "-";
+    $("tLen").textContent = p ? (p.ep_len * 0.02).toFixed(1) + " s" : "-";
+    $("tRate").textContent = p ? fmt(p.rate) + "/s" : "-";
+    $("tTime").textContent = dur((Date.now() / 1000) - j.started);
+    drawChart(j.history);
+  }
+  // queue
+  $("queue").innerHTML = S.queue.length ? "Up next: " + S.queue.map(q => `<span>${q.skill}<button data-q="${q.skill}" title="remove">×</button></span>`).join("") : "";
+  $("queue").querySelectorAll("button").forEach(b => b.onclick = () => post("/api/unqueue/" + b.dataset.q).then(refresh));
+  // log: training output of this skill + activity
+  const lines = mine ? j.lines.slice(-25) : (s && S.last_jobs[s.name] ? S.last_jobs[s.name].lines.slice(-12) : []);
+  const logEl = $("log"); const atBottom = logEl.scrollTop + logEl.clientHeight >= logEl.scrollHeight - 8;
+  logEl.textContent = S.activity.slice(-25).join("\n") + (lines.length ? "\n\n── training output ──\n" + lines.join("\n") : "");
+  if (atBottom) logEl.scrollTop = logEl.scrollHeight;
+  // chips
+  $("chipBlender").className = "chip " + (S.blender ? "ok" : "warn");
+  $("chipBlender").textContent = S.blender ? "Blender found (FBX ok)" : "No Blender: .bvh only";
+  $("chipBlender").title = S.blender || "Install Blender from blender.org to import Mixamo .fbx files";
+  $("chipCpu").textContent = S.cpus + " CPU cores";
+  const vs = $("vstatus"); if (vs && S.preview.status) vs.textContent = S.preview.status;
+}
+
+function drawChart(h) {
+  const c = $("chart"), dpr = window.devicePixelRatio || 1;
+  c.width = c.clientWidth * dpr; c.height = 120 * dpr;
+  const g = c.getContext("2d"); g.scale(dpr, dpr);
+  const W = c.clientWidth, H = 120; g.clearRect(0, 0, W, H);
+  if (!h || h.length < 2) { g.fillStyle = getComputedStyle(document.body).getPropertyValue("--muted"); g.font = "12px system-ui"; g.fillText("the chart fills in as training saves progress", 4, 60); return; }
+  const cs = getComputedStyle(document.documentElement);
+  const line = (vals, color, w) => {
+    const lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
+    g.beginPath(); vals.forEach((v, i) => { const x = 4 + (W - 8) * i / (vals.length - 1), y = H - 6 - (H - 12) * (v - lo) / span; i ? g.lineTo(x, y) : g.moveTo(x, y); });
+    g.strokeStyle = color; g.lineWidth = w; g.lineJoin = "round"; g.stroke();
+  };
+  line(h.map(x => x[2]), cs.getPropertyValue("--muted"), 1.5);
+  line(h.map(x => x[1]), cs.getPropertyValue("--pink"), 2.5);
+}
+
+/* ---------- actions ---------- */
+$("trainBtn").onclick = () => sel && post("/api/train", { skill: sel, steps: $("steps").value ? +$("steps").value : null })
+  .then(() => { toast(`Training ${sel} - watch it improve in the live view`); if (mode !== "live") { mode = "live"; setPreview(); } refresh(); });
+$("stopBtn").onclick = () => post("/api/stop").then(() => toast("Stopping - progress is kept"));
+$("testBtn").onclick = () => sel && post("/api/test/" + sel).then(() => { toast("Testing 10 times with random pushes (a minute or two)..."); refresh(); });
+$("exportBtn").onclick = () => sel && post("/api/export/" + sel).then(() => toast("Exporting for the robot..."));
+$("delBtn").onclick = () => sel && confirm(`Delete skill "${sel}" and what it learned?`) &&
+  api("/api/skill/" + sel, { method: "DELETE" }).then(() => { sel = null; refresh(); });
+
+/* ---------- import ---------- */
+const drop = $("drop");
+function pick(f) {
+  if (!f) return;
+  if (!/\.(fbx|bvh)$/i.test(f.name)) { toast("Use an .fbx (Mixamo) or .bvh file"); return; }
+  file = f; $("fileName").textContent = f.name;
+  if (!$("name").value) $("name").value = f.name.replace(/\.[^.]+$/, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 32);
+  $("importBtn").disabled = false;
+}
+drop.onclick = () => $("file").click();
+$("file").onchange = e => pick(e.target.files[0]);
+["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("hover"); }));
+["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("hover"); }));
+drop.addEventListener("drop", e => pick(e.dataTransfer.files[0]));
+$("scale").oninput = e => $("scaleV").textContent = Math.round(e.target.value * 100) + "%";
+$("importBtn").onclick = async () => {
+  if (!file) return;
+  const fd = new FormData();
+  fd.append("file", file); fd.append("name", $("name").value || "my_skill");
+  fd.append("scale", $("scale").value); fd.append("speed", $("speed").value); fd.append("once", $("once").value);
+  $("importBtn").disabled = true; $("importBtn").textContent = "Importing...";
+  const out = $("importOut"); out.style.display = "block"; out.textContent = "Reading the animation and copying it onto Momoo...";
+  try {
+    const r = await api("/api/import", { method: "POST", body: fd });
+    out.textContent = r.output;
+    if (r.ok) {
+      toast(`"${r.name}" added - showing the target animation. Press Train when ready.`);
+      await refresh(); mode = "reference"; select(r.name);
+      file = null; $("fileName").textContent = ""; $("name").value = "";
+    }
+  } catch (e) { out.textContent = "Import failed: " + (e.message || ""); }
+  $("importBtn").textContent = "Import animation"; $("importBtn").disabled = !file;
+};
+
+/* ---------- polling ---------- */
+async function refresh() {
+  try { S = await api("/api/state"); } catch (e) { $("chipTrain").textContent = "Studio not running"; return; }
+  if (!sel && S.skills.length) { const a = S.skills.find(s => s.kind === "animation"); select((a || S.skills[0]).name); return; }
+  render();
+}
+refresh().then(() => { if (sel) setPreview(); });
+setInterval(refresh, 1500);
+</script>
+</body>
+</html>
