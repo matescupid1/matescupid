@@ -1,0 +1,264 @@
+<title>Closet Bag Rail</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: viewer-first workbench. Large 3D stage, a slim control strip under it, spec sheet below. */
+:root {
+  --bg: #f3f1ec;
+  --surface: #fbfaf7;
+  --ink: #23221f;
+  --muted: #6d6a62;
+  --line: #dcd7cc;
+  --accent: #8a6a3f;
+  --stage: #e8e5de;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1b1a18; --surface: #23221f; --ink: #ece8df; --muted: #a39e93;
+    --line: #3a3833; --accent: #c9a676; --stage: #2a2926; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1b1a18; --surface: #23221f; --ink: #ece8df; --muted: #a39e93;
+  --line: #3a3833; --accent: #c9a676; --stage: #2a2926; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+.wrap {
+  max-width: 1080px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 20px;
+}
+header { display: grid; gap: 4px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(28px, 5vw, 40px); line-height: 1.1; margin: 0; text-wrap: balance; }
+.lede { color: var(--muted); margin: 0; max-width: 64ch; }
+.stage { position: relative; background: var(--stage); border: 1px solid var(--line); border-radius: 10px; aspect-ratio: 16 / 10; max-width: 100%; overflow: hidden; touch-action: none; }
+.stage canvas { display: block; width: 100%; height: 100%; }
+.hint { position: absolute; left: 12px; bottom: 10px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); pointer-events: none; }
+.status { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-family: var(--font-mono); font-size: 13px; padding: 16px; text-align: center; }
+.controls { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
+.ctl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ctl > span { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 999px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: inline-flex; align-items: center; gap: 7px; }
+.chip i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,.2); display: inline-block; }
+.chip[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.chip:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input[type="range"] { accent-color: var(--accent); width: 140px; }
+.count { font-family: var(--font-mono); font-variant-numeric: tabular-nums; min-width: 2ch; }
+label.tog { display: flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer; }
+input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; }
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.spec { min-width: 0; border-top: 2px solid var(--ink); padding-top: 12px; display: grid; gap: 8px; align-content: start; }
+.spec h2 { font-family: var(--font-display); font-weight: 500; font-size: 20px; margin: 0; }
+dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 14px; }
+dt { color: var(--muted); }
+dd { margin: 0; font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; }
+.spec p { margin: 0; font-size: 14px; color: var(--muted); }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">No screws · hangs from the top</div>
+    <h1>Closet Bag Rail</h1>
+    <p class="lede">Two L-shaped hands rest on top of the wardrobe and run down its side. The rail slides up onto their legs, and the hooks drop onto the rail. Drag to rotate, scroll or pinch to zoom.</p>
+  </header>
+
+  <div class="stage" id="stage">
+    <div class="status" id="status">Loading model…</div>
+    <div class="hint">drag · rotate &nbsp; right-drag · pan &nbsp; scroll · zoom</div>
+  </div>
+
+  <div class="controls">
+    <div class="ctl">
+      <span>Hooks</span>
+      <input type="range" id="hooks" min="2" max="6" step="1" value="4" aria-label="Number of hooks">
+      <output class="count" id="hooksOut" for="hooks">4</output>
+    </div>
+    <div class="ctl">
+      <span>Filament</span>
+      <div class="chips" id="finish">
+        <button class="chip" type="button" data-c="#c9ccd0" data-r="0.45" data-m="0.35" aria-pressed="true"><i style="background:#c9ccd0"></i>Matte silver</button>
+        <button class="chip" type="button" data-c="#d9bf93" data-r="0.8" data-m="0" aria-pressed="false"><i style="background:#d9bf93"></i>Wood PLA</button>
+        <button class="chip" type="button" data-c="#f1efe9" data-r="0.7" data-m="0" aria-pressed="false"><i style="background:#f1efe9"></i>Matte white</button>
+        <button class="chip" type="button" data-c="#e8a7bd" data-r="0.6" data-m="0" aria-pressed="false"><i style="background:#e8a7bd"></i>Pink</button>
+      </div>
+    </div>
+    <label class="tog"><input type="checkbox" id="panel" checked> Show wardrobe</label>
+  </div>
+
+  <section class="specs">
+    <div class="spec">
+      <h2>Hands ×2</h2>
+      <dl>
+        <dt>Reach over the top</dt><dd>120 mm</dd>
+        <dt>Top to rail</dt><dd>140 mm</dd>
+        <dt>Strap</dt><dd>30 × 5 mm</dd>
+        <dt>Weight each</dt><dd>~57 g PLA</dd>
+        <dt>Print</dt><dd>on its side</dd>
+      </dl>
+    </div>
+    <div class="spec">
+      <h2>Rail and hooks</h2>
+      <dl>
+        <dt>Rail</dt><dd>240 × 54 × 14 mm</dd>
+        <dt>Hook strap opening</dt><dd>50 mm</dd>
+        <dt>Hook width</dt><dd>22 mm</dd>
+        <dt>Hooks that fit</dt><dd>up to 6</dd>
+        <dt>Rail print</dt><dd>front face down</dd>
+      </dl>
+    </div>
+    <div class="spec">
+      <h2>Why it stays put</h2>
+      <p>The bag's weight pushes the bottom of the rail against the wardrobe side, and the hands' arms resist being pulled sideways across the top. Rubber pads under each arm give them the grip to do that, even with a heavy backpack.</p>
+    </div>
+  </section>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { STLLoader } from "three/addons/loaders/STLLoader.js";
+
+const RAIL_B64 = "__RAIL__";
+const HOOK_B64 = "__HOOK__";
+const HAND_B64 = "__HAND__";
+const RAIL_LEN = 240, HAND_XS = [45, 195], HAND_W = 30, HOOK_W = 22, Z_TOP = 194;
+
+const stage = document.getElementById("stage");
+const status = document.getElementById("status");
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1.6, 1, 6000);
+camera.position.set(-260, 330, -520);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(120, 100, -40);
+controls.enableDamping = true;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8070, 1.1));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+sun.position.set(-250, 600, -400);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -400, right: 400, top: 400, bottom: -400, near: 10, far: 2000 });
+sun.target.position.set(120, 100, 0);
+scene.add(sun, sun.target);
+
+// Model coords: X along rail, Y out from wardrobe side, Z up -> make Z up in three.js
+const model = new THREE.Group();
+model.rotation.x = -Math.PI / 2;
+scene.add(model);
+
+function grainTexture() {
+  const c = document.createElement("canvas"); c.width = 512; c.height = 512;
+  const g = c.getContext("2d");
+  g.fillStyle = "#cdb48a"; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 140; i++) {
+    const x = Math.random() * 512, w = 1 + Math.random() * 3;
+    g.fillStyle = `rgba(${120 + Math.random() * 40},${90 + Math.random() * 30},50,${0.08 + Math.random() * 0.12})`;
+    g.beginPath(); g.moveTo(x, 0);
+    for (let y = 0; y <= 512; y += 32) g.lineTo(x + Math.sin(y / 60 + i) * 6, y);
+    g.lineTo(x + w, 512); g.lineTo(x + w, 0); g.fill();
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+// Top corner of the wardrobe: side face at y = 0, top surface at z = Z_TOP
+const WD = 320, WH = 560;
+const wardrobe = new THREE.Mesh(
+  new THREE.BoxGeometry(700, WD, WH),
+  new THREE.MeshStandardMaterial({ map: grainTexture(), roughness: 0.75 })
+);
+wardrobe.position.set(RAIL_LEN / 2, -WD / 2, Z_TOP - WH / 2);
+wardrobe.receiveShadow = true;
+model.add(wardrobe);
+
+const mat = new THREE.MeshStandardMaterial({ color: "#c9ccd0", roughness: 0.45, metalness: 0.35 });
+const loader = new STLLoader();
+const parse = (b64) => {
+  const bin = atob(b64); const u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  const geo = loader.parse(u.buffer); geo.computeVertexNormals(); return geo;
+};
+const addMesh = (geo, x = 0) => {
+  const m = new THREE.Mesh(geo, mat); m.position.x = x;
+  m.castShadow = m.receiveShadow = true; model.add(m); return m;
+};
+
+// Free stretches of rail between and beside the hands
+const gaps = [];
+let start = 0;
+for (const hx of HAND_XS) { gaps.push([start, hx - HAND_W / 2 - 1]); start = hx + HAND_W / 2 + 1; }
+gaps.push([start, RAIL_LEN]);
+const capacity = gaps.map(([a, b]) => Math.max(0, Math.floor((b - a + 2) / (HOOK_W + 2))));
+
+let hookGeo = null;
+const hooks = new THREE.Group();
+model.add(hooks);
+function layoutHooks(n) {
+  hooks.clear();
+  if (!hookGeo) return;
+  // fill the widest gap first, then the side gaps
+  const order = gaps.map((g, i) => i).sort((a, b) => capacity[b] - capacity[a]);
+  const counts = gaps.map(() => 0);
+  let left = n;
+  for (const i of order) { const k = Math.min(capacity[i], left); counts[i] = k; left -= k; }
+  gaps.forEach(([a, b], i) => {
+    const k = counts[i]; if (!k) return;
+    const step = (b - a) / k;
+    for (let j = 0; j < k; j++) {
+      const m = new THREE.Mesh(hookGeo, mat);
+      m.position.x = a + step * (j + 0.5);
+      m.castShadow = m.receiveShadow = true;
+      hooks.add(m);
+    }
+  });
+}
+
+try {
+  addMesh(parse(RAIL_B64));
+  const handGeo = parse(HAND_B64);
+  HAND_XS.forEach((x) => addMesh(handGeo, x));
+  hookGeo = parse(HOOK_B64);
+  layoutHooks(4);
+  status.hidden = true;
+} catch (e) {
+  status.textContent = "Couldn't build the 3D model. Reload the page to try again.";
+}
+
+const hooksIn = document.getElementById("hooks");
+const hooksOut = document.getElementById("hooksOut");
+hooksIn.max = String(capacity.reduce((a, b) => a + b, 0));
+hooksIn.addEventListener("input", () => { hooksOut.textContent = hooksIn.value; layoutHooks(+hooksIn.value); });
+
+document.getElementById("finish").addEventListener("click", (e) => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  document.querySelectorAll("#finish .chip").forEach(c => c.setAttribute("aria-pressed", c === b ? "true" : "false"));
+  mat.color.set(b.dataset.c); mat.roughness = +b.dataset.r; mat.metalness = +b.dataset.m;
+});
+document.getElementById("panel").addEventListener("change", (e) => { wardrobe.visible = e.target.checked; });
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+resize();
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+</script>
