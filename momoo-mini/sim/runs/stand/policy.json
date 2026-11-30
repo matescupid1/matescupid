@@ -1,0 +1,74 @@
+{
+ "skill": "stand",
+ "joints": [
+  "neck_yaw",
+  "neck_pitch",
+  "R_hip_roll",
+  "R_hip_pitch",
+  "R_knee",
+  "R_ankle",
+  "L_hip_roll",
+  "L_hip_pitch",
+  "L_knee",
+  "L_ankle"
+ ],
+ "default": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "joint_range": [
+  [
+   -1.4,
+   1.4
+  ],
+  [
+   -0.5,
+   0.5
+  ],
+  [
+   -0.35,
+   0.35
+  ],
+  [
+   -1.4,
+   1.0
+  ],
+  [
+   -1.2,
+   1.2
+  ],
+  [
+   -1.0,
+   1.0
+  ],
+  [
+   -0.35,
+   0.35
+  ],
+  [
+   -1.4,
+   1.0
+  ],
+  [
+   -1.2,
+   1.2
+  ],
+  [
+   -1.0,
+   1.0
+  ]
+ ],
+ "action_scale": 0.35,
+ "control_dt": 0.02,
+ "gait_freq": 2.2,
+ "obs_layout": "gravity_body(3), gyro*0.25(3), cmd*[2,2,1](3), q-ref(n), qd*0.05(n), last_action(n), sin/cos phase(2)",
+ "motion": null
+}

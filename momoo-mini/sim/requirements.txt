@@ -1,0 +1,11 @@
+mujoco>=3.2
+numpy
+gymnasium>=1.0
+stable-baselines3>=2.4
+torch
+tensorboard
+imageio
+imageio-ffmpeg
+onnx
+onnxscript
+onnxruntime

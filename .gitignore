@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+momoo-mini/sim/runs/*/latest*
+momoo-mini/sim/runs/*_[0-9]*/
+momoo-mini/hub/memory.json
+momoo-mini/hub/last_reply.mp3
+momoo-mini/robot/offsets.json
+momoo-mini/robot/skills/
