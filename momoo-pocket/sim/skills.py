@@ -45,10 +45,10 @@ MOTIONS = {
     "sway": dict(desc="rock side to side", loop=True, keys=[
         (0.0, {}), (0.45, sway(0.16)), (1.0, sway(-0.16)), (1.55, sway(0.16)), (2.1, sway(-0.16)), (2.6, {})]),
     "happy_dance": dict(desc="twist and wave the arms", loop=True, keys=[
-        (0.0, {}), (0.4, {**twist(0.3), **arms(-1.4, 0.5), "neck_yaw": -0.4, **sway(0.1)}),
-        (0.8, {**twist(-0.3), **arms(0.5, -1.4), "neck_yaw": 0.4, **sway(-0.1)}),
-        (1.2, {**twist(0.3), **arms(-2.6, -0.3), "neck_yaw": -0.4, **sway(0.1)}),
-        (1.6, {**twist(-0.3), **arms(-0.3, -2.6), "neck_yaw": 0.4, **sway(-0.1)}), (2.1, {})]),
+        (0.0, {}), (0.55, {**twist(0.3), **arms(-1.4, 0.5), "neck_yaw": -0.4, **sway(0.1)}),
+        (1.1, {**twist(-0.3), **arms(0.5, -1.4), "neck_yaw": 0.4, **sway(-0.1)}),
+        (1.65, {**twist(0.3), **arms(-2.6, -0.3), "neck_yaw": -0.4, **sway(0.1)}),
+        (2.2, {**twist(-0.3), **arms(-0.3, -2.6), "neck_yaw": 0.4, **sway(-0.1)}), (2.85, {})]),
     "peekaboo": dict(desc="hide behind the arms, then surprise", loop=True, keys=[
         (0.0, {}), (0.5, arms(-2.0)), (1.5, {**arms(-2.0), "neck_yaw": 0.15}), (1.75, arms(-2.8)), (2.3, arms(-2.8)), (2.8, {})]),
     "march": dict(desc="stomp on the spot", loop=True, keys=[
