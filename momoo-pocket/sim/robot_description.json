@@ -179,7 +179,7 @@
   {
    "body": "torso",
    "mesh": "meshes/02_torso_front.stl",
-   "mass_g": 41.84,
+   "mass_g": 41.81,
    "colour": "white"
   },
   {

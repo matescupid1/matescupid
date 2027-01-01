@@ -182,6 +182,9 @@ def make_torso():
     front = t.intersect(box(SPLIT_X, 60, -60, 60, -5, 90))
     for n in top5:
         front = front.cut(place(well_cut(), *SERVOS[n]))
+        c = SV["shaft_off"]                                          # room for the whole servo case, past the screw posts
+        front = front.cut(place(box(c - SV["L"] / 2 - 0.3 - TOL, c + SV["L"] / 2 + 0.3 + TOL, -SV["W"] / 2 - 0.4 - TOL, SV["W"] / 2 + 0.4 + TOL,
+                                    -WELL - SV["seat"] - 0.5, -WELL), *SERVOS[n]))
     for y, z in COVER_SCREWS:
         front = front.cut(cyl(0.8, 7.5, (SPLIT_X - 0.5, y, z), (1, 0, 0)))
     front = front.cut(box(8.5, 21.5, -6.5, 6.5, -1, 3))              # USB-C of the XIAO, from below
@@ -444,11 +447,11 @@ def check(P):
     for i, a in enumerate(names):
         for b in names[i + 1:]:
             v = vol(fixed[a], fixed[b])
-            if v > 0.5:
+            if v > 0.05:
                 bad.append(f"{a} <-> {b}: {v:.0f} mm3")
         for pn, p in P.items():
             v = vol(fixed[a], p[0])
-            if v > 0.5:
+            if v > 0.05:
                 bad.append(f"{a} <-> {pn}: {v:.0f} mm3")
     for j, parent, child, o, ax in JOINTS:       # sweep each joint over its range
         lo, hi = jrange(j)
@@ -466,7 +469,7 @@ def check(P):
                     if "ankle_pin" in n:
                         continue
                     v = vol(mm, s)
-                    if v > 0.5:
+                    if v > 0.05:
                         bad.append(f"{j} at {a:.0f} deg hits {n}: {v:.0f} mm3")
     return bad
 

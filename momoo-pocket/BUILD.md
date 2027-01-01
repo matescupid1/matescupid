@@ -4,12 +4,24 @@ Work in this order. Each step ends with a check; do not go on until it passes.
 
 ## Safety first
 
-- A LiPo can burn. Never short it, pierce it or solder its two wires at the same time.
-- Connect the battery **last**, after the multimeter checks in step 3.
+- **Do not charge the battery inside Momoo yet.** The usual charger board charges at about 1 A. That is too fast for
+  a battery this small, and the board can get hot enough to soften PLA. First change its charge-current resistor (RPROG) from
+  1.2 k to about **3 k ohm** (about 400 mA, for a battery of 800 mAh or more; smaller ones need less). Ask if you are not sure.
+- Charge on a surface that cannot burn, stay in the room, switch Momoo off. Stop if it gets hot or the battery swells.
+- **Battery unplugged** whenever you solder, screw, glue or route cables. Momoo's switch is not enough: the
+  battery and charger wires stay live behind it. Give the battery a plug that only fits one way round.
+- Never short, pierce or bend a LiPo, and never solder its two wires at the same time. No hot glue on any part of it, edges
+  included. Hold it with foam tape and leave about 1 mm for swelling.
 - Battery plugs have no standard polarity. Measure which wire is +, do not trust the colours.
-- Charge only while you are in the room, with Momoo's switch **off**.
-- The charger board usually charges at 1 A. That is fine for a battery of about 1000 mAh or more. For a smaller
-  one its programming resistor must be changed: ask before charging.
+- Check the ratings. Seven servos can pull an estimated 3.5-5 A if they all jam, 1 A or less in normal use:
+  - battery **with** protection circuit, rated for at least 3 A;
+  - charger board with six pads (B+, B-, OUT+, OUT- and the input), which is the protected type;
+  - a switch rated for at least 3 A. Common mini slide switches (SS12D10 type) are often only rated for 0.3-0.5 A;
+  - the main power wires (battery, charger, switch, servo rail) thicker than the signal wires, 22 AWG if it fits;
+  - a fuse of about 3 A in the battery's + wire;
+  - the 1000 uF capacitor 6.3 V or more, and never the wrong way round.
+- Not a toy for children: small parts and a LiPo. Let it walk on the floor only, it cannot see table edges.
+- Ask someone who knows electronics to look at your wiring before the first charge.
 
 ## 1. Print
 
@@ -63,10 +75,12 @@ battery - ── TP4056 B-                              ├── 1000 uF capaci
 - Cover every joint with heat-shrink or tape.
 
 **Check, before the battery is connected** (multimeter on beep/continuity, switch on): no steady beep between servo + and
-GND, none between XIAO 5V and GND, none between 3V3 and GND. A short chirp from a capacitor is fine.
+GND, none between XIAO 5V and GND, none between 3V3 and GND, none between B+ and B-. Also measure the plug: its + must reach B+. A short chirp from a capacitor is fine.
 **Check, battery connected:** about 3.7-4.2 V on the servo rail, slightly less at XIAO 5V. Anything hot or smelling: switch off.
 
 Then run the bench test again: `1` to `7` wiggle the servos one by one, and `c` holds all at the centre.
+
+**Now unplug the battery.** Plug it in only for the moments when you centre servos, and unplug it again before you touch a screwdriver.
 
 ## 4. Assemble
 
@@ -80,8 +94,8 @@ gently: PLA strips easily.
 2. **Torso servos.** From outside, slide in the neck servo (top), two shoulder servos (sides) and two hip
    servos (bottom). Two M2x8 each. Lead the cables inside.
 3. **Torso electronics.** XIAO behind the heart hole, USB-C down. MPU-6050 flat on the floor behind the leg-cable
-   hole. Battery upright behind it. Charger above the battery, its USB-C at the slot in the back. Switch in
-   the back cover. Fix boards with a little hot glue, never on the battery's flat side or on hot chips.
+   hole. Battery upright behind it, on foam tape, still unplugged. Trim sharp solder tails and cover them, so nothing can press into the battery. Charger above the battery, its USB-C at the slot in the back. Switch in
+   the back cover. Fix boards with a little hot glue, never on the battery or on hot chips.
 4. **Legs.** Push each leg onto its hip servo pointing straight ahead. Put the horn's centre screw in from below, through the leg.
    **Do this before the ankle servo goes in.**
 5. **Ankles.** Slide the ankle servo into the back of the leg, two M2x8. Push the foot on, level, and fit its centre screw. Put the
@@ -90,7 +104,7 @@ gently: PLA strips easily.
    Feed the cables through the hole in the torso top. Push the head on, looking ahead. Its centre screw goes in
    through the hole in the head top.
 7. **Arms.** Push on hanging straight down, centre screw.
-8. Turn every joint by hand, slowly, with the power off: no cable may catch. Close the torso (four M2x8) and
+8. Turn every joint by hand, slowly, with the power off: no cable may catch. Plug the battery in last, then close the torso (four M2x8) and
    head (two M2x8).
 9. Glue on the heart, face ring, ears, pat button (it covers the head screw) and soles.
 
