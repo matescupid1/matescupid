@@ -12,3 +12,11 @@ momoo-mini/sim/runs/_preview*
 momoo-mini/sim/clips/test_*
 momoo-mini/sim/skills/test_*
 momoo-mini/sim/*_eval.mp4
+momoo-pocket/sim/runs/*/latest*
+momoo-pocket/sim/runs/*_[0-9]*/
+momoo-pocket/sim/runs/_preview*
+momoo-pocket/sim/clips/test_*
+momoo-pocket/sim/skills/test_*
+momoo-pocket/sim/*_eval.mp4
+momoo-pocket/hub/memory.json
+momoo-pocket/cad/build/

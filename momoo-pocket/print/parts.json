@@ -1,0 +1,262 @@
+[
+ {
+  "name": "01_fit_test_PRINT_FIRST",
+  "colour": "white",
+  "grams": 14.4,
+  "size": [
+   48.0,
+   41.0,
+   14.5
+  ],
+  "solids": 1,
+  "valid": true,
+  "print": "print this first"
+ },
+ {
+  "name": "02_torso_front",
+  "colour": "white",
+  "grams": 41.8,
+  "size": [
+   65.0,
+   69.0,
+   40.0
+  ],
+  "solids": 1,
+  "valid": true,
+  "print": "front face down; tree supports for the two shoulder pockets"
+ },
+ {
+  "name": "03_torso_back",
+  "colour": "white",
+  "grams": 14.1,
+  "size": [
+   65.0,
+   69.0,
+   12.0
+  ],
+  "solids": 1,
+  "valid": true,
+  "print": "flat back down, no supports"
+ },
+ {
+  "name": "04_head",
+  "colour": "white",
+  "grams": 17.0,
+  "size": [
+   50.0,
+   54.0,
+   35.0
+  ],
+  "solids": 1,
+  "valid": true,
+  "print": "face down, no supports"
+ },
+ {
+  "name": "05_head_back",
+  "colour": "white",
+  "grams": 7.2,
+  "size": [
+   50.0,
+   54.0,
+   9.0
+  ],
+  "solids": 1,
+  "valid": true,
+  "print": "flat back down"
+ },
+ {
+  "name": "06_leg_left",
+  "colour": "white",
+  "grams": 24.8,
+  "size": [
+   44.0,
+   28.0,
+   29.5
+  ],
+  "solids": 1,
+  "valid": true,
+  "print": "flat front down"
+ },
+ {
+  "name": "07_leg_right",
+  "colour": "white",
+  "grams": 24.8,
+  "size": [
+   44.0,
+   28.0,
+   29.5
+  ],
+  "solids": 1,
+  "valid": true,
+  "print": "flat front down"
+ },
+ {
+  "name": "08_foot_left",
+  "colour": "white",
+  "grams": 9.3,
+  "size": [
+   59.1,
+   26.5,
+   38.4
+  ],
+  "solids": 1,
+  "valid": true,
+  "print": "as is"
+ },
+ {
+  "name": "09_foot_right",
+  "colour": "white",
+  "grams": 9.3,
+  "size": [
+   59.1,
+   26.5,
+   38.4
+  ],
+  "solids": 1,
+  "valid": true,
+  "print": "as is"
+ },
+ {
+  "name": "10_arm_left",
+  "colour": "pink",
+  "grams": 8.4,
+  "size": [
+   22.4,
+   51.5,
+   9.0
+  ],
+  "solids": 1,
+  "valid": true,
+  "print": "outside face down"
+ },
+ {
+  "name": "11_arm_right",
+  "colour": "pink",
+  "grams": 8.4,
+  "size": [
+   22.4,
+   51.5,
+   9.0
+  ],
+  "solids": 1,
+  "valid": true,
+  "print": "outside face down"
+ },
+ {
+  "name": "12_heart",
+  "colour": "pink",
+  "grams": 0.7,
+  "size": [
+   22.2,
+   24.6,
+   2.4
+  ],
+  "solids": 1,
+  "valid": true,
+  "print": ""
+ },
+ {
+  "name": "13_face_ring",
+  "colour": "pink",
+  "grams": 0.8,
+  "size": [
+   42.0,
+   42.0,
+   2.2
+  ],
+  "solids": 1,
+  "valid": true,
+  "print": ""
+ },
+ {
+  "name": "14_pat_button",
+  "colour": "pink",
+  "grams": 0.7,
+  "size": [
+   20.0,
+   20.0,
+   2.2
+  ],
+  "solids": 1,
+  "valid": true,
+  "print": ""
+ },
+ {
+  "name": "15_ear_left",
+  "colour": "pink",
+  "grams": 0.7,
+  "size": [
+   16.0,
+   16.0,
+   5.8
+  ],
+  "solids": 1,
+  "valid": true,
+  "print": "peg up"
+ },
+ {
+  "name": "16_ear_right",
+  "colour": "pink",
+  "grams": 0.7,
+  "size": [
+   16.0,
+   16.0,
+   5.8
+  ],
+  "solids": 1,
+  "valid": true,
+  "print": "peg up"
+ },
+ {
+  "name": "17_sole_left",
+  "colour": "pink",
+  "grams": 1.9,
+  "size": [
+   58.3,
+   25.7,
+   1.2
+  ],
+  "solids": 1,
+  "valid": true,
+  "print": ""
+ },
+ {
+  "name": "18_sole_right",
+  "colour": "pink",
+  "grams": 1.9,
+  "size": [
+   58.3,
+   25.7,
+   1.2
+  ],
+  "solids": 1,
+  "valid": true,
+  "print": ""
+ },
+ {
+  "name": "19_ankle_pin_left",
+  "colour": "pink",
+  "grams": 0.2,
+  "size": [
+   9.2,
+   9.2,
+   9.8
+  ],
+  "solids": 1,
+  "valid": true,
+  "print": "wide head down"
+ },
+ {
+  "name": "20_ankle_pin_right",
+  "colour": "pink",
+  "grams": 0.2,
+  "size": [
+   9.2,
+   9.2,
+   9.8
+  ],
+  "solids": 1,
+  "valid": true,
+  "print": "wide head down"
+ }
+]

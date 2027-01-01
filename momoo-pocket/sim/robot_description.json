@@ -1,0 +1,480 @@
+{
+ "name": "momoo_pocket",
+ "units": "mm",
+ "servo_info": {
+  "model": "MG90S",
+  "torque_nm": 0.15,
+  "speed": 8.0,
+  "note": "1-cell LiPo: weaker and slower than the 4.8 V datasheet figures"
+ },
+ "feedback": false,
+ "ground": -54.60000000000001,
+ "imu": [
+  -4.5,
+  0,
+  4
+ ],
+ "stand_height": 54.60000000000001,
+ "bodies": {
+  "torso": {
+   "parent": null,
+   "joint": null,
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  "head": {
+   "parent": "torso",
+   "joint": "neck_yaw",
+   "origin": [
+    7.5,
+    0,
+    70.0
+   ]
+  },
+  "L_arm": {
+   "parent": "torso",
+   "joint": "L_shoulder_pitch",
+   "origin": [
+    1.0,
+    39.5,
+    50.0
+   ]
+  },
+  "R_arm": {
+   "parent": "torso",
+   "joint": "R_shoulder_pitch",
+   "origin": [
+    1.0,
+    -39.5,
+    50.0
+   ]
+  },
+  "L_leg": {
+   "parent": "torso",
+   "joint": "L_hip_yaw",
+   "origin": [
+    -1.0,
+    21.0,
+    -5.0
+   ]
+  },
+  "L_foot": {
+   "parent": "L_leg",
+   "joint": "L_ankle_roll",
+   "origin": [
+    -1.0,
+    21.0,
+    -35.0
+   ]
+  },
+  "R_leg": {
+   "parent": "torso",
+   "joint": "R_hip_yaw",
+   "origin": [
+    -1.0,
+    -21.0,
+    -5.0
+   ]
+  },
+  "R_foot": {
+   "parent": "R_leg",
+   "joint": "R_ankle_roll",
+   "origin": [
+    -1.0,
+    -21.0,
+    -35.0
+   ]
+  }
+ },
+ "joints": [
+  {
+   "name": "neck_yaw",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "range": [
+    -1.2217,
+    1.2217
+   ]
+  },
+  {
+   "name": "L_shoulder_pitch",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "range": [
+    -2.9671,
+    1.0472
+   ]
+  },
+  {
+   "name": "R_shoulder_pitch",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "range": [
+    -2.9671,
+    1.0472
+   ]
+  },
+  {
+   "name": "L_hip_yaw",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "range": [
+    -0.4887,
+    0.4887
+   ]
+  },
+  {
+   "name": "L_ankle_roll",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "range": [
+    -0.4887,
+    0.4887
+   ]
+  },
+  {
+   "name": "R_hip_yaw",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "range": [
+    -0.4887,
+    0.4887
+   ]
+  },
+  {
+   "name": "R_ankle_roll",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "range": [
+    -0.4887,
+    0.4887
+   ]
+  }
+ ],
+ "geoms": [
+  {
+   "body": "torso",
+   "mesh": "meshes/02_torso_front.stl",
+   "mass_g": 41.84,
+   "colour": "white"
+  },
+  {
+   "body": "torso",
+   "mesh": "meshes/03_torso_back.stl",
+   "mass_g": 14.06,
+   "colour": "white"
+  },
+  {
+   "body": "head",
+   "mesh": "meshes/04_head.stl",
+   "mass_g": 17.04,
+   "colour": "white"
+  },
+  {
+   "body": "head",
+   "mesh": "meshes/05_head_back.stl",
+   "mass_g": 7.18,
+   "colour": "white"
+  },
+  {
+   "body": "L_leg",
+   "mesh": "meshes/06_leg_left.stl",
+   "mass_g": 24.77,
+   "colour": "white"
+  },
+  {
+   "body": "R_leg",
+   "mesh": "meshes/07_leg_right.stl",
+   "mass_g": 24.77,
+   "colour": "white"
+  },
+  {
+   "body": "L_foot",
+   "mesh": "meshes/08_foot_left.stl",
+   "mass_g": 9.27,
+   "colour": "white"
+  },
+  {
+   "body": "R_foot",
+   "mesh": "meshes/09_foot_right.stl",
+   "mass_g": 9.27,
+   "colour": "white"
+  },
+  {
+   "body": "L_arm",
+   "mesh": "meshes/10_arm_left.stl",
+   "mass_g": 8.42,
+   "colour": "pink"
+  },
+  {
+   "body": "R_arm",
+   "mesh": "meshes/11_arm_right.stl",
+   "mass_g": 8.42,
+   "colour": "pink"
+  },
+  {
+   "body": "torso",
+   "mesh": "meshes/12_heart.stl",
+   "mass_g": 0.75,
+   "colour": "pink"
+  },
+  {
+   "body": "head",
+   "mesh": "meshes/13_face_ring.stl",
+   "mass_g": 0.82,
+   "colour": "pink"
+  },
+  {
+   "body": "head",
+   "mesh": "meshes/14_pat_button.stl",
+   "mass_g": 0.73,
+   "colour": "pink"
+  },
+  {
+   "body": "head",
+   "mesh": "meshes/15_ear_left.stl",
+   "mass_g": 0.73,
+   "colour": "pink"
+  },
+  {
+   "body": "head",
+   "mesh": "meshes/16_ear_right.stl",
+   "mass_g": 0.73,
+   "colour": "pink"
+  },
+  {
+   "body": "L_foot",
+   "mesh": "meshes/17_sole_left.stl",
+   "mass_g": 1.87,
+   "colour": "pink"
+  },
+  {
+   "body": "R_foot",
+   "mesh": "meshes/18_sole_right.stl",
+   "mass_g": 1.87,
+   "colour": "pink"
+  },
+  {
+   "body": "L_leg",
+   "mesh": "meshes/19_ankle_pin_left.stl",
+   "mass_g": 0.2,
+   "colour": "pink"
+  },
+  {
+   "body": "R_leg",
+   "mesh": "meshes/20_ankle_pin_right.stl",
+   "mass_g": 0.2,
+   "colour": "pink"
+  },
+  {
+   "body": "torso",
+   "mesh": "meshes/servo_L_hip.stl",
+   "mass_g": 13.6,
+   "colour": "servo"
+  },
+  {
+   "body": "torso",
+   "mesh": "meshes/servo_R_hip.stl",
+   "mass_g": 13.6,
+   "colour": "servo"
+  },
+  {
+   "body": "torso",
+   "mesh": "meshes/servo_L_shoulder.stl",
+   "mass_g": 13.6,
+   "colour": "servo"
+  },
+  {
+   "body": "torso",
+   "mesh": "meshes/servo_R_shoulder.stl",
+   "mass_g": 13.6,
+   "colour": "servo"
+  },
+  {
+   "body": "torso",
+   "mesh": "meshes/servo_neck.stl",
+   "mass_g": 13.6,
+   "colour": "servo"
+  },
+  {
+   "body": "L_leg",
+   "mesh": "meshes/servo_L_ankle.stl",
+   "mass_g": 13.6,
+   "colour": "servo"
+  },
+  {
+   "body": "R_leg",
+   "mesh": "meshes/servo_R_ankle.stl",
+   "mass_g": 13.6,
+   "colour": "servo"
+  }
+ ],
+ "point_masses": [
+  {
+   "name": "battery",
+   "body": "torso",
+   "pos": [
+    -17.8,
+    -0.0,
+    18.5
+   ],
+   "mass_g": 20
+  },
+  {
+   "name": "charger",
+   "body": "torso",
+   "pos": [
+    -19.7,
+    0.0,
+    49.05
+   ],
+   "mass_g": 2.5
+  },
+  {
+   "name": "XIAO",
+   "body": "torso",
+   "pos": [
+    16.0,
+    0.0,
+    24.5
+   ],
+   "mass_g": 7
+  },
+  {
+   "name": "MPU6050",
+   "body": "torso",
+   "pos": [
+    -4.5,
+    0.0,
+    3.8
+   ],
+   "mass_g": 2
+  },
+  {
+   "name": "capacitor",
+   "body": "torso",
+   "pos": [
+    -14.5,
+    -19.5,
+    46.0
+   ],
+   "mass_g": 2.5
+  },
+  {
+   "name": "buzzer",
+   "body": "torso",
+   "pos": [
+    -14.5,
+    17.0,
+    40.25
+   ],
+   "mass_g": 2.5
+  },
+  {
+   "name": "OLED",
+   "body": "head",
+   "pos": [
+    18.0,
+    0.0,
+    100.5
+   ],
+   "mass_g": 5
+  },
+  {
+   "name": "VL53L0X",
+   "body": "head",
+   "pos": [
+    18.25,
+    0.0,
+    79.22
+   ],
+   "mass_g": 1.5
+  },
+  {
+   "name": "touch",
+   "body": "head",
+   "pos": [
+    2.0,
+    0.0,
+    116.0
+   ],
+   "mass_g": 1.5
+  },
+  {
+   "name": "wires",
+   "body": "torso",
+   "pos": [
+    -5,
+    0,
+    36
+   ],
+   "mass_g": 14
+  },
+  {
+   "name": "screws",
+   "body": "torso",
+   "pos": [
+    0,
+    0,
+    15
+   ],
+   "mass_g": 4
+  }
+ ],
+ "soles": [
+  {
+   "body": "L_foot",
+   "mesh": "meshes/17_sole_left.stl",
+   "center": [
+    0.3000000000000007,
+    24.75,
+    -54.00000000000001
+   ],
+   "size": [
+    59.1,
+    26.5,
+    1.2
+   ],
+   "r": 9.4
+  },
+  {
+   "body": "R_foot",
+   "mesh": "meshes/18_sole_right.stl",
+   "center": [
+    0.3000000000000007,
+    -24.75,
+    -54.00000000000001
+   ],
+   "size": [
+    59.1,
+    26.5,
+    1.2
+   ],
+   "r": 9.4
+  }
+ ]
+}

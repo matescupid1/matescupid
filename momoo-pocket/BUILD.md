@@ -1,0 +1,127 @@
+# Build Momoo Pocket
+
+Work in this order. Each step ends with a check; do not go on until it passes.
+
+## Safety first
+
+- A LiPo can burn. Never short it, pierce it or solder its two wires at the same time.
+- Connect the battery **last**, after the multimeter checks in step 3.
+- Battery plugs have no standard polarity. Measure which wire is +, do not trust the colours.
+- Charge only while you are in the room, with Momoo's switch **off**.
+- The charger board usually charges at 1 A. That is fine for a battery of about 1000 mAh or more. For a smaller
+  one its programming resistor must be changed: ask before charging.
+
+## 1. Print
+
+Bambu A1, PLA, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % infill. About 160 g white and 24 g pink.
+
+1. Print `print/stl/01_fit_test_PRINT_FIRST.stl` (white). A servo must slide into the frame, and a
+   servo horn must drop into the pocket. Too tight: see "If something does not fit" below.
+2. Print `print/PLATE_white.stl` with **tree supports on** (they are needed in the two
+   shoulder pockets of the torso).
+3. Print `print/PLATE_pink.stl` without supports.
+
+The parts are already lying the right way. Keep their orientation.
+
+## 2. Test the electronics on the table
+
+Before soldering anything permanently, use the breadboard and wires from the Elegoo kit.
+
+1. Arduino IDE: in Preferences add the board address
+   `https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json`,
+   install **esp32 by Espressif**, choose board **XIAO_ESP32S3**.
+2. Open `nova/NovaBenchTest/NovaBenchTest.ino` (in this repository) and upload it. Same wiring, so it tests every part.
+3. In the Serial Monitor (115200), `i` must find the screen, tilt sensor and laser. `t` tests touch, `b` the buzzer.
+   Servos need the battery power from step 3.
+
+## 3. Wiring
+
+| Part | Connect to XIAO |
+|---|---|
+| Neck servo signal (orange) | D10 |
+| Left arm / right arm signal | D9 / D8 |
+| Left hip / left ankle signal | D1 / D3 |
+| Right hip / right ankle signal | D0 / D2 |
+| OLED, MPU-6050, VL53L0X | SDA to D4, SCL to D5, power to **3V3**, GND |
+| TTP223 touch | I/O to D6, power to **3V3**, GND |
+| Passive buzzer | D7 through a 100 ohm resistor, other leg to GND |
+
+Left and right are always **Momoo's** left and right.
+
+Power:
+
+```
+battery + ── TP4056 B+      TP4056 OUT+ ── switch ──┬── all servo + (red)
+battery - ── TP4056 B-                              ├── 1000 uF capacitor +
+                                                    └── 1N5817 ──▶|── XIAO 5V, 100 uF capacitor +
+                            TP4056 OUT- ── all GND: servos (brown), XIAO, sensors, both capacitors -
+```
+
+- The ring on the 1N5817 points **to the XIAO**. The stripe on a capacitor marks **minus**.
+- The switch sits between the charger and everything else.
+- The 100 ohm resistor and 100 uF capacitor come from the Elegoo kit.
+- Cover every joint with heat-shrink or tape.
+
+**Check, before the battery is connected** (multimeter on beep/continuity, switch on): no steady beep between servo + and
+GND, none between XIAO 5V and GND, none between 3V3 and GND. A short chirp from a capacitor is fine.
+**Check, battery connected:** about 3.7-4.2 V on the servo rail, slightly less at XIAO 5V. Anything hot or smelling: switch off.
+
+Then run the bench test again: `1` to `7` wiggle the servos one by one, and `c` holds all at the centre.
+
+## 4. Assemble
+
+![Exploded view](renders/exploded.png)
+
+Keep all servos **centred** (bench test, `c`) whenever you push a horn on. Turn screws in
+gently: PLA strips easily.
+
+1. **Horns into parts.** Screw a servo horn into each pocket with two M2x6: both legs (top), both feet
+   (tall rear post), both arms, head (bottom). Arms take a one-sided horn; if you only have double ones, cut one side off.
+2. **Torso servos.** From outside, slide in the neck servo (top), two shoulder servos (sides) and two hip
+   servos (bottom). Two M2x8 each. Lead the cables inside.
+3. **Torso electronics.** XIAO behind the heart hole, USB-C down. MPU-6050 flat on the floor behind the leg-cable
+   hole. Battery upright behind it. Charger above the battery, its USB-C at the slot in the back. Switch in
+   the back cover. Fix boards with a little hot glue, never on the battery's flat side or on hot chips.
+4. **Legs.** Push each leg onto its hip servo pointing straight ahead. Put the horn's centre screw in from below, through the leg.
+   **Do this before the ankle servo goes in.**
+5. **Ankles.** Slide the ankle servo into the back of the leg, two M2x8. Push the foot on, level, and fit its centre screw. Put the
+   pink pin through the front post and fix it with one M2x8. The foot must still swing freely.
+6. **Head.** OLED behind the window, laser behind the "mouth" (remove its protective film), touch sensor under the top.
+   Feed the cables through the hole in the torso top. Push the head on, looking ahead. Its centre screw goes in
+   through the hole in the head top.
+7. **Arms.** Push on hanging straight down, centre screw.
+8. Turn every joint by hand, slowly, with the power off: no cable may catch. Close the torso (four M2x8) and
+   head (two M2x8).
+9. Glue on the heart, face ring, ears, pat button (it covers the head screw) and soles.
+
+## 5. Put Momoo's brain in
+
+1. Arduino IDE, Library Manager: install **Adafruit SSD1306**, **Adafruit GFX Library** and **VL53L0X by Pololu**.
+2. Open `firmware/MomooPocket/MomooPocket.ino`. Set Tools > PSRAM to **OPI PSRAM**. Upload.
+3. On your phone, join Wi-Fi **Momoo**, password **momoo1234**, and open `http://192.168.4.1`.
+
+## 6. Set up (once)
+
+Hold Momoo in your hand, feet free. On the phone page open **Set-up**:
+
+1. **Servos.** Press Test for each. If it moves opposite to what the page says, press Flip. Then use - and + until it
+   stands straight.
+2. **Tilt sensor.** Standing on a flat table: A. Tipped forward about 30 degrees: B. Then check that "Lean now" follows
+   your hand. Walking stays locked until this is done.
+3. **Screen.** Turn the face around if it is upside down.
+4. **Home Wi-Fi and Hub** (optional), for talking and for sending new skills.
+
+Now try *stand*, *wave*, then *Forward* on the **floor**. Then let it practise: facing a wall, 30-100 cm away.
+
+## If something does not fit
+
+Measure first. Numbers are at the top of `cad/pocket_gen.py`: `TOL` loosens the tight places. Send me the
+fit-test result and I can change them for you.
+
+| Problem | Try |
+|---|---|
+| Restarts when it moves | Battery low, or the 1000 uF capacitor missing or the wrong way round |
+| A servo buzzes at rest | Trim it a degree or two; check that the horn is not jammed |
+| Falls over while standing | Repeat Set-up steps 1 and 2 |
+| Shuffles on the spot | Dust-free soles, then let it practise on that floor |
+| Page does not open | Join the "Momoo" Wi-Fi again and switch mobile data off |

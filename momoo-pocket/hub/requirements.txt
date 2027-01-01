@@ -1,0 +1,7 @@
+anthropic>=2.0
+fastapi
+uvicorn
+python-multipart
+faster-whisper
+edge-tts
+requests

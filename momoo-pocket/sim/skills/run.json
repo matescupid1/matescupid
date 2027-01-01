@@ -1,0 +1,554 @@
+{
+ "desc": "run (from cmu_09_01_run.bvh)",
+ "loop": true,
+ "interp": "linear",
+ "cmd": [
+  0.04,
+  0.0,
+  0.0
+ ],
+ "source": "cmu_09_01_run.bvh",
+ "scale": 0.5,
+ "keys": [
+  {
+   "t": 0.0,
+   "pose": {
+    "L_hip_yaw": -0.2252,
+    "R_hip_yaw": -0.2252,
+    "L_ankle_roll": 0.1546,
+    "R_ankle_roll": 0.1546,
+    "L_shoulder_pitch": -0.0337,
+    "R_shoulder_pitch": 0.7162,
+    "neck_yaw": -0.1864
+   }
+  },
+  {
+   "t": 0.0202,
+   "pose": {
+    "L_hip_yaw": -0.252,
+    "R_hip_yaw": -0.252,
+    "L_ankle_roll": 0.1139,
+    "R_ankle_roll": 0.1139,
+    "L_shoulder_pitch": -0.0401,
+    "R_shoulder_pitch": 0.7465,
+    "neck_yaw": -0.1984
+   }
+  },
+  {
+   "t": 0.0404,
+   "pose": {
+    "L_hip_yaw": -0.2779,
+    "R_hip_yaw": -0.2779,
+    "L_ankle_roll": 0.0613,
+    "R_ankle_roll": 0.0613,
+    "L_shoulder_pitch": -0.041,
+    "R_shoulder_pitch": 0.7746,
+    "neck_yaw": -0.1995
+   }
+  },
+  {
+   "t": 0.0607,
+   "pose": {
+    "L_hip_yaw": -0.3029,
+    "R_hip_yaw": -0.3029,
+    "L_ankle_roll": -0.0035,
+    "R_ankle_roll": -0.0035,
+    "L_shoulder_pitch": -0.0333,
+    "R_shoulder_pitch": 0.8027,
+    "neck_yaw": -0.1974
+   }
+  },
+  {
+   "t": 0.0809,
+   "pose": {
+    "L_hip_yaw": -0.321,
+    "R_hip_yaw": -0.321,
+    "L_ankle_roll": -0.0668,
+    "R_ankle_roll": -0.0668,
+    "L_shoulder_pitch": -0.0246,
+    "R_shoulder_pitch": 0.8212,
+    "neck_yaw": -0.1897
+   }
+  },
+  {
+   "t": 0.1011,
+   "pose": {
+    "L_hip_yaw": -0.3125,
+    "R_hip_yaw": -0.3125,
+    "L_ankle_roll": -0.1172,
+    "R_ankle_roll": -0.1172,
+    "L_shoulder_pitch": -0.0021,
+    "R_shoulder_pitch": 0.8307,
+    "neck_yaw": -0.1889
+   }
+  },
+  {
+   "t": 0.1213,
+   "pose": {
+    "L_hip_yaw": -0.293,
+    "R_hip_yaw": -0.293,
+    "L_ankle_roll": -0.1532,
+    "R_ankle_roll": -0.1532,
+    "L_shoulder_pitch": 0.0287,
+    "R_shoulder_pitch": 0.8303,
+    "neck_yaw": -0.1851
+   }
+  },
+  {
+   "t": 0.1415,
+   "pose": {
+    "L_hip_yaw": -0.2745,
+    "R_hip_yaw": -0.2745,
+    "L_ankle_roll": -0.1776,
+    "R_ankle_roll": -0.1776,
+    "L_shoulder_pitch": 0.0735,
+    "R_shoulder_pitch": 0.821,
+    "neck_yaw": -0.1856
+   }
+  },
+  {
+   "t": 0.1618,
+   "pose": {
+    "L_hip_yaw": -0.2498,
+    "R_hip_yaw": -0.2498,
+    "L_ankle_roll": -0.192,
+    "R_ankle_roll": -0.192,
+    "L_shoulder_pitch": 0.1287,
+    "R_shoulder_pitch": 0.8012,
+    "neck_yaw": -0.1845
+   }
+  },
+  {
+   "t": 0.182,
+   "pose": {
+    "L_hip_yaw": -0.2237,
+    "R_hip_yaw": -0.2237,
+    "L_ankle_roll": -0.202,
+    "R_ankle_roll": -0.202,
+    "L_shoulder_pitch": 0.1852,
+    "R_shoulder_pitch": 0.773,
+    "neck_yaw": -0.1787
+   }
+  },
+  {
+   "t": 0.2022,
+   "pose": {
+    "L_hip_yaw": -0.1955,
+    "R_hip_yaw": -0.1955,
+    "L_ankle_roll": -0.2079,
+    "R_ankle_roll": -0.2079,
+    "L_shoulder_pitch": 0.2414,
+    "R_shoulder_pitch": 0.744,
+    "neck_yaw": -0.177
+   }
+  },
+  {
+   "t": 0.2224,
+   "pose": {
+    "L_hip_yaw": -0.1696,
+    "R_hip_yaw": -0.1696,
+    "L_ankle_roll": -0.2115,
+    "R_ankle_roll": -0.2115,
+    "L_shoulder_pitch": 0.2909,
+    "R_shoulder_pitch": 0.7051,
+    "neck_yaw": -0.1656
+   }
+  },
+  {
+   "t": 0.2426,
+   "pose": {
+    "L_hip_yaw": -0.1458,
+    "R_hip_yaw": -0.1458,
+    "L_ankle_roll": -0.213,
+    "R_ankle_roll": -0.213,
+    "L_shoulder_pitch": 0.3454,
+    "R_shoulder_pitch": 0.6501,
+    "neck_yaw": -0.1305
+   }
+  },
+  {
+   "t": 0.2629,
+   "pose": {
+    "L_hip_yaw": -0.1257,
+    "R_hip_yaw": -0.1257,
+    "L_ankle_roll": -0.2136,
+    "R_ankle_roll": -0.2136,
+    "L_shoulder_pitch": 0.4059,
+    "R_shoulder_pitch": 0.5887,
+    "neck_yaw": -0.1025
+   }
+  },
+  {
+   "t": 0.2831,
+   "pose": {
+    "L_hip_yaw": -0.0955,
+    "R_hip_yaw": -0.0955,
+    "L_ankle_roll": -0.2135,
+    "R_ankle_roll": -0.2135,
+    "L_shoulder_pitch": 0.4716,
+    "R_shoulder_pitch": 0.5169,
+    "neck_yaw": -0.0865
+   }
+  },
+  {
+   "t": 0.3033,
+   "pose": {
+    "L_hip_yaw": -0.0582,
+    "R_hip_yaw": -0.0582,
+    "L_ankle_roll": -0.2131,
+    "R_ankle_roll": -0.2131,
+    "L_shoulder_pitch": 0.5416,
+    "R_shoulder_pitch": 0.4327,
+    "neck_yaw": -0.0827
+   }
+  },
+  {
+   "t": 0.3235,
+   "pose": {
+    "L_hip_yaw": -0.0163,
+    "R_hip_yaw": -0.0163,
+    "L_ankle_roll": -0.2127,
+    "R_ankle_roll": -0.2127,
+    "L_shoulder_pitch": 0.6002,
+    "R_shoulder_pitch": 0.3534,
+    "neck_yaw": -0.0802
+   }
+  },
+  {
+   "t": 0.3438,
+   "pose": {
+    "L_hip_yaw": 0.0327,
+    "R_hip_yaw": 0.0327,
+    "L_ankle_roll": -0.2115,
+    "R_ankle_roll": -0.2115,
+    "L_shoulder_pitch": 0.6444,
+    "R_shoulder_pitch": 0.2918,
+    "neck_yaw": -0.0743
+   }
+  },
+  {
+   "t": 0.364,
+   "pose": {
+    "L_hip_yaw": 0.0859,
+    "R_hip_yaw": 0.0859,
+    "L_ankle_roll": -0.2094,
+    "R_ankle_roll": -0.2094,
+    "L_shoulder_pitch": 0.6813,
+    "R_shoulder_pitch": 0.2447,
+    "neck_yaw": -0.0561
+   }
+  },
+  {
+   "t": 0.3842,
+   "pose": {
+    "L_hip_yaw": 0.1249,
+    "R_hip_yaw": 0.1249,
+    "L_ankle_roll": -0.2061,
+    "R_ankle_roll": -0.2061,
+    "L_shoulder_pitch": 0.7121,
+    "R_shoulder_pitch": 0.1959,
+    "neck_yaw": -0.0142
+   }
+  },
+  {
+   "t": 0.4044,
+   "pose": {
+    "L_hip_yaw": 0.1617,
+    "R_hip_yaw": 0.1617,
+    "L_ankle_roll": -0.1996,
+    "R_ankle_roll": -0.1996,
+    "L_shoulder_pitch": 0.7397,
+    "R_shoulder_pitch": 0.1674,
+    "neck_yaw": 0.0314
+   }
+  },
+  {
+   "t": 0.4246,
+   "pose": {
+    "L_hip_yaw": 0.2023,
+    "R_hip_yaw": 0.2023,
+    "L_ankle_roll": -0.1855,
+    "R_ankle_roll": -0.1855,
+    "L_shoulder_pitch": 0.7664,
+    "R_shoulder_pitch": 0.1516,
+    "neck_yaw": 0.0634
+   }
+  },
+  {
+   "t": 0.4449,
+   "pose": {
+    "L_hip_yaw": 0.2326,
+    "R_hip_yaw": 0.2326,
+    "L_ankle_roll": -0.1631,
+    "R_ankle_roll": -0.1631,
+    "L_shoulder_pitch": 0.7872,
+    "R_shoulder_pitch": 0.1371,
+    "neck_yaw": 0.0693
+   }
+  },
+  {
+   "t": 0.4651,
+   "pose": {
+    "L_hip_yaw": 0.2645,
+    "R_hip_yaw": 0.2645,
+    "L_ankle_roll": -0.1232,
+    "R_ankle_roll": -0.1232,
+    "L_shoulder_pitch": 0.8087,
+    "R_shoulder_pitch": 0.129,
+    "neck_yaw": 0.0667
+   }
+  },
+  {
+   "t": 0.4853,
+   "pose": {
+    "L_hip_yaw": 0.2959,
+    "R_hip_yaw": 0.2959,
+    "L_ankle_roll": -0.0634,
+    "R_ankle_roll": -0.0634,
+    "L_shoulder_pitch": 0.8279,
+    "R_shoulder_pitch": 0.1321,
+    "neck_yaw": 0.0605
+   }
+  },
+  {
+   "t": 0.5055,
+   "pose": {
+    "L_hip_yaw": 0.3244,
+    "R_hip_yaw": 0.3244,
+    "L_ankle_roll": 0.0105,
+    "R_ankle_roll": 0.0105,
+    "L_shoulder_pitch": 0.8417,
+    "R_shoulder_pitch": 0.1429,
+    "neck_yaw": 0.0648
+   }
+  },
+  {
+   "t": 0.5257,
+   "pose": {
+    "L_hip_yaw": 0.3312,
+    "R_hip_yaw": 0.3312,
+    "L_ankle_roll": 0.08,
+    "R_ankle_roll": 0.08,
+    "L_shoulder_pitch": 0.8509,
+    "R_shoulder_pitch": 0.1488,
+    "neck_yaw": 0.0643
+   }
+  },
+  {
+   "t": 0.546,
+   "pose": {
+    "L_hip_yaw": 0.3108,
+    "R_hip_yaw": 0.3108,
+    "L_ankle_roll": 0.1352,
+    "R_ankle_roll": 0.1352,
+    "L_shoulder_pitch": 0.8488,
+    "R_shoulder_pitch": 0.1579,
+    "neck_yaw": 0.0674
+   }
+  },
+  {
+   "t": 0.5662,
+   "pose": {
+    "L_hip_yaw": 0.2891,
+    "R_hip_yaw": 0.2891,
+    "L_ankle_roll": 0.1714,
+    "R_ankle_roll": 0.1714,
+    "L_shoulder_pitch": 0.8363,
+    "R_shoulder_pitch": 0.1766,
+    "neck_yaw": 0.0724
+   }
+  },
+  {
+   "t": 0.5864,
+   "pose": {
+    "L_hip_yaw": 0.2716,
+    "R_hip_yaw": 0.2716,
+    "L_ankle_roll": 0.194,
+    "R_ankle_roll": 0.194,
+    "L_shoulder_pitch": 0.8101,
+    "R_shoulder_pitch": 0.1989,
+    "neck_yaw": 0.0611
+   }
+  },
+  {
+   "t": 0.6066,
+   "pose": {
+    "L_hip_yaw": 0.2511,
+    "R_hip_yaw": 0.2511,
+    "L_ankle_roll": 0.2066,
+    "R_ankle_roll": 0.2066,
+    "L_shoulder_pitch": 0.779,
+    "R_shoulder_pitch": 0.2311,
+    "neck_yaw": 0.047
+   }
+  },
+  {
+   "t": 0.6268,
+   "pose": {
+    "L_hip_yaw": 0.224,
+    "R_hip_yaw": 0.224,
+    "L_ankle_roll": 0.2143,
+    "R_ankle_roll": 0.2143,
+    "L_shoulder_pitch": 0.7376,
+    "R_shoulder_pitch": 0.2635,
+    "neck_yaw": 0.0361
+   }
+  },
+  {
+   "t": 0.6471,
+   "pose": {
+    "L_hip_yaw": 0.1957,
+    "R_hip_yaw": 0.1957,
+    "L_ankle_roll": 0.2196,
+    "R_ankle_roll": 0.2196,
+    "L_shoulder_pitch": 0.6882,
+    "R_shoulder_pitch": 0.2881,
+    "neck_yaw": 0.0328
+   }
+  },
+  {
+   "t": 0.6673,
+   "pose": {
+    "L_hip_yaw": 0.1729,
+    "R_hip_yaw": 0.1729,
+    "L_ankle_roll": 0.2228,
+    "R_ankle_roll": 0.2228,
+    "L_shoulder_pitch": 0.6318,
+    "R_shoulder_pitch": 0.3145,
+    "neck_yaw": 0.0163
+   }
+  },
+  {
+   "t": 0.6875,
+   "pose": {
+    "L_hip_yaw": 0.1527,
+    "R_hip_yaw": 0.1527,
+    "L_ankle_roll": 0.225,
+    "R_ankle_roll": 0.225,
+    "L_shoulder_pitch": 0.5621,
+    "R_shoulder_pitch": 0.34,
+    "neck_yaw": -0.0035
+   }
+  },
+  {
+   "t": 0.7077,
+   "pose": {
+    "L_hip_yaw": 0.126,
+    "R_hip_yaw": 0.126,
+    "L_ankle_roll": 0.2256,
+    "R_ankle_roll": 0.2256,
+    "L_shoulder_pitch": 0.4813,
+    "R_shoulder_pitch": 0.3782,
+    "neck_yaw": -0.0236
+   }
+  },
+  {
+   "t": 0.7279,
+   "pose": {
+    "L_hip_yaw": 0.0924,
+    "R_hip_yaw": 0.0924,
+    "L_ankle_roll": 0.2259,
+    "R_ankle_roll": 0.2259,
+    "L_shoulder_pitch": 0.39,
+    "R_shoulder_pitch": 0.4198,
+    "neck_yaw": -0.0156
+   }
+  },
+  {
+   "t": 0.7482,
+   "pose": {
+    "L_hip_yaw": 0.0402,
+    "R_hip_yaw": 0.0402,
+    "L_ankle_roll": 0.2255,
+    "R_ankle_roll": 0.2255,
+    "L_shoulder_pitch": 0.2937,
+    "R_shoulder_pitch": 0.4712,
+    "neck_yaw": -0.012
+   }
+  },
+  {
+   "t": 0.7684,
+   "pose": {
+    "L_hip_yaw": 0.0005,
+    "R_hip_yaw": 0.0005,
+    "L_ankle_roll": 0.2253,
+    "R_ankle_roll": 0.2253,
+    "L_shoulder_pitch": 0.2001,
+    "R_shoulder_pitch": 0.5139,
+    "neck_yaw": -0.012
+   }
+  },
+  {
+   "t": 0.7886,
+   "pose": {
+    "L_hip_yaw": -0.0459,
+    "R_hip_yaw": -0.0459,
+    "L_ankle_roll": 0.224,
+    "R_ankle_roll": 0.224,
+    "L_shoulder_pitch": 0.1317,
+    "R_shoulder_pitch": 0.555,
+    "neck_yaw": -0.0296
+   }
+  },
+  {
+   "t": 0.8088,
+   "pose": {
+    "L_hip_yaw": -0.0887,
+    "R_hip_yaw": -0.0887,
+    "L_ankle_roll": 0.2211,
+    "R_ankle_roll": 0.2211,
+    "L_shoulder_pitch": 0.082,
+    "R_shoulder_pitch": 0.5888,
+    "neck_yaw": -0.055
+   }
+  },
+  {
+   "t": 0.829,
+   "pose": {
+    "L_hip_yaw": -0.134,
+    "R_hip_yaw": -0.134,
+    "L_ankle_roll": 0.2153,
+    "R_ankle_roll": 0.2153,
+    "L_shoulder_pitch": 0.0389,
+    "R_shoulder_pitch": 0.6227,
+    "neck_yaw": -0.0901
+   }
+  },
+  {
+   "t": 0.8493,
+   "pose": {
+    "L_hip_yaw": -0.1675,
+    "R_hip_yaw": -0.1675,
+    "L_ankle_roll": 0.2036,
+    "R_ankle_roll": 0.2036,
+    "L_shoulder_pitch": 0.01,
+    "R_shoulder_pitch": 0.6549,
+    "neck_yaw": -0.1286
+   }
+  },
+  {
+   "t": 0.8695,
+   "pose": {
+    "L_hip_yaw": -0.1975,
+    "R_hip_yaw": -0.1975,
+    "L_ankle_roll": 0.1865,
+    "R_ankle_roll": 0.1865,
+    "L_shoulder_pitch": -0.0136,
+    "R_shoulder_pitch": 0.687,
+    "neck_yaw": -0.1692
+   }
+  },
+  {
+   "t": 0.8897,
+   "pose": {
+    "L_hip_yaw": -0.2252,
+    "R_hip_yaw": -0.2252,
+    "L_ankle_roll": 0.1546,
+    "R_ankle_roll": 0.1546,
+    "L_shoulder_pitch": -0.0337,
+    "R_shoulder_pitch": 0.7162,
+    "neck_yaw": -0.1864
+   }
+  }
+ ]
+}
