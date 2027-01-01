@@ -25,6 +25,7 @@ from skills import BUILTIN_TASKS, get_motion
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONTROL_DT = 0.02            # 50 Hz, the servo frame rate
 HISTORY = 3
+SOFT = 0.05                 # how fast the rhythm follows a new command (share per step)
 V_MAX, W_MAX = 0.045, 0.8     # command that means "full speed" (m/s, rad/s)
 LOWPASS = 0.5                # servo targets are smoothed by this much every step
 # shuffle rhythm: frequency (Hz), hip swing, ankle rock (rad), outward ankle lean (rad), ankle phase (rad),
@@ -98,7 +99,9 @@ class MomooEnv(gym.Env):
     def reference(self, t):
         if self.task == "walk":
             g, q = self.gait, self.default.copy()
-            s, w, mv = self.cmd[0] / V_MAX, g["turn"] * self.cmd[2] / W_MAX, self._moving()
+            c = self.cmd_soft                               # soft starts and stops
+            s, w = c[0] / V_MAX, g["turn"] * c[2] / W_MAX
+            mv = float(np.clip((abs(c[0]) / V_MAX + abs(c[2]) / W_MAX) * 2.5, 0, 1))
             ph = self.gait_phase + 2 * np.pi * g["freq"] * (t - self.t)
             si, sa = (np.tanh(g["hold"] * np.sin(p)) / np.tanh(g["hold"]) for p in (ph, ph + g["phase"]))
             q[self.idx["L_hip_yaw"]] = g["hip"] * np.clip(s - w, -1, 1) * si
@@ -107,6 +110,7 @@ class MomooEnv(gym.Env):
             q[self.idx["R_ankle_roll"]] = mv * (g["ankle"] * sa - g["lean"])
             q[self.idx["L_shoulder_pitch"]] = 0.35 * s * si
             q[self.idx["R_shoulder_pitch"]] = -0.35 * s * si
+            q[self.idx["neck_yaw"]] = -self.head                # the head stays forward while the body swings
             return q
         if self.motion is None:
             return self.default
@@ -197,6 +201,7 @@ class MomooEnv(gym.Env):
             self.t = float(self.rng.uniform(0, self.motion["T"])) if self.travel or self.rng.random() < 0.3 else 0.0
         self.gait_phase = float(self.rng.uniform(0, 2 * np.pi)) if self.randomize else 0.0
         self.cmd = self._sample_cmd()
+        self.cmd_soft, self.head, self.w_last = np.zeros(3), 0.0, np.zeros(3)
         self.target = self.reference(self.t).copy() if self.motion else self.default.copy()
         self.d.qpos[self.qadr] = self.target + self.offset
         self.d.qpos[2] = self.stand_h + 0.001
@@ -212,6 +217,8 @@ class MomooEnv(gym.Env):
 
     def step(self, action):
         a = np.clip(action, -1, 1)
+        self.cmd_soft = self.cmd_soft + (self.cmd - self.cmd_soft) * SOFT
+        self.head = float(np.clip(0.97 * self.head + (self.hist[-1][5] / 0.25 - self.cmd_soft[2]) * CONTROL_DT, -0.6, 0.6))
         ref = self.reference(self.t + CONTROL_DT)
         goal = np.clip(ref + a * self.action_scale, self.jrange[:, 0], self.jrange[:, 1])
         old, self.target = self.target, self.target + (goal - self.target) * LOWPASS
@@ -237,13 +244,15 @@ class MomooEnv(gym.Env):
         self.w_avg = w[2] * k + (1 - k) * (self.w_avg if self.steps > 1 else self.cmd[2])
         contact = self._foot_contacts()
         rate = float(np.sum((a - self.last_action) ** 2))
-        info = {"speed": float(v[0]), "turn": float(w[2])}
+        info = {"speed": float(v[0]), "turn": float(w[2]), "wobble": w}
         r = 0.4 + 0.5 * up - 0.03 * rate - 0.01 * torque_sq - 0.01 * float(np.sum(a ** 2))
         if self.task == "walk":
             e = ((self.v_avg[0] - self.cmd[0]) / V_MAX) ** 2 + (self.v_avg[1] / V_MAX) ** 2 * 0.5
             r += 1.5 * np.exp(-e / 0.3) + 1.0 * np.exp(-((self.w_avg - self.cmd[2]) / W_MAX) ** 2 / 0.1)
             r += 1.5 * np.clip(self.v_avg[0] * self.cmd[0] / V_MAX ** 2 + self.w_avg * self.cmd[2] / W_MAX ** 2, -0.5, 1)
-            r -= 0.02 * float(w[0] ** 2 + w[1] ** 2)
+            r -= 0.05 * float(w[0] ** 2 + w[1] ** 2) + 0.03 * float((w[2] - self.cmd[2]) ** 2)      # glide, do not wobble
+            r -= 0.07 * rate + 3e-5 * float(np.sum((w - self.w_last) ** 2)) / CONTROL_DT ** 2 * CONTROL_DT
+            self.w_last = w.copy()
             if self._moving() < 0.1:
                 r -= 0.3 * (2 - contact.sum())
         elif self.motion is not None:

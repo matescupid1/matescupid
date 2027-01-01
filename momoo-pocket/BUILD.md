@@ -106,7 +106,8 @@ gently: PLA strips easily.
 7. **Arms.** Push on hanging straight down, centre screw.
 8. Turn every joint by hand, slowly, with the power off: no cable may catch. Plug the battery in last, then close the torso (four M2x8) and
    head (two M2x8).
-9. Glue on the heart, face ring, ears, pat button (it covers the head screw) and soles.
+9. Glue on the heart, face ring, ears, pat button (it covers the head screw), knee pads (in the oval seats), soles and the pink toe caps.
+   Toe caps go on last: the slot faces back, around the front ankle post, and no glue may reach the ankle pin.
 
 ## 5. Put Momoo's brain in
 

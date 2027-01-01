@@ -10,7 +10,7 @@ import numpy as np
 import momoo_env as E
 
 KEYS = ("freq", "hip", "ankle", "lean", "phase", "hold", "turn")
-LO, HI = np.array([1.4, 0.3, 0.12, -0.07, -2.2, 0.3, -0.8]), np.array([2.0, 0.46, 0.35, 0.05, -0.9, 2.0, -0.1])
+LO, HI = np.array([1.4, 0.2, 0.10, -0.07, -2.2, 0.2, -0.8]), np.array([2.3, 0.46, 0.30, 0.05, -0.9, 1.2, -0.1])
 # phase around -90 degrees: lean over one foot, and twist while standing on it. turn < 0 follows from that.
 env = None
 
@@ -27,16 +27,17 @@ def score(x, full=False):
             env.next_push = 99
             env.cmd = np.array([cmd[0] * E.V_MAX, 0, cmd[1] * E.W_MAX])
             p0, yaw = env.d.qpos[:2].copy(), 0.0
-            n, fell = 190, False
+            n, fell, wob = 190, False, 0.0
             for i in range(n):
                 _, _, fell, _, info = env.step(np.zeros(env.nu))
                 yaw += info["turn"] * E.CONTROL_DT
+                wob += float(np.sum((info["wobble"] - [0, 0, info["turn"] * 0 + env.cmd_soft[2]]) ** 2)) / n
                 if fell:
                     break
             d = env.d.qpos[:2] - p0
-            out.append((d[0] / 3.8 if cmd[0] else yaw / 3.8, abs(d[1]) / 3.8, fell, i))
+            out.append((d[0] / 3.8 if cmd[0] else yaw / 3.8, abs(d[1]) / 3.8, fell, wob))
     o = np.array(out, float)
-    s = o[:4, 0].mean() / E.V_MAX - 0.5 * o[:4, 1].mean() / E.V_MAX - np.abs(o[4:, 0] / E.W_MAX - 1).mean() - 2.0 * o[:, 2].mean()
+    s = 1.5 * min(o[:4, 0].mean() / E.V_MAX, 1.0) - 0.5 * o[:4, 1].mean() / E.V_MAX - np.abs(o[4:, 0] / E.W_MAX - 1).mean() - 2.0 * o[:, 2].mean() - 0.08 * o[:, 3].mean()
     return (s, o) if full else s
 
 
@@ -59,5 +60,5 @@ if __name__ == "__main__":
             best, bs = mean[0], S[0]
     s, o = score(best, True)
     print(f"best rhythm {dict(zip(KEYS, best.round(3)))}  score {s:.2f}")
-    print(f"forward {o[:4, 0].mean() * 100:.1f} cm/s, turning {np.degrees(o[4:, 0].mean()):.0f} deg/s, falls {int(o[:, 2].sum())}/8  (rhythm only, nothing learned yet)")
+    print(f"forward {o[:4, 0].mean() * 100:.1f} cm/s, turning {np.degrees(o[4:, 0].mean()):.0f} deg/s, falls {int(o[:, 2].sum())}/8  wobble {o[:4, 3].mean():.1f}  (rhythm only, nothing learned yet)")
     json.dump(dict(zip(KEYS, [round(float(v), 4) for v in best])), open("gait.json", "w"))

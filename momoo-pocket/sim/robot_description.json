@@ -203,25 +203,25 @@
   {
    "body": "L_leg",
    "mesh": "meshes/06_leg_left.stl",
-   "mass_g": 24.77,
+   "mass_g": 24.63,
    "colour": "white"
   },
   {
    "body": "R_leg",
    "mesh": "meshes/07_leg_right.stl",
-   "mass_g": 24.77,
+   "mass_g": 24.63,
    "colour": "white"
   },
   {
    "body": "L_foot",
    "mesh": "meshes/08_foot_left.stl",
-   "mass_g": 9.27,
+   "mass_g": 9.54,
    "colour": "white"
   },
   {
    "body": "R_foot",
    "mesh": "meshes/09_foot_right.stl",
-   "mass_g": 9.27,
+   "mass_g": 9.54,
    "colour": "white"
   },
   {
@@ -269,13 +269,13 @@
   {
    "body": "L_foot",
    "mesh": "meshes/17_sole_left.stl",
-   "mass_g": 1.87,
+   "mass_g": 1.97,
    "colour": "pink"
   },
   {
    "body": "R_foot",
    "mesh": "meshes/18_sole_right.stl",
-   "mass_g": 1.87,
+   "mass_g": 1.97,
    "colour": "pink"
   },
   {
@@ -288,6 +288,30 @@
    "body": "R_leg",
    "mesh": "meshes/20_ankle_pin_right.stl",
    "mass_g": 0.2,
+   "colour": "pink"
+  },
+  {
+   "body": "L_foot",
+   "mesh": "meshes/21_toe_cap_left.stl",
+   "mass_g": 2.6,
+   "colour": "pink"
+  },
+  {
+   "body": "R_foot",
+   "mesh": "meshes/22_toe_cap_right.stl",
+   "mass_g": 2.6,
+   "colour": "pink"
+  },
+  {
+   "body": "L_leg",
+   "mesh": "meshes/23_knee_pad_left.stl",
+   "mass_g": 0.39,
+   "colour": "pink"
+  },
+  {
+   "body": "R_leg",
+   "mesh": "meshes/24_knee_pad_right.stl",
+   "mass_g": 0.39,
    "colour": "pink"
   },
   {
@@ -450,31 +474,31 @@
    "body": "L_foot",
    "mesh": "meshes/17_sole_left.stl",
    "center": [
-    0.3000000000000007,
+    3.3000000000000007,
     24.75,
     -54.00000000000001
    ],
    "size": [
-    59.1,
+    63.300000000000004,
     26.5,
     1.2
    ],
-   "r": 9.4
+   "r": 9.0
   },
   {
    "body": "R_foot",
    "mesh": "meshes/18_sole_right.stl",
    "center": [
-    0.3000000000000007,
+    3.3000000000000007,
     -24.75,
     -54.00000000000001
    ],
    "size": [
-    59.1,
+    63.300000000000004,
     26.5,
     1.2
    ],
-   "r": 9.4
+   "r": 9.0
   }
  ]
 }

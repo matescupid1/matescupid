@@ -319,6 +319,7 @@ def make_leg(s=1):
     body = body.cut(box(x0 + WELL + 4.9, x0 + WELL + SV["seat"] + 0.6, y - 6.5, y + 6.5, c - 11.7, c + 11.7))
     body = body.cut(box(x0 + WELL + 8, x0 + WELL + SV["seat"] + 0.6, y - h - 1, y, c + 3.5, c + 9.5))   # cable, inner side
     body = body.cut(place(horn_cut(through=90, open_ended=True), (HIP_X, y, LEG_TOP), (0, 0, -1), (1, 0, 0)))
+    body = body.cut(knee(7.0, 5.8, 3).translate((x1 - 1.0, y, KNEE_Z)))             # seat of the knee pad
     body = body.cut(cyl(0.8, 6, (x1 - 4.8, y, ANK_Z), (1, 0, 0)))                 # front pivot screw
     return body if s > 0 else mirror_y(body)
 
@@ -326,12 +327,35 @@ def make_leg(s=1):
 TAB_X = HIP_X - LEG_X / 2 - GAP            # front face of the rear (horn) tab
 FR_GAP, FR_T = 4.0, 3.6
 FTAB_X = HIP_X + LEG_X / 2 + FR_GAP        # rear face of the front tab
-FOOT_X0, FOOT_X1, FOOT_IN, FOOT_OUT, FOOT_R = TAB_X - 8.5, FTAB_X + FR_T + 8.5, 9.5, 17.0, 9.4
+FOOT_X0, FOOT_X1, FOOT_IN, FOOT_OUT, FOOT_R = TAB_X - 7.6, FTAB_X + FR_T + 13.6, 9.5, 17.0, 9.0   # short heel, long round toes
+TOE_R = 13.2
 
 
 def foot_outline(z0, t, inset=0.0):
-    return (box(FOOT_X0 + inset, FOOT_X1 - inset, HIP_Y - FOOT_IN + inset, HIP_Y + FOOT_OUT - inset, z0, z0 + t)
-            .edges("|Z").fillet(FOOT_R - inset))
+    b = box(FOOT_X0 + inset, FOOT_X1 - inset, HIP_Y - FOOT_IN + inset, HIP_Y + FOOT_OUT - inset, z0, z0 + t)
+    return b.edges("|Z and >X").fillet(TOE_R - inset).edges("|Z and <X").fillet(FOOT_R - inset)
+
+
+def make_toe_cap(s=1):
+    """Pink sneaker toe, glued on the foot. Its slot fits around the front ankle support."""
+    zt = ANK_Z - FOOT_CLEAR
+    c = foot_outline(zt, 9.0, 1.1).intersect(box(FTAB_X - 2.4, 90, -60, 60, zt, zt + 9.0))
+    c = c.faces(">Z").edges("not <X").fillet(6.0)
+    c = c.cut(box(FTAB_X - 9, FTAB_X + FR_T + 0.2, HIP_Y - 6.7, HIP_Y + 6.7, zt - 1, zt + 20))
+    return c if s > 0 else mirror_y(c)
+
+
+KNEE_Z = LEG_TOP - 16.5
+
+
+def knee(a, b, t):
+    return cq.Workplane("YZ").ellipse(a, b).extrude(t)
+
+
+def make_knee(s=1):
+    x1 = HIP_X + LEG_X / 2
+    k = knee(6.8, 5.6, 3.2).faces(">X").edges().fillet(1.7).translate((x1 - 1.0, HIP_Y, KNEE_Z))
+    return k if s > 0 else mirror_y(k)
 
 
 def make_foot(s=1):
@@ -410,6 +434,10 @@ def build():
     P["18_sole_right"] = (make_sole(-1), "pink", "R_foot", [], "")
     P["19_ankle_pin_left"] = (make_pivot(1), "pink", "L_leg", [("y", 90)], "wide head down")
     P["20_ankle_pin_right"] = (make_pivot(-1), "pink", "R_leg", [("y", 90)], "wide head down")
+    P["21_toe_cap_left"] = (make_toe_cap(1), "pink", "L_foot", [], "")
+    P["22_toe_cap_right"] = (make_toe_cap(-1), "pink", "R_foot", [], "")
+    P["23_knee_pad_left"] = (make_knee(1), "pink", "L_leg", [("y", -90)], "")
+    P["24_knee_pad_right"] = (make_knee(-1), "pink", "R_leg", [("y", -90)], "")
     return P
 
 
@@ -471,6 +499,12 @@ def check(P):
                     v = vol(mm, s)
                     if v > 0.05:
                         bad.append(f"{j} at {a:.0f} deg hits {n}: {v:.0f} mm3")
+    for a in (-28, -20, 20, 28):                 # both feet twisted towards and away from each other
+        L, R = ([p[0].rotate((HIP_X, y, 0), (HIP_X, y, 1), t) for p in P.values() if p[2] == b] for b, y, t in
+                (("L_foot", HIP_Y, a), ("R_foot", -HIP_Y, -a)))
+        v = sum(vol(x, y) for x in L for y in R)
+        if v > 0.05:
+            bad.append(f"feet touch at {a} deg: {v:.1f} mm3")
     return bad
 
 

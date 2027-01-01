@@ -49,12 +49,12 @@ struct Skill {               // points into a policy.bin in flash or RAM (4-byte
 class Brain {
  public:
   const Skill* sk = 0;
-  float target[NJ] = {0}, last[NJ] = {0}, t = 0, phase = 0, v = 0, w = 0;
+  float target[NJ] = {0}, last[NJ] = {0}, t = 0, phase = 0, v = 0, w = 0, vs = 0, ws = 0, head = 0;
   Gait gait;                 // the robot's own version of the rhythm (it practises these numbers)
 
   void start(const Skill* s, const Gait* own = 0) {     // targets and last action carry over: no jerk
     sk = s; gait = own ? *own : s->gait; t = 0; phase = 0;
-    v = s->cmdV; w = s->cmdW;
+    v = s->cmdV; w = s->cmdW; vs = ws = head = 0;
   }
   void command(float vel, float turn) { if (sk && sk->kind == K_WALK) { v = clipf(vel, -sk->vmax, sk->vmax); w = clipf(turn, -sk->wmax, sk->wmax); } }
   void resetHistory() { primed = false; memset(last, 0, sizeof(last)); }
@@ -73,13 +73,15 @@ class Brain {
     float o[NOBS], a1[HMAX], a2[HMAX], ph = phase, on = 1;
     memcpy(o, hist, sizeof(hist));
     if (sk->kind == K_MOTION) ph = TWO_PI_F * fmodf(t, sk->T) / sk->T;
-    else on = sk->kind == K_WALK ? moving() : 0;
+    else on = sk->kind == K_WALK ? moving(v, w) : 0;
     o[NOBS - 4] = v / sk->vmax; o[NOBS - 3] = w / sk->wmax; o[NOBS - 2] = on * sinf(ph); o[NOBS - 1] = on * cosf(ph);
     for (int i = 0; i < NOBS; i++) o[i] = clipf((o[i] - sk->mean[i]) / sk->std_[i], -10, 10);
     layer(o, NOBS, sk->w1, sk->b1, a1, sk->h1, true);
     layer(a1, sk->h1, sk->w2, sk->b2, a2, sk->h2, true);
     float ref[NJ];
     layer(a2, sk->h2, sk->w3, sk->b3, last, NJ, false);
+    vs += (v - vs) * 0.05f; ws += (w - ws) * 0.05f;          // soft starts and stops
+    head = clipf(0.97f * head + (hist[FRAME * (HIST - 1) + 5] * 4 - ws) * DT, -0.6f, 0.6f);
     reference(ref);
     for (int i = 0; i < NJ; i++) {
       last[i] = clipf(last[i], -1, 1);
@@ -93,7 +95,7 @@ class Brain {
 
  private:
   float hist[FRAME * HIST]; bool primed = false;
-  float moving() const { return clipf((fabsf(v) / sk->vmax + fabsf(w) / sk->wmax) * 2.5f, 0, 1); }
+  float moving(float v, float w) const { return clipf((fabsf(v) / sk->vmax + fabsf(w) / sk->wmax) * 2.5f, 0, 1); }
   static void layer(const float* x, int n, const float* W, const float* b, float* y, int m, bool act) {
     for (int i = 0; i < m; i++) {
       float s = b[i];
@@ -105,12 +107,13 @@ class Brain {
   void reference(float* q) const {          // where the joints should be at the next step
     for (int i = 0; i < NJ; i++) q[i] = 0;
     if (sk->kind == K_WALK) {
-      float s = v / sk->vmax, tw = gait.turn * w / sk->wmax, mv = moving();
+      float s = vs / sk->vmax, tw = gait.turn * ws / sk->wmax, mv = moving(vs, ws);
       float ph = phase + TWO_PI_F * gait.freq * DT, k = tanhf(gait.hold);
       float si = tanhf(gait.hold * sinf(ph)) / k, sa = tanhf(gait.hold * sinf(ph + gait.phase)) / k;
       q[J_HIP_L] = gait.hip * clipf(s - tw, -1, 1) * si;  q[J_HIP_R] = gait.hip * clipf(s + tw, -1, 1) * si;
       q[J_ANK_L] = mv * (gait.ankle * sa + gait.lean);    q[J_ANK_R] = mv * (gait.ankle * sa - gait.lean);
       q[J_SHO_L] = 0.35f * s * si;                        q[J_SHO_R] = -0.35f * s * si;
+      q[J_NECK] = -head;                                  // the head stays forward while the body swings
     } else if (sk->kind == K_MOTION) {
       float tt = t + DT; tt = sk->loop ? fmodf(tt, sk->T) : (tt < sk->T ? tt : sk->T);
       int i = 0;

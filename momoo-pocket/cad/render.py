@@ -103,7 +103,8 @@ def main():
               "servo_L_shoulder": (20, 32, 0), "servo_R_shoulder": (20, -32, 0), "10_arm_left": (20, 62, 0), "11_arm_right": (20, -62, 0),
               "servo_L_hip": (20, 0, -42), "servo_R_hip": (20, 0, -42), "06_leg_left": (20, 22, -62), "07_leg_right": (20, -22, -62),
               "servo_L_ankle": (-22, 22, -62), "servo_R_ankle": (-22, -22, -62), "08_foot_left": (20, 22, -100), "09_foot_right": (20, -22, -100),
-              "17_sole_left": (20, 22, -116), "18_sole_right": (20, -22, -116), "19_ankle_pin_left": (62, 22, -62), "20_ankle_pin_right": (62, -22, -62)}
+              "17_sole_left": (20, 22, -116), "18_sole_right": (20, -22, -116), "19_ankle_pin_left": (62, 22, -62), "20_ankle_pin_right": (62, -22, -62),
+              "21_toe_cap_left": (55, 22, -100), "22_toe_cap_right": (55, -22, -100), "23_knee_pad_left": (45, 22, -62), "24_knee_pad_right": (45, -22, -62)}
         add_robot(M, explode=ex)
         camera(sc, (620, 330, 190), (0, 0, 60), 50); shot(sc, "exploded.png")
 

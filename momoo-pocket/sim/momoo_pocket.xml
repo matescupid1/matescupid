@@ -26,6 +26,10 @@
     <mesh name="18_sole_right" file="meshes/18_sole_right.stl" scale="0.001 0.001 0.001"/>
     <mesh name="19_ankle_pin_left" file="meshes/19_ankle_pin_left.stl" scale="0.001 0.001 0.001"/>
     <mesh name="20_ankle_pin_right" file="meshes/20_ankle_pin_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="21_toe_cap_left" file="meshes/21_toe_cap_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="22_toe_cap_right" file="meshes/22_toe_cap_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="23_knee_pad_left" file="meshes/23_knee_pad_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="24_knee_pad_right" file="meshes/24_knee_pad_right.stl" scale="0.001 0.001 0.001"/>
     <mesh name="servo_L_hip" file="meshes/servo_L_hip.stl" scale="0.001 0.001 0.001"/>
     <mesh name="servo_R_hip" file="meshes/servo_R_hip.stl" scale="0.001 0.001 0.001"/>
     <mesh name="servo_L_shoulder" file="meshes/servo_L_shoulder.stl" scale="0.001 0.001 0.001"/>
@@ -80,26 +84,30 @@
       </body>
       <body name="L_leg" pos="-0.00100 0.02100 -0.00500">
         <joint name="L_hip_yaw" axis="0 0 1" range="-0.4887 0.4887"/>
-        <geom type="mesh" mesh="06_leg_left" pos="0.00100 -0.02100 0.00500" mass="0.0248" rgba="0.95 0.95 0.96 1" contype="0" conaffinity="0"/>
+        <geom type="mesh" mesh="06_leg_left" pos="0.00100 -0.02100 0.00500" mass="0.0246" rgba="0.95 0.95 0.96 1" contype="0" conaffinity="0"/>
         <geom type="mesh" mesh="19_ankle_pin_left" pos="0.00100 -0.02100 0.00500" mass="0.0002" rgba="0.93 0.42 0.66 1" contype="0" conaffinity="0"/>
+        <geom type="mesh" mesh="23_knee_pad_left" pos="0.00100 -0.02100 0.00500" mass="0.0004" rgba="0.93 0.42 0.66 1" contype="0" conaffinity="0"/>
         <geom type="mesh" mesh="servo_L_ankle" pos="0.00100 -0.02100 0.00500" mass="0.0136" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
         <body name="L_foot" pos="0.00000 0.00000 -0.03000">
           <joint name="L_ankle_roll" axis="1 0 0" range="-0.4887 0.4887"/>
-          <geom type="mesh" mesh="08_foot_left" pos="0.00100 -0.02100 0.03500" mass="0.0093" rgba="0.95 0.95 0.96 1" contype="0" conaffinity="0"/>
-          <geom type="mesh" mesh="17_sole_left" pos="0.00100 -0.02100 0.03500" mass="0.0019" rgba="0.93 0.42 0.66 1" contype="4" conaffinity="4"/>
-          <geom name="L_sole" type="box" pos="0.00130 0.00375 -0.01900" size="0.02680 0.01050 0.00060" mass="0.0005" friction="0.8 0.02 0.002" contype="0" conaffinity="1" rgba="0.93 0.42 0.66 0"/>
+          <geom type="mesh" mesh="08_foot_left" pos="0.00100 -0.02100 0.03500" mass="0.0095" rgba="0.95 0.95 0.96 1" contype="0" conaffinity="0"/>
+          <geom type="mesh" mesh="17_sole_left" pos="0.00100 -0.02100 0.03500" mass="0.0020" rgba="0.93 0.42 0.66 1" contype="4" conaffinity="4"/>
+          <geom type="mesh" mesh="21_toe_cap_left" pos="0.00100 -0.02100 0.03500" mass="0.0026" rgba="0.93 0.42 0.66 1" contype="0" conaffinity="0"/>
+          <geom name="L_sole" type="box" pos="0.00430 0.00375 -0.01900" size="0.02890 0.01050 0.00060" mass="0.0005" friction="0.8 0.02 0.002" contype="0" conaffinity="1" rgba="0.93 0.42 0.66 0"/>
         </body>
       </body>
       <body name="R_leg" pos="-0.00100 -0.02100 -0.00500">
         <joint name="R_hip_yaw" axis="0 0 1" range="-0.4887 0.4887"/>
-        <geom type="mesh" mesh="07_leg_right" pos="0.00100 0.02100 0.00500" mass="0.0248" rgba="0.95 0.95 0.96 1" contype="0" conaffinity="0"/>
+        <geom type="mesh" mesh="07_leg_right" pos="0.00100 0.02100 0.00500" mass="0.0246" rgba="0.95 0.95 0.96 1" contype="0" conaffinity="0"/>
         <geom type="mesh" mesh="20_ankle_pin_right" pos="0.00100 0.02100 0.00500" mass="0.0002" rgba="0.93 0.42 0.66 1" contype="0" conaffinity="0"/>
+        <geom type="mesh" mesh="24_knee_pad_right" pos="0.00100 0.02100 0.00500" mass="0.0004" rgba="0.93 0.42 0.66 1" contype="0" conaffinity="0"/>
         <geom type="mesh" mesh="servo_R_ankle" pos="0.00100 0.02100 0.00500" mass="0.0136" rgba="0.12 0.12 0.13 1" contype="0" conaffinity="0"/>
         <body name="R_foot" pos="0.00000 0.00000 -0.03000">
           <joint name="R_ankle_roll" axis="1 0 0" range="-0.4887 0.4887"/>
-          <geom type="mesh" mesh="09_foot_right" pos="0.00100 0.02100 0.03500" mass="0.0093" rgba="0.95 0.95 0.96 1" contype="0" conaffinity="0"/>
-          <geom type="mesh" mesh="18_sole_right" pos="0.00100 0.02100 0.03500" mass="0.0019" rgba="0.93 0.42 0.66 1" contype="4" conaffinity="4"/>
-          <geom name="R_sole" type="box" pos="0.00130 -0.00375 -0.01900" size="0.02680 0.01050 0.00060" mass="0.0005" friction="0.8 0.02 0.002" contype="0" conaffinity="1" rgba="0.93 0.42 0.66 0"/>
+          <geom type="mesh" mesh="09_foot_right" pos="0.00100 0.02100 0.03500" mass="0.0095" rgba="0.95 0.95 0.96 1" contype="0" conaffinity="0"/>
+          <geom type="mesh" mesh="18_sole_right" pos="0.00100 0.02100 0.03500" mass="0.0020" rgba="0.93 0.42 0.66 1" contype="4" conaffinity="4"/>
+          <geom type="mesh" mesh="22_toe_cap_right" pos="0.00100 0.02100 0.03500" mass="0.0026" rgba="0.93 0.42 0.66 1" contype="0" conaffinity="0"/>
+          <geom name="R_sole" type="box" pos="0.00430 -0.00375 -0.01900" size="0.02890 0.01050 0.00060" mass="0.0005" friction="0.8 0.02 0.002" contype="0" conaffinity="1" rgba="0.93 0.42 0.66 0"/>
         </body>
       </body>
     </body>
