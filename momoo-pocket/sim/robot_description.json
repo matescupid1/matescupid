@@ -179,13 +179,13 @@
   {
    "body": "torso",
    "mesh": "meshes/02_torso_front.stl",
-   "mass_g": 41.81,
+   "mass_g": 41.62,
    "colour": "white"
   },
   {
    "body": "torso",
    "mesh": "meshes/03_torso_back.stl",
-   "mass_g": 14.06,
+   "mass_g": 15.15,
    "colour": "white"
   },
   {
@@ -316,6 +316,12 @@
   },
   {
    "body": "torso",
+   "mesh": "meshes/25_battery_lid.stl",
+   "mass_g": 1.88,
+   "colour": "white"
+  },
+  {
+   "body": "torso",
    "mesh": "meshes/servo_L_hip.stl",
    "mass_g": 13.6,
    "colour": "servo"
@@ -362,9 +368,9 @@
    "name": "battery",
    "body": "torso",
    "pos": [
-    -17.8,
-    -0.0,
-    18.5
+    -19.1,
+    0.0,
+    17.2
    ],
    "mass_g": 20
   },
@@ -392,8 +398,8 @@
    "name": "MPU6050",
    "body": "torso",
    "pos": [
-    -4.5,
-    0.0,
+    -3.7,
+    -0.0,
     3.8
    ],
    "mass_g": 2

@@ -150,6 +150,10 @@ HEART_Z, XIAO_Z0 = 33.0, 14.0
 COVER_SCREWS = [(29.7, 20.5), (-29.7, 20.5), (28.5, 58.0), (-28.5, 58.0)]
 
 
+# battery bay in the back cover, for cells up to 40 x 30 x 8 mm (type 803040), with 1 mm to swell
+BAT_Y, BAT_TOP, BAT_LID_X, BAT_SCREW_Y, BAT_SCREW_Z = 20.5, 32.8, -14.2, 24.2, 29.0
+
+
 def make_torso():
     X, Y = T_X / 2, T_Y / 2
     outer = rbox_x(-X, X, -Y, Y, 0, T_Z, 8, front=3.5, back=3.0)
@@ -185,6 +189,7 @@ def make_torso():
         c = SV["shaft_off"]                                          # room for the whole servo case, past the screw posts
         front = front.cut(place(box(c - SV["L"] / 2 - 0.3 - TOL, c + SV["L"] / 2 + 0.3 + TOL, -SV["W"] / 2 - 0.4 - TOL, SV["W"] / 2 + 0.4 + TOL,
                                     -WELL - SV["seat"] - 0.5, -WELL), *SERVOS[n]))
+    front = front.cut(box(SPLIT_X - 1, BAT_LID_X + 1.5, -BAT_Y - 1.8, BAT_Y + 1.8, WALL, BAT_TOP + 1.8))     # room for the battery bay
     for y, z in COVER_SCREWS:
         front = front.cut(cyl(0.8, 7.5, (SPLIT_X - 0.5, y, z), (1, 0, 0)))
     front = front.cut(box(8.5, 21.5, -6.5, 6.5, -1, 3))              # USB-C of the XIAO, from below
@@ -210,13 +215,38 @@ def make_torso():
         back = back.union(cyl(3.3, SPLIT_X + X, (-X, y, z), (1, 0, 0)).intersect(outer))
     for s in (-1, 1):                                                # rails for the charger board
         back = back.union(box(-X + 1, -17.0, min(s * 9.0, s * 10.5), max(s * 9.0, s * 10.5), 36, T_Z - 1))
-        back = back.union(box(-X + 1, -17.6, min(s * 18, s * 21.5), max(s * 18, s * 21.5), 33.9, 35.0))   # battery stop
+    # battery bay: smooth walls all round, a screwed lid in front, room for the battery to swell
+    xa, xf = -X + WALL, BAT_LID_X
+    back = back.cut(box(xa, xf + 0.01, -BAT_Y, BAT_Y, WALL, BAT_TOP))
+    back = back.union(box(-X + 1, xf, -BAT_Y - 1.4, BAT_Y + 1.4, BAT_TOP, BAT_TOP + 1.4))              # wall between battery and charger
+    for s in (-1, 1):
+        back = back.union(box(-X + 1, xf, min(s * BAT_Y, s * (BAT_Y + 1.4)), max(s * BAT_Y, s * (BAT_Y + 1.4)), 1, BAT_TOP + 1.4))
+        back = back.union(cyl(2.7, xf + X - 1, (-X + 1, s * BAT_SCREW_Y, BAT_SCREW_Z), (1, 0, 0)))
+        back = back.cut(cyl(0.8, 6.5, (xf - 6.5, s * BAT_SCREW_Y, BAT_SCREW_Z), (1, 0, 0)))
+        back = back.cut(box(xf - 4.5, xf + 1, min(s * (BAT_Y - 1), s * (BAT_Y + 2)), max(s * (BAT_Y - 1), s * (BAT_Y + 2)), 18, 25))   # battery leads, either side
+    back = back.cut(box(SPLIT_X, xf + 1, -BAT_Y - 3, BAT_Y + 3, 0, WALL + 0.25))      # clear of the front shell's floor
+    for y in (-6.6, -2.2, 2.2, 6.6):                                 # cool air for the charger: in behind it, out at the top
+        back = back.cut(box(-X - 1, xa + 0.1, y - 1.1, y + 1.1, 38, 56).edges("|X").fillet(1.0))
+    for y in (11.9, 15.1, 18.3):
+        for s in (-1, 1):
+            back = back.cut(box(-22.0, -19.0, s * y - 1.0, s * y + 1.0, T_Z - 4, T_Z + 2))
     for y, z in COVER_SCREWS:
         back = back.cut(cyl(1.15, 30, (-40, y, z), (1, 0, 0)))
         back = back.cut(cyl(2.2, 22 - 3.0, (SPLIT_X - 3.0 - 19, y, z), (1, 0, 0)).intersect(box(-60, SPLIT_X - 3, -60, 60, 0, 90)))
     back = back.cut(box(-23.0, -16.6, -6.3, 6.3, T_Z - 4, T_Z + 2))   # USB-C charging
     back = back.cut(box(-40, -X + 5, 13.5, 21.5, 45, 49.2))           # slide switch lever
     return front.clean(), back.clean()
+
+
+def make_battery_lid():
+    """Plate between the battery and everything else in the torso; two M2x6."""
+    x = BAT_LID_X
+    p = box(x, x + 1.2, -BAT_Y - 1.2, BAT_Y + 1.2, WALL + 0.3, BAT_TOP + 1.2).edges("|X").fillet(1.5)
+    for s in (-1, 1):
+        p = p.union(cyl(3.0, 1.2, (x, s * BAT_SCREW_Y, BAT_SCREW_Z), (1, 0, 0)))
+        p = p.union(box(x, x + 1.2, min(s * 20, s * BAT_SCREW_Y), max(s * 20, s * BAT_SCREW_Y), BAT_SCREW_Z - 3, BAT_SCREW_Z + 3))
+        p = p.cut(cyl(1.15, 5, (x - 1, s * BAT_SCREW_Y, BAT_SCREW_Z), (1, 0, 0)))
+    return p
 
 
 # =============================================================== HEAD (own frame = world)
@@ -397,10 +427,10 @@ def make_fit_test():
 # =============================================================== electronics (for the clearance report)
 def electronics():
     e = {
-        "battery 40x30x8": box(-22.0, -13.6, -20, 20, 3.5, 33.5),
+        "battery 40x30x8": box(-23.1, -15.1, -20, 20, 2.2, 32.2),
         "charger TP4056": box(-22.2, -17.2, -8.7, 8.7, 35.1, 63.0),
         "XIAO Sense": box(9.0, 23.0, -8.95, 8.95, XIAO_Z0, XIAO_Z0 + 21),
-        "MPU-6050": box(-12.6, 3.6, -10.5, 10.5, 2.0, 5.6),
+        "MPU-6050": box(-11.8, 4.4, -10.5, 10.5, 2.0, 5.6),
         "capacitor 1000uF": cyl(5.0, 20, (-14.5, -19.5, 36), (0, 0, 1)),
         "buzzer": cyl(6.1, 9.5, (-14.5, 17.0, 27.0 + 8.5), (0, 0, 1)),
         "OLED": box(HFX - 6.0, HFX - 2.0, -13.7, 13.7, OLED_Z - 13.9, OLED_Z + 13.9),
@@ -438,6 +468,7 @@ def build():
     P["22_toe_cap_right"] = (make_toe_cap(-1), "pink", "R_foot", [], "")
     P["23_knee_pad_left"] = (make_knee(1), "pink", "L_leg", [("y", -90)], "")
     P["24_knee_pad_right"] = (make_knee(-1), "pink", "R_leg", [("y", -90)], "")
+    P["25_battery_lid"] = (make_battery_lid(), "white", "torso", [("y", 90)], "PETG if you have it")
     return P
 
 
@@ -481,6 +512,13 @@ def check(P):
             v = vol(fixed[a], p[0])
             if v > 0.05:
                 bad.append(f"{a} <-> {pn}: {v:.0f} mm3")
+    pn = list(P)
+    for i, a in enumerate(pn):                   # printed parts on the same body
+        for b in pn[i + 1:]:
+            if P[a][2] == P[b][2]:
+                v = vol(P[a][0], P[b][0])
+                if v > 0.05:
+                    bad.append(f"{a} <-> {b}: {v:.1f} mm3")
     for j, parent, child, o, ax in JOINTS:       # sweep each joint over its range
         lo, hi = jrange(j)
         if child.endswith("arm"):

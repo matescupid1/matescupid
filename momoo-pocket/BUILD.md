@@ -4,14 +4,15 @@ Work in this order. Each step ends with a check; do not go on until it passes.
 
 ## Safety first
 
-- **Do not charge the battery inside Momoo yet.** The usual charger board charges at about 1 A. That is too fast for
-  a battery this small, and the board can get hot enough to soften PLA. First change its charge-current resistor (RPROG) from
-  1.2 k to about **3 k ohm** (about 400 mA, for a battery of 800 mAh or more; smaller ones need less). Ask if you are not sure.
+- **Slow the charger down before the first charge.** The usual charger board charges at about 1 A. That is at the limit for
+  a 1000 mAh battery, and the board can get hot enough to soften PLA, vents or not. Change its charge-current resistor (RPROG)
+  from 1.2 k to about **3 k ohm** (about 400 mA, for a battery of 800 mAh or more). Ask if you are not sure.
+- Do the first full charge outside Momoo and feel the charger board now and then: warm is fine, too hot to touch is not.
 - Charge on a surface that cannot burn, stay in the room, switch Momoo off. Stop if it gets hot or the battery swells.
 - **Battery unplugged** whenever you solder, screw, glue or route cables. Momoo's switch is not enough: the
   battery and charger wires stay live behind it. Give the battery a plug that only fits one way round.
 - Never short, pierce or bend a LiPo, and never solder its two wires at the same time. No hot glue on any part of it, edges
-  included. Hold it with foam tape and leave about 1 mm for swelling.
+  included. It lives alone in its bay in the back cover, behind a screwed lid, with about 1 mm to swell.
 - Battery plugs have no standard polarity. Measure which wire is +, do not trust the colours.
 - Check the ratings. Seven servos can pull an estimated 3.5-5 A if they all jam, 1 A or less in normal use:
   - battery **with** protection circuit, rated for at least 3 A;
@@ -25,13 +26,15 @@ Work in this order. Each step ends with a check; do not go on until it passes.
 
 ## 1. Print
 
-Bambu A1, PLA, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % infill. About 160 g white and 24 g pink.
+Bambu A1, PLA, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % infill. About 152 g white and 31 g pink.
 
 1. Print `print/stl/01_fit_test_PRINT_FIRST.stl` (white). A servo must slide into the frame, and a
    servo horn must drop into the pocket. Too tight: see "If something does not fit" below.
 2. Print `print/PLATE_white.stl` with **tree supports on** (they are needed in the two
    shoulder pockets of the torso).
 3. Print `print/PLATE_pink.stl` without supports.
+4. If you have PETG, print `03_torso_back` and `25_battery_lid` in it instead: it takes more heat than PLA. The lid must be
+   smooth, so cut off any strings or blobs.
 
 The parts are already lying the right way. Keep their orientation.
 
@@ -94,7 +97,10 @@ gently: PLA strips easily.
 2. **Torso servos.** From outside, slide in the neck servo (top), two shoulder servos (sides) and two hip
    servos (bottom). Two M2x8 each. Lead the cables inside.
 3. **Torso electronics.** XIAO behind the heart hole, USB-C down. MPU-6050 flat on the floor behind the leg-cable
-   hole. Battery upright behind it, on foam tape, still unplugged. Trim sharp solder tails and cover them, so nothing can press into the battery. Charger above the battery, its USB-C at the slot in the back. Switch in
+   hole. Trim sharp solder tails.
+   **Back cover:** put the battery, still unplugged, flat in its bay with a small piece of thin foam tape. Lead its wires out through a notch
+   in the side, close the lid with two M2x6, and check that the lid does not press on the battery. Charger in the rails above the bay, in front of
+   the air slots (keep them free), its USB-C at the slot in the top. Switch in
    the back cover. Fix boards with a little hot glue, never on the battery or on hot chips.
 4. **Legs.** Push each leg onto its hip servo pointing straight ahead. Put the horn's centre screw in from below, through the leg.
    **Do this before the ankle servo goes in.**

@@ -99,7 +99,7 @@ def main():
     if "exploded" in which:
         sc, M = reset(1400, 1400)
         ex = {"04_head": (25, 0, 55), "13_face_ring": (60, 0, 55), "14_pat_button": (25, 0, 85), "05_head_back": (-40, 0, 55), "15_ear_left": (25, 30, 55), "16_ear_right": (25, -30, 55),
-              "servo_neck": (0, 0, 32), "12_heart": (55, 0, 0), "02_torso_front": (20, 0, 0), "03_torso_back": (-50, 0, 0),
+              "servo_neck": (0, 0, 32), "12_heart": (55, 0, 0), "02_torso_front": (20, 0, 0), "03_torso_back": (-50, 0, 0), "25_battery_lid": (-32, 0, 0),
               "servo_L_shoulder": (20, 32, 0), "servo_R_shoulder": (20, -32, 0), "10_arm_left": (20, 62, 0), "11_arm_right": (20, -62, 0),
               "servo_L_hip": (20, 0, -42), "servo_R_hip": (20, 0, -42), "06_leg_left": (20, 22, -62), "07_leg_right": (20, -22, -62),
               "servo_L_ankle": (-22, 22, -62), "servo_R_ankle": (-22, -22, -62), "08_foot_left": (20, 22, -100), "09_foot_right": (20, -22, -100),
