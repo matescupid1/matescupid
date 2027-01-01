@@ -6,8 +6,9 @@ Seven MG90S servos, one XIAO ESP32S3 Sense, no Raspberry Pi.
 
 ![Momoo Pocket](renders/momoo_pocket.png)
 
-> **Work in progress:** the firmware here contains only the *stand* skill so far. Walking, the run and the
-> tricks are still training and will be added. Nothing has been tested on a real robot yet.
+> **Status:** all 11 skills are trained and packed into the firmware. In the simulator, with random pushes and uneven servos,
+> none of them fell in testing: it walks forward at about 3 cm/s, backwards at 2 and turns at about 50 degrees a second. The firmware
+> compiles. **Nothing has been printed, wired or run on a real robot yet**, so expect some tuning.
 
 **Building it? Follow [BUILD.md](BUILD.md).** The firmware in `firmware/MomooPocket` already contains
 all learned skills, so the robot works without training anything.
