@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1000" font-family="Helvetica,Arial,sans-serif" font-size="17" fill="#2c2230">
+<defs><style>.b{fill:#fff;stroke:#b79aa9;stroke-width:2}.p{stroke:#d22f3d;stroke-width:5;fill:none}.g{stroke:#333;stroke-width:5;fill:none}.t{stroke:#e08a1e;stroke-width:4;fill:none}.s{stroke:#2f6fc4;stroke-width:3;fill:none}.h{font-weight:700}.m{fill:#6d5763;font-size:15px}.j{fill:#d22f3d}</style></defs>
+<rect width="1400" height="1000" fill="#fff8fb"/>
+<text x="40" y="46" font-size="28" class="h">Momoo Pocket wiring</text>
+<path class="p" d="M40 76h40"/><text x="90" y="82">battery power</text><path class="t" d="M260 76h40"/><text x="310" y="82">3V3</text><path class="s" d="M400 76h40"/><text x="450" y="82">signal</text><text x="560" y="82" class="m">All GND points are joined together. Short thick runs: two 26 AWG wires side by side.</text>
+<!-- power row -->
+<rect class="b" x="40" y="130" width="150" height="90" rx="8"/><text x="115" y="165" text-anchor="middle" class="h">Battery</text><text x="115" y="190" text-anchor="middle" class="m">3.7 V, 1000 mAh</text><text x="115" y="210" text-anchor="middle" class="m">protected</text>
+<path class="p" d="M190 155H232M292 155H330"/><rect class="b" x="232" y="138" width="60" height="34" rx="6"/><text x="262" y="160" text-anchor="middle">3 A</text><text x="262" y="130" text-anchor="middle" class="m">fuse</text>
+<path class="g" d="M190 200H330"/>
+<rect class="b" x="330" y="120" width="190" height="110" rx="8"/><text x="425" y="146" text-anchor="middle" class="h">Charger TP4056</text><text x="338" y="162">B+</text><text x="338" y="206">B-</text><text x="512" y="162" text-anchor="end">OUT+</text><text x="512" y="206" text-anchor="end">OUT-</text><text x="425" y="222" text-anchor="middle" class="m">USB-C to charge</text>
+<path class="p" d="M520 155H570M640 155H1330"/><rect class="b" x="570" y="136" width="70" height="38" rx="6"/><text x="605" y="161" text-anchor="middle">switch</text>
+<text x="990" y="143" text-anchor="middle" class="h">battery rail</text>
+<path class="g" d="M520 200H560V270H1292"/><text x="990" y="294" text-anchor="middle" class="h">GND rail</text>
+<circle class="j" cx="720" cy="155" r="6"/><path class="p" d="M720 155V190"/><circle cx="720" cy="270" r="6" fill="#333"/><path class="g" d="M720 214V270M700 212H740"/><path class="p" d="M700 192H740"/><text x="748" y="208">1000 µF</text><text x="748" y="228" class="m">stripe to GND</text>
+<path class="p" d="M1330 155V330M1330 155H1330"/><path class="g" d="M1290 270V360"/>
+<!-- servos -->
+<rect class="b" x="1060" y="330" width="300" height="340" rx="8"/><text x="1210" y="360" text-anchor="middle" class="h">7 servos MG90S</text><text x="1210" y="382" text-anchor="middle" class="m">red: battery rail   brown: GND</text>
+<!-- XIAO -->
+<rect class="b" x="560" y="330" width="280" height="510" rx="10"/><text x="700" y="364" text-anchor="middle" class="h">XIAO ESP32S3 Sense</text><text x="700" y="386" text-anchor="middle" class="m">USB-C for programming</text>
+<!-- 5V feed -->
+<circle class="j" cx="660" cy="155" r="6"/><path d="M660 260V282" stroke="#fff8fb" stroke-width="18"/><path class="p" d="M660 155V232M660 256V330"/><path d="M644 232H676L660 254Z" fill="#d22f3d"/><path d="M644 256H676" stroke="#333" stroke-width="5"/><text x="570" y="240" class="m">1N5817</text><text x="566" y="258" class="m">ring down</text>
+<text x="668" y="324">5V</text>
+<!-- right pins -->
+<g><path class="s" d="M840 420H1060M840 455H1060M840 490H1060M840 525H1060M840 560H1060M840 595H1060M840 630H1060"/>
+<g text-anchor="end"><text x="830" y="426">D7</text><text x="830" y="461">D9</text><text x="830" y="496">D8</text><text x="830" y="531">D1</text><text x="830" y="566">D3</text><text x="830" y="601">D0</text><text x="830" y="636">D2</text></g>
+<text x="1072" y="426">neck</text><text x="1072" y="461">left arm</text><text x="1072" y="496">right arm</text><text x="1072" y="531">left hip</text><text x="1072" y="566">left ankle</text><text x="1072" y="601">right hip</text><text x="1072" y="636">right ankle</text></g>
+<text x="1072" y="660" class="m">signal wires: orange</text>
+<!-- buzzer -->
+<text x="830" y="706" text-anchor="end">D6</text><path class="s" d="M840 700H900M970 700H1060"/><rect class="b" x="900" y="684" width="70" height="32" rx="5"/><text x="935" y="706" text-anchor="middle">100 Ω</text><rect class="b" x="1060" y="684" width="300" height="34" rx="6"/><text x="1210" y="707" text-anchor="middle">passive buzzer, other leg to GND</text>
+<!-- sense -->
+<text x="830" y="766" text-anchor="end">D10</text><path class="s" d="M840 760H900"/><circle cx="900" cy="760" r="6" fill="#2f6fc4"/>
+<path class="s" d="M900 760V800H940M1010 800H1040M1110 800H1160M900 800V845H940M1010 845H1160M900 845V890H940M1010 890H1160M900 890V935H940M1010 935H1160"/>
+<rect class="b" x="940" y="784" width="70" height="32" rx="5"/><text x="975" y="806" text-anchor="middle">100k</text><rect class="b" x="1040" y="784" width="70" height="32" rx="5"/><text x="1075" y="806" text-anchor="middle">100k</text><text x="1168" y="806">battery rail (after switch)</text>
+<rect class="b" x="940" y="829" width="70" height="32" rx="5"/><text x="975" y="851" text-anchor="middle">100k</text><text x="1168" y="851">touch sensor I/O</text>
+<rect class="b" x="940" y="874" width="70" height="32" rx="5"/><text x="975" y="896" text-anchor="middle">100k</text><text x="1168" y="896">GND</text>
+<rect class="b" x="940" y="919" width="70" height="32" rx="5"/><text x="975" y="941" text-anchor="middle">100 nF</text><text x="1168" y="941">GND</text>
+<!-- left sensors -->
+<rect class="b" x="40" y="400" width="250" height="60" rx="8"/><text x="165" y="425" text-anchor="middle" class="h">Screen (OLED)</text><text x="165" y="447" text-anchor="middle" class="m">VCC  GND  SCL  SDA</text>
+<rect class="b" x="40" y="490" width="250" height="60" rx="8"/><text x="165" y="515" text-anchor="middle" class="h">Tilt sensor (GY-521)</text><text x="165" y="537" text-anchor="middle" class="m">VCC  GND  SCL  SDA</text>
+<rect class="b" x="40" y="580" width="250" height="60" rx="8"/><text x="165" y="605" text-anchor="middle" class="h">Laser (VL53L0X)</text><text x="165" y="627" text-anchor="middle" class="m">VIN  GND  SCL  SDA</text>
+<rect class="b" x="40" y="670" width="250" height="60" rx="8"/><text x="165" y="695" text-anchor="middle" class="h">Touch (TTP223)</text><text x="165" y="717" text-anchor="middle" class="m">VCC  GND  I/O (see D10)</text>
+<path class="t" d="M290 415H350V685H290M290 505H350M290 595H350M350 500H560"/><text x="568" y="506">3V3</text>
+<path class="s" d="M290 430H400V610H290M290 520H400M400 560H560"/><text x="568" y="566">D4 SDA</text>
+<path class="s" d="M290 445H440V625H290M290 535H440M440 610H560"/><text x="568" y="616">D5 SCL</text>
+<path class="g" d="M560 680H440V720H290"/><text x="568" y="686">GND</text><text x="40" y="765" class="m">GND of all four parts joins the same wire.</text><text x="40" y="787" class="m">Follow the names printed on your board,</text><text x="40" y="809" class="m">not the order drawn here.</text>
+<path class="g" d="M560 800H500V876"/><path class="p" d="M560 760H440V876"/><path class="p" d="M424 878H456"/><path class="g" d="M484 878H516" /><text x="568" y="766">5V</text><text x="568" y="806">GND</text><rect class="b" x="410" y="876" width="120" height="44" rx="6"/><text x="470" y="904" text-anchor="middle">100 µF</text><text x="470" y="942" text-anchor="middle" class="m">stripe to GND</text>
+<text x="40" y="975" class="m">The XIAO has one 5V and one GND pin; they are drawn twice to keep the lines apart. Left and right are Momoo's own. Do not use the battery pads on the back of the XIAO: the TP4056 is the charger.</text>
+</svg>

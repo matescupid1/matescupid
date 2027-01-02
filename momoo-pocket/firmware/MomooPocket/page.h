@@ -25,9 +25,9 @@ const c=(x,a,b)=>post('/cmd',{c:x,a:a??0,b:b??0}),d=(v,w)=>c('drive',v,w);
 const w=e=>{e.preventDefault();post('/wifi',{ssid:$('ssid').value,pw:$('pw').value,hub:$('hub').value});alert('Saved. Momoo restarts now. Its own Wi-Fi stays on too.')};
 const esc=t=>String(t).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');let built='';
 function s(){fetch('/status').then(r=>r.json()).then(j=>{
-$('st').textContent=j.state+' · '+(j.dist<0?'nothing in front':j.dist.toFixed(0)+' cm in front')+' · '+(j.ip?'home Wi-Fi '+j.ip:'own Wi-Fi only');
+$('st').textContent=j.state+' · '+(j.dist<0?'nothing in front':j.dist.toFixed(0)+' cm in front')+' · '+(j.ip?'home Wi-Fi '+j.ip:'own Wi-Fi only')+' · '+(j.bat<0?'battery not measured':'battery about '+j.bat+'%')+' · chip '+j.temp+'°C';
 let m=[];if(!j.oled)m.push('face screen');if(!j.imu)m.push('tilt sensor');if(!j.tof)m.push('distance sensor');if(!j.mic)m.push('microphone');
-let t=m.length?'Not found: '+m.join(', ')+'. Check its wires.':!j.cal?'Tilt sensor not set up yet: open Set-up, step 2. Walking is locked until then.':'';$('warn').textContent=t;$('warn').style.display=t?'block':'none';
+let t=m.length?'Not found: '+m.join(', ')+'. Check its wires.':!j.cal?'Tilt sensor not set up yet: open Set-up, step 2. Walking is locked until then.':'';if(j.hot)t='Momoo is too warm and rests for a while. '+t;if(j.dip)t='The power dipped and Momoo restarted: charge the battery, then check the big capacitor and the wires. '+t;if(j.blevel)t=(j.blevel>1?'Battery empty: switch Momoo off and charge it. ':'Battery low: charge me soon. ')+t;$('warn').textContent=t;$('warn').style.display=t?'block':'none';
 $('tilt').textContent='Lean now: '+j.lean[0].toFixed(0)+'° forward, '+j.lean[1].toFixed(0)+'° to its left';
 $('pr').textContent=j.trials?j.trials+' tries · best '+j.best.toFixed(1)+' cm/s · last '+j.last.toFixed(1)+' cm/s':'No tries yet.';
 let key=j.skills.join()+j.tn.length;if(key!=built){built=key;$('sk').innerHTML=j.skills.map((n,i)=>'<button onclick="c(\'skill\','+i+')">'+esc(n.replaceAll('_',' '))+'</button>').join('');

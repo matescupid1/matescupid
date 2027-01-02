@@ -1,10 +1,11 @@
 /*
-  NOVA bench test: check every part on the table BEFORE building it in.
+  Momoo bench test: check every part on the table BEFORE building it in.
   Board: XIAO_ESP32S3. No extra libraries needed.
   Open Tools > Serial Monitor at 115200 baud and type a letter:
 
     i  find the I2C parts (screen, tilt sensor, laser)
     t  watch the touch sensor for 10 s
+    v  show the battery voltage for 10 s (compare it with your multimeter)
     b  beep
     c  CENTRE: hold every servo at 90 degrees (fit the horns in this state)
     1..7  wiggle one servo gently, then centre it
@@ -14,10 +15,12 @@
 */
 #include <Wire.h>
 
-const int SERVO_PIN[7] = {D0, D1, D2, D3, D8, D9, D10};
+const int SERVO_PIN[7] = {D0, D1, D2, D3, D8, D9, D7};
 const char *SERVO_NAME[7] = {"right hip", "left hip", "right ankle", "left ankle",
                              "right shoulder", "left shoulder", "neck"};
-const int TOUCH_PIN = D6, BUZZER_PIN = D7;
+const int SENSE_PIN = D10, BUZZER_PIN = D6;      // D10 gets touch and battery through four 100k resistors (BUILD.md, Wiring)
+int senseMv() { int s = 0; for (int i = 0; i < 16; i++) s += analogReadMilliVolts(SENSE_PIN); return s / 16; }
+bool touchNow() { return senseMv() > 1080; }
 int servoUs[7] = {0, 0, 0, 0, 0, 0, 0};   // 0 = no signal
 
 // Servo pulses are made by hand here: simple, and the same on every ESP32 core version.
@@ -55,12 +58,21 @@ void watchTouch() {
   Serial.println("  touch the sensor now...");
   bool last = false, seen = false;
   for (uint32_t t = millis(); millis() - t < 10000; servoFrame()) {
-    bool now = digitalRead(TOUCH_PIN);
+    bool now = touchNow();
     if (now != last) Serial.println(now ? "  touched" : "  released");
     seen |= now;
     last = now;
   }
-  Serial.println(seen ? "  touch OK" : "  no touch seen - check 3V3, GND, I/O=D6");
+  Serial.println(seen ? "  touch OK" : "  no touch seen - check 3V3, GND and the resistors to D10");
+}
+
+void battery() {
+  for (uint32_t t = millis(); millis() - t < 10000; hold(1000)) {
+    int mv = senseMv();
+    if (mv > 1080) Serial.println("  (let go of the touch sensor)");
+    else if (mv < 400) Serial.printf("  no battery seen (D10: %d mV) - switch on? resistors right?\n", mv);
+    else Serial.printf("  battery %.2f V\n", mv * 0.005);
+  }
 }
 
 void beep() {
@@ -90,7 +102,7 @@ void wiggle(int i) {
 }
 
 void help() {
-  Serial.println("\nNOVA bench test:  i=find I2C  t=touch  b=beep  c=centre all  1-7=one servo  o=off");
+  Serial.println("\nMomoo bench test:  i=find I2C  t=touch  v=battery  b=beep  c=centre all  1-7=one servo  o=off");
   for (int i = 0; i < 7; i++) Serial.printf("  %d = %s\n", i + 1, SERVO_NAME[i]);
 }
 
@@ -98,7 +110,7 @@ void setup() {
   for (int p : SERVO_PIN) { pinMode(p, OUTPUT); digitalWrite(p, LOW); }
   pinMode(BUZZER_PIN, OUTPUT);
   digitalWrite(BUZZER_PIN, LOW);
-  pinMode(TOUCH_PIN, INPUT);
+  pinMode(SENSE_PIN, INPUT);
   Serial.begin(115200);
   Wire.begin(D4, D5);
   delay(2000);
@@ -111,6 +123,7 @@ void loop() {
   char c = Serial.read();
   if (c == 'i') findI2C();
   else if (c == 't') watchTouch();
+  else if (c == 'v') battery();
   else if (c == 'b') beep();
   else if (c == 'c') centreAll();
   else if (c >= '1' && c <= '7') wiggle(c - '1');

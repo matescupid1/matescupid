@@ -44,6 +44,7 @@ all learned skills, so the robot works without training anything.
 | `print/` | STL files, two ready plates (`PLATE_white.stl`, `PLATE_pink.stl`), STEP files for editing |
 | `cad/pocket_gen.py` | generates every part, checks that nothing collides, writes the simulator description |
 | `firmware/MomooPocket/` | the Arduino sketch, with the learned skills inside |
+| `firmware/MomooBenchTest/` | tests every part on the table before you build it in |
 | `sim/` | simulator, training, `evaluate.py`, animation import |
 | `studio/`, `hub/` | the training app and the talking brain |
 

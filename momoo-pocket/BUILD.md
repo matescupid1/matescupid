@@ -6,7 +6,8 @@ Work in this order. Each step ends with a check; do not go on until it passes.
 
 - **Slow the charger down before the first charge.** The usual charger board charges at about 1 A. That is at the limit for
   a 1000 mAh battery, and the board can get hot enough to soften PLA, vents or not. Change its charge-current resistor (RPROG)
-  from 1.2 k to about **3 k ohm** (about 400 mA, for a battery of 800 mAh or more). Ask if you are not sure.
+  (a tiny part marked 122) from 1.2 k to about **3 k ohm** (about 400 mA, for a battery of 800 mAh or more). A 1 k and a 2 k resistor in a row
+  make 3 k. Not sure you can solder that small? Buy a board that is already set to 0.5 A or less.
 - Do the first full charge outside Momoo and feel the charger board now and then: warm is fine, too hot to touch is not.
 - Charge on a surface that cannot burn, stay in the room, switch Momoo off. Stop if it gets hot or the battery swells.
 - **Battery unplugged** whenever you solder, screw, glue or route cables. Momoo's switch is not enough: the
@@ -14,12 +15,12 @@ Work in this order. Each step ends with a check; do not go on until it passes.
 - Never short, pierce or bend a LiPo, and never solder its two wires at the same time. No hot glue on any part of it, edges
   included. It lives alone in its bay in the back cover, behind a screwed lid, with about 1 mm to swell.
 - Battery plugs have no standard polarity. Measure which wire is +, do not trust the colours.
-- Check the ratings. Seven servos can pull an estimated 3.5-5 A if they all jam, 1 A or less in normal use:
-  - battery **with** protection circuit, rated for at least 3 A;
+- Check the ratings. Estimated from the simulator: standing 0.5 A, walking 1.9 A, and peaks of 3-4.5 A for up to 0.05 s while it walks or gets up.
+  - **battery: protected, and allowed to deliver at least 3 A (3C) continuously.** Many flat 1000 mAh cells only allow 1-2 A: those sag, get warm and wear out fast;
   - charger board with six pads (B+, B-, OUT+, OUT- and the input), which is the protected type;
-  - a switch rated for at least 3 A. Common mini slide switches (SS12D10 type) are often only rated for 0.3-0.5 A;
-  - the main power wires (battery, charger, switch, servo rail) thicker than the signal wires, 22 AWG if it fits;
-  - a fuse of about 3 A in the battery's + wire;
+  - a slide switch of the **SS12D10** type, which shops list with 2-3 A. Very small ones are often made for 0.5 A or less: do not use those;
+  - wire: 26 AWG is fine if you run **two side by side** for battery, charger, switch and the servo rail, and keep them short;
+  - a slow 3 A fuse in the battery's + wire, close to the battery;
   - the 1000 uF capacitor 6.3 V or more, and never the wrong way round.
 - Not a toy for children: small parts and a LiPo. Let it walk on the floor only, it cannot see table edges.
 - Ask someone who knows electronics to look at your wiring before the first charge.
@@ -46,21 +47,25 @@ Before soldering anything permanently, use the breadboard and wires from the Ele
 1. Arduino IDE: in Preferences add the board address
    `https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json`,
    install **esp32 by Espressif**, choose board **XIAO_ESP32S3**.
-2. Open `nova/NovaBenchTest/NovaBenchTest.ino` (in this repository) and upload it. Same wiring, so it tests every part.
+2. Open `firmware/MomooBenchTest/MomooBenchTest.ino` and upload it. Do not use NOVA's old test: two pins have moved.
 3. In the Serial Monitor (115200), `i` must find the screen, tilt sensor and laser. `t` tests touch, `b` the buzzer.
-   Servos need the battery power from step 3.
+   Servos and `v` (battery voltage) need the battery power from step 3.
 
 ## 3. Wiring
 
+![Wiring plan](renders/wiring.png)
+
 | Part | Connect to XIAO |
 |---|---|
-| Neck servo signal (orange) | D10 |
+| Neck servo signal (orange) | **D7** (was D10 on NOVA) |
 | Left arm / right arm signal | D9 / D8 |
 | Left hip / left ankle signal | D1 / D3 |
 | Right hip / right ankle signal | D0 / D2 |
 | OLED, MPU-6050, VL53L0X | SDA to D4, SCL to D5, power to **3V3**, GND |
-| TTP223 touch | I/O to D6, power to **3V3**, GND |
-| Passive buzzer | D7 through a 100 ohm resistor, other leg to GND |
+| TTP223 touch | I/O through a 100k resistor to **D10**, power to **3V3**, GND |
+| Battery voltage | servo rail (after the switch) through two 100k resistors in a row to **D10** |
+| D10 itself | 100k resistor to GND, and a 100 nF capacitor (marked 104) to GND |
+| Passive buzzer | **D6** through a 100 ohm resistor, other leg to GND |
 
 Left and right are always **Momoo's** left and right.
 
@@ -75,14 +80,16 @@ battery - ── TP4056 B-                              ├── 1000 uF capaci
 
 - The ring on the 1N5817 points **to the XIAO**. The stripe on a capacitor marks **minus**.
 - The switch sits between the charger and everything else.
-- The 100 ohm resistor and 100 uF capacitor come from the Elegoo kit.
+- The resistors and the 100 uF and 100 nF capacitors are usually in the Elegoo kit: check yours.
+- The four 100k resistors let one pin read touch and battery: the XIAO has no pin left. Solder them in a small star and cover it with heat-shrink.
+- Leave the two battery pads on the back of the XIAO empty. The TP4056 is the only charger.
 - Cover every joint with heat-shrink or tape.
 
 **Check, before the battery is connected** (multimeter on beep/continuity, switch on): no steady beep between servo + and
 GND, none between XIAO 5V and GND, none between 3V3 and GND, none between B+ and B-. Also measure the plug: its + must reach B+. A short chirp from a capacitor is fine.
 **Check, battery connected:** about 3.7-4.2 V on the servo rail, slightly less at XIAO 5V. Anything hot or smelling: switch off.
 
-Then run the bench test again: `1` to `7` wiggle the servos one by one, and `c` holds all at the centre.
+Then run the bench test again: `v` must show the same voltage as your multimeter (0.1 V off is fine), `1` to `7` wiggle the servos one by one, and `c` holds all at the centre.
 
 **Now unplug the battery.** Plug it in only for the moments when you centre servos, and unplug it again before you touch a screwdriver.
 
@@ -129,6 +136,15 @@ gently: PLA strips easily.
 2. Open `firmware/MomooPocket/MomooPocket.ino`. Set Tools > PSRAM to **OPI PSRAM**. Upload.
 3. On your phone, join Wi-Fi **Momoo**, password **momoo1234**, and open `http://192.168.4.1`.
 
+### What it does by itself
+
+- **Battery:** the phone page shows the charge. Low: it says "I'm hungry", stops practising and its own tricks. Empty: motors off. Nearly flat: it
+  switches itself to deep sleep, and wakes when you switch it off and on. Always charge it switched **off**.
+- **Heat:** above 75 C inside the chip it rests until it has cooled down. Practising pauses for two minutes after every ten.
+- **Nap:** three minutes without company and it lets its motors go. A touch, a sound, somebody in front or a button on the page wakes it.
+
+No fan or heat sink is needed: the camera stays off and the Wi-Fi runs at reduced power.
+
 ## 6. Set up (once)
 
 Hold Momoo in your hand, feet free. On the phone page open **Set-up**:
@@ -154,7 +170,9 @@ fit-test result and I can change them for you.
 
 | Problem | Try |
 |---|---|
-| Restarts when it moves | Battery low, or the 1000 uF capacitor missing or the wrong way round |
+| Restarts when it moves | Battery low or too weak (needs 3 A), thin or long wires, or the 1000 uF capacitor missing or the wrong way round |
+| Switches itself off when it gets up, then starts again | The charger board's protection reacts at about 3 A. Stop and ask before you bypass anything |
+| "Battery not measured" on the phone page | Check the four 100k resistors at D10 |
 | A servo buzzes at rest | Trim it a degree or two; check that the horn is not jammed |
 | Falls over while standing | Repeat Set-up steps 1 and 2 |
 | Does not get up | Charge the battery; check that the arms and legs swing freely; a hard, not too smooth floor helps |

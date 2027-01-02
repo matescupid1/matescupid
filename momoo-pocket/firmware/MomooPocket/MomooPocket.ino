@@ -5,6 +5,7 @@
    * keeps practising in real life: walks to a wall and back, keeps the rhythm changes that help
    * learns which tricks you like (a pat on the head is the reward)
    * animated face, touch, hearing, distance; phone page on its own Wi-Fi "Momoo" (password momoo1234)
+   * watches its battery and its temperature, naps when nobody is there
    * with the Hub on your laptop: understands speech, answers, and downloads newly learned skills
 
   Arduino IDE: board "XIAO_ESP32S3", Tools > PSRAM "OPI PSRAM".
@@ -22,6 +23,7 @@
 #include <Wire.h>
 #include <esp_timer.h>
 #include "policy.h"
+#include "power.h"
 #include "skills_data.h"
 #include "page.h"
 #if ESP_ARDUINO_VERSION_MAJOR >= 3
@@ -31,10 +33,16 @@ I2SClass mic;
 #include <driver/i2s.h>
 #endif
 
-// ------------------------------------------------------------------ pins (same wiring as NOVA)
-//                    neck shoL shoR hipL ankL hipR ankR   -> D10 D9 D8 D1 D3 D0 D2
-const int SERVO_PIN[NJ] = {9, 8, 7, 2, 4, 1, 3};
-const int PIN_SDA = 5, PIN_SCL = 6, PIN_TOUCH = 43, PIN_BUZZ = 44, MIC_CLK = 42, MIC_DATA = 41;
+// ------------------------------------------------------------------ change these if you like
+const char* WIFI_NAME = "Momoo";                // Momoo's own Wi-Fi. Anyone who knows the password can drive it
+const char* WIFI_PASS = "momoo1234";            // at least 8 characters; also the password for updates over Wi-Fi
+const unsigned long NAP_AFTER = 180000;         // ms without company until it rests its motors
+
+// ------------------------------------------------------------------ pins
+//                    neck shoL shoR hipL ankL hipR ankR   -> D7 D9 D8 D1 D3 D0 D2
+const int SERVO_PIN[NJ] = {44, 8, 7, 2, 4, 1, 3};
+const int PIN_SDA = 5, PIN_SCL = 6, PIN_BUZZ = 43, MIC_CLK = 42, MIC_DATA = 41;      // D4, D5, D6, microphone on the board
+const int PIN_SENSE = 9;                        // D10: touch and battery voltage together, see power.h
 const int ON_ORDER[NJ] = {J_HIP_L, J_HIP_R, J_ANK_L, J_ANK_R, J_SHO_L, J_SHO_R, J_NECK};
 const char* SERVO_NAME[NJ] = {"Neck", "Left arm", "Right arm", "Left hip", "Left ankle", "Right hip", "Right ankle"};
 const char* SERVO_TEST[NJ] = {"head turns to its left", "arm swings backward", "arm swings backward", "leg swings backward",
@@ -77,6 +85,10 @@ volatile bool servosOn = false, fallen = false, rising = false;      // rising: 
 volatile int testServo = -1, wantServos = 0;      // wantServos: 1 on, -1 off
 volatile unsigned long testUntil = 0;
 volatile float distCm = -1, wobble = 0;
+Power power;                                   // battery and touch, updated by the 50 Hz loop
+volatile bool napping = false, tooHot = false;
+float chipTemp = 0;
+bool dipped = false;                           // the last restart came from a voltage dip
 volatile unsigned long ctrlMaxUs = 0;
 float accRaw[3], leanFwd = 0, leanLeft = 0;    // for the page
 int playing = -1;
@@ -91,7 +103,7 @@ void play(int i, float seconds) {              // 0 = until something else is as
   playing = i;
   playUntil = seconds > 0 ? millis() + (unsigned long)(seconds * 1000) : 0;
 }
-bool canWalk() { return imuOK && cfg.calibrated && iWalk >= 0 && !fallen && servosOn; }
+bool canWalk() { return imuOK && cfg.calibrated && iWalk >= 0 && !fallen && servosOn && power.level < Power::EMPTY && !tooHot; }
 void drive(float v, float w, float seconds) {   // -1..1 of full speed
   if (!canWalk()) return;
   // Feet this close together cannot turn on the spot, so every turn is a small walking curve (as in the simulator).
@@ -149,6 +161,7 @@ void servosStart() {                            // one after another: seven at o
   for (int k = 0; k < NJ; k++) { servoLive[ON_ORDER[k]] = true; delay(180); }
   servosOn = true;
 }
+void wake() { if (napping) { napping = false; servosStart(); } }
 
 // ------------------------------------------------------------------ buzzer
 // toggled from a timer instead of LEDC: in NOVA the buzzer shared a PWM timer with the neck servo
@@ -235,7 +248,7 @@ void controlLoop(void*) {
   TickType_t wake = xTaskGetTickCount();
   int strip = 0, biasN = 0, badImu = 0;
   float biasSum[3] = {0}, prev[3] = {0};
-  unsigned long fallT = 0, upT = 0, tofT = 0, imuRetry = 0;
+  unsigned long fallT = 0, upT = 0, tofT = 0, imuRetry = 0, busyT = 0;
   for (;;) {
     vTaskDelayUntil(&wake, pdMS_TO_TICKS(20));
     unsigned long us = micros();
@@ -257,6 +270,17 @@ void controlLoop(void*) {
     if (!imuOK && millis() > imuRetry) { imuRetry = millis() + 2000; if (mpuBegin()) { imuOK = true; badImu = 0; tilt.first = true; } }
 
     unsigned long now = millis();
+    {
+      uint32_t mv = 0;
+      for (int i = 0; i < 4; i++) mv += analogReadMilliVolts(PIN_SENSE);
+      if (servosOn && (playing != iStand || rising)) busyT = now;
+      power.update(mv / 4.0f, now - busyT > 4000, DT);
+      if (power.level == Power::CUTOFF) {        // save the battery: everything off until the switch is turned off and on again
+        for (int i = 0; i < NJ; i++) pwmWrite(i, 0);
+        Wire.beginTransmission(0x3C); Wire.write(0); Wire.write(0xAE); Wire.endTransmission();
+        esp_deep_sleep_start();
+      }
+    }
     if (got && cfg.calibrated) {
       if (tilt.up[2] < 0.55f) { upT = now; if (!fallT) fallT = now; if (now - fallT > 150) fallen = true; }
       else { fallT = 0; if (tilt.up[2] < 0.93f) upT = now; else if (fallen && now - upT > 1500) fallen = false; }
@@ -407,7 +431,7 @@ void service(unsigned long ms) { unsigned long t0 = millis(); do { server.handle
 void beep(int f, int ms) { toneOn(f); service(ms); toneOff(); service(15); }
 void chirp(bool happy) { if (happy) { beep(1319, 60); beep(1760, 90); } else { beep(660, 80); beep(440, 140); } }
 void babble(int n) { for (int i = 0; i < n; i++) beep(700 + esp_random() % 900, 50 + esp_random() % 70); }      // toddler talk
-bool touched() { return digitalRead(PIN_TOUCH); }
+bool touched() { return power.touch; }
 bool waitTouch(unsigned long ms) { unsigned long t0 = millis(); while (millis() - t0 < ms) { if (touched()) return true; service(30); } return false; }
 float skillSeconds(int i) { float T = slots[i].sk.T; return T < 1.6f ? 2 * T : T; }
 
@@ -422,10 +446,17 @@ bool lyingStill(unsigned long ms) {            // false = held in somebody's han
   }
   return true;
 }
+void coolDown(unsigned long ms) {               // motors off for a while, standing (its gears hold it)
+  play(iStand, 0); service(700);
+  servosRelax(); setMood(M_SLEEPY, "Cooling down...", ms);
+  unsigned long t0 = millis();
+  while (millis() - t0 < ms && practising && !wantServos) service(50);
+  if (!wantServos) servosStart();
+}
 const int GETUP_TRIES = 30;                    // it keeps trying, but something that holds it down must not cook the motors
 bool getUp() {
   if (cfg.stayDown || !cfg.calibrated || !servosOn || !imuOK) return false;
-  for (int tries = 0; tries < GETUP_TRIES && fallen && !wantServos && !cfg.stayDown; tries++) {
+  for (int tries = 0; tries < GETUP_TRIES && fallen && !wantServos && !cfg.stayDown && power.level < Power::EMPTY; tries++) {
     if (tries && tries % 5 == 0) {                                     // rest, so that the motors can cool down
       { Lock l; for (int k = 0; k < NJ; k++) servoLive[k] = false; }
       setMood(M_SLEEPY, "phew...", 20000); service(20000);
@@ -493,6 +524,11 @@ float tryWalk(const Gait& g, bool& ok) {        // cm/s minus a penalty for wobb
   return lastSpeed - 0.4f * wob / max(1, n);
 }
 void practiseStep() {
+  static unsigned long since = 0, last = 0;      // ten minutes of walking, then two minutes of rest
+  if (millis() - last > 60000) since = millis();
+  last = millis();
+  if (power.level >= Power::LOW_BATT) { practising = false; play(iStand, 0); setMood(M_SAD, "I'm hungry", 5000); chirp(false); return; }
+  if (!fallen && (millis() - since > 600000 || tooHot)) { coolDown(120000); since = last = millis(); return; }
   if (!canWalk() && !fallen) { practising = false; setMood(M_SAD, "Set me up first"); chirp(false); return; }
   if (fallen) {
     if (getUp()) return;
@@ -552,7 +588,7 @@ int chooseTrick() {
 }
 void showTrick(bool someone) {
   int i = chooseTrick();
-  if (i < 0 || fallen || !servosOn) return;
+  if (i < 0 || fallen || !servosOn || power.level >= Power::LOW_BATT || tooHot) return;
   setMood(esp_random() % 2 ? M_HAPPY : M_LOVE); babble(3);
   play(i, skillSeconds(i)); service((unsigned long)(skillSeconds(i) * 1000) + 300);
   setMood(M_NORMAL, "Did you like it?", 5000);
@@ -574,7 +610,8 @@ void hubAnswer() {
   struct { const char* n; int m; } map[] = {{"happy", M_HAPPY}, {"excited", M_HAPPY}, {"proud", M_HAPPY}, {"sleepy", M_SLEEPY}, {"sad", M_SAD}, {"surprised", M_SURPRISED}, {"curious", M_SURPRISED}, {"confused", M_SURPRISED}, {"shy", M_SHY}};
   int m = M_NORMAL;
   for (auto& x : map) if (!strcmp(x.n, hubMood)) m = x.m;
-  setMood(m); babble(4);
+  wake(); setMood(m); babble(4);
+  if (power.level >= Power::EMPTY) return;
   String a = hubAction;
   if (a == "walk_forward") drive(1, 0, 4); else if (a == "walk_backward") drive(-.8f, 0, 4);
   else if (a == "turn_left") drive(0, 1, 3); else if (a == "turn_right") drive(0, -1, 3);
@@ -587,10 +624,11 @@ void hubAnswer() {
 String jsonText(const char* s) { String o = "\""; for (; *s; s++) { if (*s == '"' || *s == '\\') o += '\\'; if ((uint8_t)*s >= 32) o += *s; } return o + "\""; }
 void handleStatus() {
   String j; j.reserve(2200);
-  j = "{\"state\":" + jsonText(fallen ? "fell over" : practising ? "practising" : playing >= 0 ? slots[playing].sk.name : "starting");
+  j = "{\"state\":" + jsonText(napping ? "napping" : fallen ? "fell over" : practising ? "practising" : playing >= 0 ? slots[playing].sk.name : "starting");
   j += ",\"dist\":" + String(distCm, 1) + ",\"ip\":\"" + (WiFi.status() == WL_CONNECTED ? WiFi.localIP().toString() : String("")) + "\"";
   j += ",\"oled\":" + String(oledOK) + ",\"imu\":" + String(imuOK) + ",\"tof\":" + String(tofOK) + ",\"mic\":" + String(micOK) + ",\"cal\":" + String(cfg.calibrated);
   j += ",\"stay\":" + String(cfg.stayDown);
+  j += ",\"bat\":" + String(power.percent()) + ",\"volt\":" + String(power.volts, 2) + ",\"blevel\":" + String(power.level) + ",\"temp\":" + String(chipTemp, 0) + ",\"hot\":" + String(tooHot) + ",\"dip\":" + String(dipped);
   j += ",\"lean\":[" + String(leanFwd, 1) + "," + String(leanLeft, 1) + "],\"trials\":" + String(trials) + ",\"best\":" + String(max(0.0f, gaitBest), 1) + ",\"last\":" + String(lastSpeed, 1);
   j += ",\"loop_us\":" + String(ctrlMaxUs) + ",\"heap\":" + String(ESP.getFreeHeap());
   ctrlMaxUs = 0;
@@ -607,6 +645,8 @@ void handleCmd() {
   String c = server.arg("c"); float a = server.arg("a").toFloat(), b = server.arg("b").toFloat();
   int i = (int)a; bool joint = i >= 0 && i < NJ;
   lastInteraction = millis();
+  if (c != "limp") wake();
+  if (power.level >= Power::EMPTY && (c == "drive" || c == "skill" || c == "practise" || c == "test")) { server.send(200, "text/plain", "battery empty"); return; }
   if (c == "drive") { practising = false; drive(clipf(a, -1, 1), clipf(b, -1, 1), a == 0 && b == 0 ? 0.6f : 4); }
   else if (c == "skill") { practising = false; if (i == iWalk) drive(1, 0, 4); else if (i >= 0 && i < nSkills && (i == iStand || isTrick(i) || canWalk())) play(i, i == iStand ? 0 : max(skillSeconds(i), slots[i].sk.cmdV != 0 ? 5.0f : 0.0f)); }
   else if (c == "practise") practising = a > 0;
@@ -653,7 +693,8 @@ void handleUploadDone() {
 void setup() {
   Serial.begin(115200);
   lock = xSemaphoreCreateMutex();
-  pinMode(PIN_TOUCH, INPUT); pinMode(PIN_BUZZ, OUTPUT);
+  pinMode(PIN_BUZZ, OUTPUT); digitalWrite(PIN_BUZZ, LOW); pinMode(PIN_SENSE, INPUT);
+  dipped = esp_reset_reason() == ESP_RST_BROWNOUT;
   esp_timer_create_args_t ta = {}; ta.callback = buzzTick; ta.name = "buzz"; esp_timer_create(&ta, &buzzTimer);
   memset(&cfg, 0, sizeof(cfg)); cfg.R[0] = cfg.R[4] = cfg.R[8] = 1;
   for (auto& b : BUILTIN_SKILLS) addSkill(b.data, b.bytes, 0);
@@ -694,9 +735,10 @@ void setup() {
   xTaskCreatePinnedToCore(hubLoop, "hub", 8192, 0, 1, 0, 0);
 
   WiFi.mode(wifiName.length() ? WIFI_AP_STA : WIFI_AP);
-  WiFi.softAP("Momoo", "momoo1234");
+  WiFi.softAP(WIFI_NAME, WIFI_PASS);
+  WiFi.setTxPower(WIFI_POWER_13dBm);             // plenty for a room: cooler chip, smaller current peaks
   if (wifiName.length()) WiFi.begin(wifiName.c_str(), wifiPass.c_str());
-  ArduinoOTA.setHostname("momoo"); ArduinoOTA.setPassword("momoo1234");           // momoo.local
+  ArduinoOTA.setHostname("momoo"); ArduinoOTA.setPassword(WIFI_PASS);           // momoo.local
   ArduinoOTA.onStart([] { servosRelax(); });
   ArduinoOTA.begin();
   server.on("/", [] { server.send_P(200, "text/html", PAGE); });
@@ -717,7 +759,20 @@ void setup() {
 
 void loop() {
   service(10);
-  if (wantServos) { int w = wantServos; wantServos = 0; if (w > 0) servosStart(); else servosRelax(); }
+  if (wantServos) { int w = wantServos; wantServos = 0; napping = false; if (w > 0) servosStart(); else servosRelax(); }
+  static unsigned long tempT = 0;
+  if (millis() - tempT > 2000) {
+    tempT = millis(); float t = temperatureRead(); chipTemp = chipTemp == 0 ? t : chipTemp + 0.2f * (t - chipTemp);
+    if (!tooHot && chipTemp > 75) { tooHot = true; if (!practising) { play(iStand, 0); setMood(M_SLEEPY, "Too warm, resting", 8000); } }
+    if (tooHot && chipTemp < 65) tooHot = false;
+  }
+  if (power.level >= Power::EMPTY) {             // too little left to stand safely: motors off, only ask for the charger
+    practising = false; napping = false;
+    if (servosOn) { play(iStand, 0); service(700); servosRelax(); }
+    setMood(M_SAD, "Please charge me", 3000); static unsigned long beg = 0; if (millis() > beg) { chirp(false); beg = millis() + 60000; }
+    service(100); return;
+  }
+  if (napping && (fallen || (imuOK && cfg.calibrated && tilt.up[2] < 0.94f))) { wake(); lastInteraction = millis(); }
   static bool gaveUp = false;
   if (!fallen) gaveUp = false;
   if (fallen && !practising) {
@@ -731,6 +786,11 @@ void loop() {
   if (playing != iStand) { listenOn = false; return; }              // its own servos are loud
   listenOn = true;
   unsigned long now = millis();
+  if (napping) {
+    setMood(M_SLEEPY, "zZ", 3000);
+    if (!heardSound && !touched() && !(distCm > 0 && distCm < 30)) return;
+    setMood(M_SURPRISED); wake(); lastInteraction = now = millis();
+  }
   if (heardSound) {
     heardSound = false;
     bool hub = hubUrl.length() && WiFi.status() == WL_CONNECTED;
@@ -742,8 +802,9 @@ void loop() {
   if (touched()) { setMood(M_LOVE, "hehe"); beep(1400, 50); beep(1700, 40); service(900); setMood(M_NORMAL); lastInteraction = millis(); return; }
   float d = distCm;
   if (d > 0 && d < 30 && now - lastInteraction > 9000) { showTrick(true); return; }
+  if (servosOn && now - lastInteraction > NAP_AFTER) { servosRelax(); napping = true; return; }      // motors off: saves battery and wear
   if (now > nextIdle) {
-    if (now - lastInteraction > 120000) setMood(M_SLEEPY, "zZ", 4000); else showTrick(false);
+    if (power.level >= Power::LOW_BATT) setMood(M_SAD, "I'm hungry", 4000); else if (now - lastInteraction > 120000) setMood(M_SLEEPY, "zZ", 4000); else showTrick(false);
     nextIdle = millis() + 20000 + esp_random() % 25000;
   }
 }
