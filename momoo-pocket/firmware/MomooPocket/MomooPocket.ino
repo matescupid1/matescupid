@@ -94,6 +94,9 @@ void play(int i, float seconds) {              // 0 = until something else is as
 bool canWalk() { return imuOK && cfg.calibrated && iWalk >= 0 && !fallen && servosOn; }
 void drive(float v, float w, float seconds) {   // -1..1 of full speed
   if (!canWalk()) return;
+  // Feet this close together cannot turn on the spot, so every turn is a small walking curve (as in the simulator).
+  v = clipf(v, -0.8f, 1); w = clipf(w, -0.55f, 0.55f);
+  if (v < -0.1f || fabsf(w) < 0.08f) w = 0; else v = clipf(v, 0.45f, 0.6f);
   if (playing != iWalk) play(iWalk, seconds);
   Lock l;
   playUntil = millis() + (unsigned long)(seconds * 1000);

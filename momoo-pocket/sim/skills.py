@@ -41,7 +41,7 @@ MOTIONS = {
     "cheer": dict(desc="both arms up, leaning back", loop=True, keys=[
         (0.0, {}), (0.5, {**arms(-1.55), **bow(-0.18)}), (0.8, arms(-0.9)), (1.1, {**arms(-1.55), **bow(-0.18)}), (1.4, arms(-0.9)), (1.9, {})]),
     "bow": dict(desc="a polite bow", loop=True, keys=[
-        (0.0, {}), (0.8, {**bow(0.32), **arms(0.5)}), (1.5, {**bow(0.32), **arms(0.5)}), (2.3, {})]),
+        (0.0, {}), (0.8, {**bow(0.23), **arms(0.7)}), (1.5, {**bow(0.23), **arms(0.7)}), (2.3, {})]),
     "shake_no": dict(desc="shake head no", loop=True, keys=[
         (0.0, {}), (0.25, {"neck_yaw": 0.6}), (0.55, {"neck_yaw": -0.6}), (0.85, {"neck_yaw": 0.6}), (1.15, {"neck_yaw": -0.6}), (1.4, {})]),
     "look_around": dict(desc="curious look around", loop=True, keys=[

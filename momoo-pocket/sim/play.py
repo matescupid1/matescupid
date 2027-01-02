@@ -19,7 +19,7 @@ import mujoco
 import mujoco.viewer
 import numpy as np
 
-from momoo_env import MomooEnv
+from momoo_env import V_MAX, W_MAX, MomooEnv, steer
 from skills import all_skills
 
 
@@ -58,8 +58,8 @@ def main():
 
     def key(k):
         c = state["cmd"]
-        if k == 265: c[0] = min(c[0] + 0.02, 0.07)
-        elif k == 264: c[0] = max(c[0] - 0.02, -0.06)
+        if k == 265: c[0] = min(c[0] + 0.02, 0.06)
+        elif k == 264: c[0] = max(c[0] - 0.02, -0.048)
         elif k == 263: c[2] = min(c[2] + 0.15, 0.4)
         elif k == 262: c[2] = max(c[2] - 0.15, -0.4)
         elif k == 83: c[:] = 0
@@ -86,7 +86,7 @@ def main():
                 env.cmd, env.target, env.hist = np.zeros(3), prev.target, prev.hist      # carry on smoothly
                 print(f"skill: {args.skills[state['i']]}")
             if env.task == "walk":
-                env.cmd = state["cmd"].copy()
+                env.cmd = steer(state["cmd"][0] / V_MAX, state["cmd"][2] / W_MAX)
             obs = env._obs()
             a = np.zeros(env.nu) if pols[env.task] is None else pols[env.task](obs)
             obs, r, term, trunc, info = env.step(a)

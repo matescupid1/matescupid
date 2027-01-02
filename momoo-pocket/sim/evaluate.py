@@ -50,8 +50,8 @@ def main():
     pol = load(path, task)
     if task == "walk":
         tot, txt = 0, []
-        for n, c in (("forward", (E.V_MAX, 0, 0)), ("back", (-0.8 * E.V_MAX, 0, 0)), ("turn left", (0, 0, E.W_MAX)),
-                     ("turn right", (0, 0, -E.W_MAX)), ("stop", (0, 0, 0))):
+        for n, c in (("forward", E.steer(1, 0)), ("back", E.steer(-0.8, 0)), ("turn left", E.steer(0, 1)),
+                     ("turn right", E.steer(0, -1)), ("stop", (0, 0, 0))):
             f, T, _, mv = run(task, pol, c, video=f"{task}_eval.mp4" if n == "forward" else None)
             tot += f
             txt.append(f"{n} {mv[0]:.1f} cm/s" if n in ("forward", "back") else f"{n} {mv[1]:.0f} deg/s" if "turn" in n else f"stop drifts {abs(mv[0]):.1f} cm/s")

@@ -26,13 +26,24 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CONTROL_DT = 0.02            # 50 Hz, the servo frame rate
 HISTORY = 3
 SOFT = 0.05                 # how fast the rhythm follows a new command (share per step)
-V_MAX, W_MAX = 0.07, 0.4     # command that means "full speed" (m/s, rad/s)
+V_MAX, W_MAX = 0.06, 0.4     # command that means "full speed" (m/s, rad/s)
 LOWPASS = 0.5                # servo targets are smoothed by this much every step
 # walking rhythm: frequency (Hz), leg swing, ankle rock (rad), outward ankle lean (rad), ankle phase (rad),
 # hold (how long it stays leaned over one foot), turn (leg swing for turning), off (legs a little forward or back),
 # pivot and shift (ankle rock and its timing when turning on the spot)
 GAIT = json.load(open(os.path.join(HERE, "gait.json"))) if os.path.exists(os.path.join(HERE, "gait.json")) else \
     dict(freq=2.33, hip=0.26, ankle=0.055, lean=-0.008, phase=-1.65, hold=1.09, turn=-0.17, off=-0.04, pivot=0.1, shift=0.16)
+
+
+def steer(s, w):
+    """Wish (-1..1 forward, -1..1 left) -> command. With its feet this close together Momoo cannot turn
+    on the spot, so every turn is a small walking curve (the robot's drive() does the same)."""
+    s, w = float(np.clip(s, -0.8, 1)), float(np.clip(w, -0.55, 0.55))
+    if s < -0.1 or abs(w) < 0.08:
+        w = 0.0
+    else:
+        s = float(np.clip(s, 0.45, 0.6))
+    return np.array([s * V_MAX, 0.0, w * W_MAX])
 
 
 class MomooEnv(gym.Env):
@@ -187,13 +198,11 @@ class MomooEnv(gym.Env):
         if self.task != "walk" or self.rng.random() < 0.12:
             return np.zeros(3)
         k = self.rng.random()
-        if k < 0.45:
-            return np.array([self.rng.uniform(0.5, 1) * V_MAX, 0, 0])
-        if k < 0.6:
-            return np.array([-self.rng.uniform(0.4, 0.8) * V_MAX, 0, 0])
-        if k < 0.8:
-            return np.array([0, 0, self.rng.choice([-1, 1]) * self.rng.uniform(0.5, 1) * W_MAX])
-        return np.array([self.rng.uniform(0.4, 1) * V_MAX, 0, self.rng.uniform(-0.6, 0.6) * W_MAX])
+        if k < 0.35:
+            return steer(self.rng.uniform(0.5, 1), 0)
+        if k < 0.5:
+            return steer(-self.rng.uniform(0.4, 0.8), 0)
+        return steer(self.rng.uniform(0.4, 0.65), self.rng.choice([-1, 1]) * self.rng.uniform(0.25, 0.6))
 
     # ------------------------------------------------------------------ gym API
     def reset(self, seed=None, options=None):
@@ -273,8 +282,11 @@ class MomooEnv(gym.Env):
         r = 0.4 + 0.5 * up - 0.03 * rate - 0.01 * torque_sq - 0.01 * float(np.sum(a ** 2))
         if self.task == "walk":
             e = ((self.v_avg[0] - self.cmd[0]) / V_MAX) ** 2 + (self.v_avg[1] / V_MAX) ** 2 * 0.5
-            r += 1.5 * np.exp(-e / 0.3) + 1.0 * np.exp(-((self.w_avg - self.cmd[2]) / W_MAX) ** 2 / 0.1)
-            r += 3.5 * np.clip(self.v_avg[0] * self.cmd[0] / V_MAX ** 2 + self.w_avg * self.cmd[2] / W_MAX ** 2, -0.5, 1)
+            r += 1.5 * np.exp(-e / 0.3) + 1.0 * np.exp(-((self.w_avg - self.cmd[2]) / W_MAX) ** 2 / 0.06)
+            if abs(self.cmd[0]) > 1e-6:          # share of the asked speed and turn that it really reaches
+                r += 2.0 * np.clip(self.v_avg[0] / self.cmd[0], -0.5, 1)
+            if abs(self.cmd[2]) > 1e-6:
+                r += 2.0 * np.clip(self.w_avg / self.cmd[2], -0.5, 1)
             r -= 0.05 * float(w[0] ** 2 + w[1] ** 2) + 0.03 * float((w[2] - self.cmd[2]) ** 2)      # glide, do not wobble
             r -= 0.07 * rate + 3e-5 * float(np.sum((w - self.w_last) ** 2)) / CONTROL_DT ** 2 * CONTROL_DT
             self.w_last = w.copy()
@@ -298,7 +310,7 @@ class MomooEnv(gym.Env):
             r = (3.0 if late else 1.0) * good - 0.02 * rate - 0.01 * torque_sq
             info["up"] = float(good > 0.9)
         if terminated:
-            r -= 10.0
+            r -= 40.0 if self.task == "walk" else 10.0
         self.last_action = a.astype(float)
         self.hist = self.hist[1:] + [self._sense()]
         return self._obs(), float(r) * 0.2, terminated, self.steps >= self.max_steps, info
