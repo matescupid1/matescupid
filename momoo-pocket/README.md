@@ -6,9 +6,10 @@ Seven MG90S servos, one XIAO ESP32S3 Sense, no Raspberry Pi.
 
 ![Momoo Pocket](renders/momoo_pocket.png)
 
-> **Status:** all 11 skills are trained and packed into the firmware. In the simulator, with random pushes and uneven servos,
-> none of them fell in testing: it walks forward at about 3 cm/s, backwards at 2 and turns at about 50 degrees a second. The firmware
-> compiles. **Nothing has been printed, wired or run on a real robot yet**, so expect some tuning.
+> **Status:** all 16 skills are trained and packed into the firmware, and it compiles. In the simulator, with uneven servos:
+> dropped 120 times in random positions it stood up again 120 times, 106 of them at the first try. With random pushes it fell
+> in 1 of 50 walks (15 s each) and in none of the tricks. It walks at about 2.7 cm/s and turns in small curves of about 9 degrees a second.
+> **Nothing has been printed, wired or run on a real robot yet**, so expect some tuning.
 
 **Building it? Follow [BUILD.md](BUILD.md).** The firmware in `firmware/MomooPocket` already contains
 all learned skills, so the robot works without training anything.
@@ -33,7 +34,8 @@ all learned skills, so the robot works without training anything.
 - Mixamo clips give it the arms, the leg swing and the rhythm, not the knee bends.
 - The servos turn 90 degrees each way, so the arms reach straight forward and straight back, not overhead.
 - It has no speaker: it beeps, and the laptop speaks. The camera is not used yet.
-- It cannot see table edges. Let it walk on the floor; the tricks stay in place.
+- It cannot turn on the spot: every turn is a small curve.
+- It cannot see table edges. Let it walk and get up on the floor; the tricks stay in place.
 
 ## Folders
 
@@ -53,6 +55,7 @@ cd sim
 python learn.py --list            # what it knows
 python learn.py walk              # train one skill
 python evaluate.py walk           # test it with pushes, save a video
+python test_getup.py 40           # drop it in random positions and see if it stands up
 python export_robot.py all        # pack all skills into the firmware
 ```
 
