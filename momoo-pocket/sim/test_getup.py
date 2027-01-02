@@ -1,6 +1,7 @@
 """Drop Momoo in random positions and let it get up the way the robot's firmware does: look which side
 is up, play that skill, try again if needed (up to 6 times), then stand for 3 seconds.
     python test_getup.py [tries] [first seed]"""
+import os
 import sys
 
 import mujoco
@@ -30,7 +31,7 @@ def run(env, pol, steps):
 def main():
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 20
     first = int(sys.argv[2]) if len(sys.argv) > 2 else 0
-    pol = {k: load(newest(k) or sys.exit(f"{k} is not learned yet"), k) for k in NAMES + ("stand",)}
+    pol = {k: load((os.environ.get("RUNS") and os.path.exists(f"{os.environ['RUNS']}/{k}/final.zip") and f"{os.environ['RUNS']}/{k}/final") or newest(k) or sys.exit(f"{k} is not learned yet"), k) for k in NAMES + ("stand",)}
     used, log = [], {}
     for k in range(first, first + n):
         envs = {s: E.MomooEnv(s, seed=5000 + k) for s in pol}
@@ -46,6 +47,9 @@ def main():
             mujoco.mj_step(base.m, base.d)
         tries, up = 0, False
         while tries < 6:
+            base.d.ctrl[:] = base.default + base.offset          # like the firmware: first straighten all joints
+            for _ in range(int(0.8 / base.m.opt.timestep)):
+                mujoco.mj_step(base.m, base.d)
             x, y, z = -base._gravity_body()
             if z > 0.9:
                 up = True

@@ -429,15 +429,16 @@ bool getUp() {
     while (calm < 12 && fallen && !lyingStill(700)) calm++;
     if (!fallen) return true;
     if (calm >= 12) return false;
-    float x = tilt.up[0], y = tilt.up[1];       // where "up" is, seen from the body
-    const char* n = fabsf(x) >= fabsf(y) ? (x < 0 ? "getup_front" : "getup_back") : (y < 0 ? "roll_left" : "roll_right");
-    int i = findSkill(n);
-    if (i < 0) return false;
     setMood(M_FOCUS, "Hup!", 6000);
     for (int k = 0; k < NJ; k++) servoLive[k] = false;
     { Lock l; for (int k = 0; k < NJ; k++) brain.target[k] = 0; brain.resetHistory(); }
     play(iStand, 0); rising = true;
     for (int k = 0; k < NJ; k++) { servoLive[ON_ORDER[k]] = true; service(90); }     // motors on one after another
+    service(200);                               // all joints are straight now: look which side it ended up on
+    float x = tilt.up[0], y = tilt.up[1];       // where "up" is, seen from the body
+    const char* n = fabsf(x) >= fabsf(y) ? (x < 0 ? "getup_front" : "getup_back") : (y < 0 ? "roll_left" : "roll_right");
+    int i = findSkill(n);
+    if (i < 0) { rising = false; return false; }
     play(i, slots[i].sk.T + 1.2f);
     unsigned long t0 = millis(), lim = (unsigned long)((slots[i].sk.T + 1.2f) * 1000);
     while (millis() - t0 < lim && servosOn && !wantServos) service(30);
