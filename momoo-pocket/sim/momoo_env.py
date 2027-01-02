@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CONTROL_DT = 0.02            # 50 Hz, the servo frame rate
 HISTORY = 3
 SOFT = 0.05                 # how fast the rhythm follows a new command (share per step)
-V_MAX, W_MAX = 0.08, 0.45     # command that means "full speed" (m/s, rad/s)
+V_MAX, W_MAX = 0.07, 0.4     # command that means "full speed" (m/s, rad/s)
 LOWPASS = 0.5                # servo targets are smoothed by this much every step
 # walking rhythm: frequency (Hz), leg swing, ankle rock (rad), outward ankle lean (rad), ankle phase (rad),
 # hold (how long it stays leaned over one foot), turn (leg swing for turning), off (legs a little forward or back),
@@ -274,7 +274,7 @@ class MomooEnv(gym.Env):
         if self.task == "walk":
             e = ((self.v_avg[0] - self.cmd[0]) / V_MAX) ** 2 + (self.v_avg[1] / V_MAX) ** 2 * 0.5
             r += 1.5 * np.exp(-e / 0.3) + 1.0 * np.exp(-((self.w_avg - self.cmd[2]) / W_MAX) ** 2 / 0.1)
-            r += 1.5 * np.clip(self.v_avg[0] * self.cmd[0] / V_MAX ** 2 + self.w_avg * self.cmd[2] / W_MAX ** 2, -0.5, 1)
+            r += 3.5 * np.clip(self.v_avg[0] * self.cmd[0] / V_MAX ** 2 + self.w_avg * self.cmd[2] / W_MAX ** 2, -0.5, 1)
             r -= 0.05 * float(w[0] ** 2 + w[1] ** 2) + 0.03 * float((w[2] - self.cmd[2]) ** 2)      # glide, do not wobble
             r -= 0.07 * rate + 3e-5 * float(np.sum((w - self.w_last) ** 2)) / CONTROL_DT ** 2 * CONTROL_DT
             self.w_last = w.copy()

@@ -26,13 +26,14 @@ Work in this order. Each step ends with a check; do not go on until it passes.
 
 ## 1. Print
 
-Bambu A1, PLA, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % infill. About 152 g white and 31 g pink.
+Bambu A1, PLA, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % infill. About 132 g white and 61 g pink.
+Parts from before the leg redesign do not fit any more: print all of them fresh.
 
 1. Print `print/stl/01_fit_test_PRINT_FIRST.stl` (white). A servo must slide into the frame, and a
    servo horn must drop into the pocket. Too tight: see "If something does not fit" below.
-2. Print `print/PLATE_white.stl` with **tree supports on** (they are needed in the two
-   shoulder pockets of the torso).
-3. Print `print/PLATE_pink.stl` without supports.
+2. Print `print/PLATE_white.stl` with **tree supports on** (they are needed in the
+   shoulder pockets of the torso and under the shin plate of each leg).
+3. Print `print/PLATE_pink.stl` without supports. The two boots lie on their top; the servo space inside needs none.
 4. If you have PETG, print `03_torso_back` and `25_battery_lid` in it instead: it takes more heat than PLA. The lid must be
    smooth, so cut off any strings or blobs.
 
@@ -92,28 +93,35 @@ Then run the bench test again: `1` to `7` wiggle the servos one by one, and `c` 
 Keep all servos **centred** (bench test, `c`) whenever you push a horn on. Turn screws in
 gently: PLA strips easily.
 
-1. **Horns into parts.** Screw a servo horn into each pocket with two M2x6: both legs (top), both feet
-   (tall rear post), both arms, head (bottom). Arms take a one-sided horn; if you only have double ones, cut one side off.
-2. **Torso servos.** From outside, slide in the neck servo (top), two shoulder servos (sides) and two hip
-   servos (bottom). Two M2x8 each. Lead the cables inside.
-3. **Torso electronics.** XIAO behind the heart hole, USB-C down. MPU-6050 flat on the floor behind the leg-cable
-   hole. Trim sharp solder tails.
+1. **Horns into parts.** Every horn has one arm (cut the second arm off a double one) except the head's.
+   Screw them in with M2x6: both pink hip plates, both arms, the front of both shin plates (the flat tongue
+   under each leg, horn arm pointing up), and the head (bottom).
+2. **Torso servos.** From outside, slide in the neck servo (top) and the two shoulder servos (sides). Two M2x8 each.
+   Lead the cables inside.
+3. **Torso electronics.** XIAO behind the heart hole, USB-C down. MPU-6050 flat on the floor of the torso, on Momoo's left.
+   Trim sharp solder tails.
    **Back cover:** put the battery, still unplugged, flat in its bay with a small piece of thin foam tape. Lead its wires out through a notch
    in the side, close the lid with two M2x6, and check that the lid does not press on the battery. Charger in the rails above the bay, in front of
    the air slots (keep them free), its USB-C at the slot in the top. Switch in
    the back cover. Fix boards with a little hot glue, never on the battery or on hot chips.
-4. **Legs.** Push each leg onto its hip servo pointing straight ahead. Put the horn's centre screw in from below, through the leg.
-   **Do this before the ankle servo goes in.**
-5. **Ankles.** Slide the ankle servo into the back of the leg, two M2x8. Push the foot on, level, and fit its centre screw. Put the
-   pink pin through the front post and fix it with one M2x8. The foot must still swing freely.
+4. **Boots.**
+   - Put the leg's shin plate down through the slot in the boot's top and hold it as far **back** in the slot as it goes.
+   - Push the ankle servo up into the boot from below, shaft to the back, until it stops. The ribs hold it by its ears.
+   - Boot level with the leg: slide the leg forward so that the horn goes onto the shaft. Centre screw through the small hole in the heel.
+   - Lead the cable up through the slot, along the back of the leg and into the groove at the top. Leave a loose loop in the boot.
+   - Close the sole with four M2x8. The boot must still tilt about 18 degrees to both sides.
+5. **Hips.**
+   - Slide the hip servo into the leg from outside, shaft at the top, two M2x8. Lead its cable through the same groove. Press on the small white cap.
+   - Push the pink hip plate onto the shaft, plate straight up, leg straight down. Centre screw from outside.
+   - Lead both cables through the hole in the torso floor with enough slack for the leg to swing fully forward and back.
+   - Put the plate into its seat on the side of the torso and fix it with two M2x8.
 6. **Head.** OLED behind the window, laser behind the "mouth" (remove its protective film), touch sensor under the top.
    Feed the cables through the hole in the torso top. Push the head on, looking ahead. Its centre screw goes in
    through the hole in the head top.
 7. **Arms.** Push on hanging straight down, centre screw.
 8. Turn every joint by hand, slowly, with the power off: no cable may catch. Plug the battery in last, then close the torso (four M2x8) and
    head (two M2x8).
-9. Glue on the heart, face ring, ears, pat button (it covers the head screw), knee pads (in the oval seats), soles and the pink toe caps.
-   Toe caps go on last: the slot faces back, around the front ankle post, and no glue may reach the ankle pin.
+9. Glue on the heart, face ring, ears and pat button (it covers the head screw).
 
 ## 5. Put Momoo's brain in
 
@@ -130,7 +138,11 @@ Hold Momoo in your hand, feet free. On the phone page open **Set-up**:
 2. **Tilt sensor.** Standing on a flat table: A. Tipped forward about 30 degrees: B. Then check that "Lean now" follows
    your hand. Walking stays locked until this is done.
 3. **Screen.** Turn the face around if it is upside down.
-4. **Home Wi-Fi and Hub** (optional), for talking and for sending new skills.
+4. **After a fall.** Momoo waits until it lies still, then gets up by itself, up to six tries. It kicks and rolls while
+   doing that, so give it about 30 cm of free floor. Press *Stay down* when it stands on a table.
+5. **Home Wi-Fi and Hub** (optional), for talking and for sending new skills.
+
+**First test of getting up:** on the floor, lay it gently on its front and watch. If a motor jams, smells or gets hot, switch off.
 
 Now try *stand*, *wave*, then *Forward* on the **floor**. Then let it practise: facing a wall, 30-100 cm away.
 
@@ -144,5 +156,6 @@ fit-test result and I can change them for you.
 | Restarts when it moves | Battery low, or the 1000 uF capacitor missing or the wrong way round |
 | A servo buzzes at rest | Trim it a degree or two; check that the horn is not jammed |
 | Falls over while standing | Repeat Set-up steps 1 and 2 |
-| Shuffles on the spot | Dust-free soles, then let it practise on that floor |
+| Does not get up | Charge the battery; check that the arms and legs swing freely; a hard, not too smooth floor helps |
+| Walks on the spot | Dust-free soles, then let it practise on that floor |
 | Page does not open | Join the "Momoo" Wi-Fi again and switch mobile data off |

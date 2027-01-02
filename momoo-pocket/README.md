@@ -1,7 +1,7 @@
 # Momoo Pocket
 
-Momoo on the NOVA parts: an 18 cm, 3D-printed desk robot, white with pink accents, that shuffles,
-turns, dances and waves with brains it learned in a simulator - and keeps practising in real life.
+Momoo on the NOVA parts: an 18 cm, 3D-printed desk robot, white with pink accents, that walks,
+turns, dances, waves and gets up again after a fall, with brains it learned in a simulator - and keeps practising in real life.
 Seven MG90S servos, one XIAO ESP32S3 Sense, no Raspberry Pi.
 
 ![Momoo Pocket](renders/momoo_pocket.png)
@@ -29,11 +29,11 @@ all learned skills, so the robot works without training anything.
 
 ## What this body cannot do
 
-- No knees: it shuffles at a few cm/s. The "run" skill is a fast shuffle in the style of the clip.
-- Mixamo clips give it the arms, the twist and the rhythm, not the leg bends.
+- No knees: it takes small steps from the hips. The "run" skill is quick steps in the style of the clip.
+- Mixamo clips give it the arms, the leg swing and the rhythm, not the knee bends.
+- The servos turn 90 degrees each way, so the arms reach straight forward and straight back, not overhead.
 - It has no speaker: it beeps, and the laptop speaks. The camera is not used yet.
 - It cannot see table edges. Let it walk on the floor; the tricks stay in place.
-- It cannot stand up again after a fall.
 
 ## Folders
 

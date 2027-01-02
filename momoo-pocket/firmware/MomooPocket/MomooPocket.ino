@@ -1,7 +1,7 @@
 /*
   Momoo Pocket - firmware for the XIAO ESP32S3 Sense.
 
-   * runs the walking / balancing / dancing brains learned in the simulator, 50 times a second
+   * runs the walking / balancing / dancing / getting-up brains learned in the simulator, 50 times a second
    * keeps practising in real life: walks to a wall and back, keeps the rhythm changes that help
    * learns which tricks you like (a pat on the head is the reward)
    * animated face, touch, hearing, distance; phone page on its own Wi-Fi "Momoo" (password momoo1234)
@@ -37,9 +37,9 @@ const int SERVO_PIN[NJ] = {9, 8, 7, 2, 4, 1, 3};
 const int PIN_SDA = 5, PIN_SCL = 6, PIN_TOUCH = 43, PIN_BUZZ = 44, MIC_CLK = 42, MIC_DATA = 41;
 const int ON_ORDER[NJ] = {J_HIP_L, J_HIP_R, J_ANK_L, J_ANK_R, J_SHO_L, J_SHO_R, J_NECK};
 const char* SERVO_NAME[NJ] = {"Neck", "Left arm", "Right arm", "Left hip", "Left ankle", "Right hip", "Right ankle"};
-const char* SERVO_TEST[NJ] = {"head turns to its left", "arm swings backward", "arm swings backward", "foot turns to its left",
-                              "body leans to its left", "foot turns to its left", "body leans to its left"};
-const int8_t MOUNT[NJ] = {1, 1, -1, -1, -1, -1, -1};      // which way each servo faces in the body
+const char* SERVO_TEST[NJ] = {"head turns to its left", "arm swings backward", "arm swings backward", "leg swings backward",
+                              "body leans to its left", "leg swings backward", "body leans to its left"};
+const int8_t MOUNT[NJ] = {1, 1, -1, -1, 1, 1, 1};         // which way each servo faces in the body
 
 Adafruit_SSD1306 oled(128, 64, &Wire, -1);
 VL53L0X tof;
@@ -48,7 +48,8 @@ WebServer server(80);
 bool oledOK = false, imuOK = false, tofOK = false, micOK = false;
 
 // ------------------------------------------------------------------ saved settings
-struct Setup { int8_t trim[NJ]; int8_t flip[NJ]; float R[9]; uint8_t calibrated, screenFlip; } cfg;
+struct Setup { int8_t trim[NJ]; int8_t flip[NJ]; float R[9]; uint8_t calibrated, screenFlip, design, stayDown; } cfg;
+const uint8_t DESIGN = 2;                      // legs that swing; settings saved for the older twisting legs are not used
 Gait gait;  float gaitBest = -1, sigma = 0.5f;  int trials = 0;  float lastSpeed = 0;
 String wifiName, wifiPass, hubUrl;
 
@@ -72,8 +73,8 @@ int findSkill(const char* n) { for (int i = 0; i < nSkills; i++) if (!strcmp(slo
 SemaphoreHandle_t lock;                        // guards brain + slots
 Brain brain;
 Tilt tilt;
-volatile bool servosOn = false, fallen = false;
-volatile int testServo = -1;
+volatile bool servosOn = false, fallen = false, rising = false;      // rising: getting up by itself
+volatile int testServo = -1, wantServos = 0;      // wantServos: 1 on, -1 off
 volatile unsigned long testUntil = 0;
 volatile float distCm = -1, wobble = 0;
 volatile unsigned long ctrlMaxUs = 0;
@@ -261,7 +262,7 @@ void controlLoop(void*) {
       Lock l;
       if (brain.sk) {
         if (playUntil && now > playUntil) { playUntil = 0; playing = iStand; brain.start(&slots[iStand].sk); }
-        if (fallen && playing != iStand) { playUntil = 0; playing = iStand; brain.start(&slots[iStand].sk); }
+        if (fallen && !rising && playing != iStand) { playUntil = 0; playing = iStand; brain.start(&slots[iStand].sk); }
         bool useImu = got && cfg.calibrated;
         float g[3] = {0, 0, -1}, z[3] = {0, 0, 0};
         if (useImu) for (int i = 0; i < 3; i++) { g[i] = -tilt.up[i]; z[i] = tilt.gyro[i]; }
@@ -270,7 +271,7 @@ void controlLoop(void*) {
         for (int i = 0; i < NJ; i++) {
           if (!servoLive[i]) continue;
           float ang = q[i];
-          if (fallen) { pwmWrite(i, 0); continue; }        // rest while lying down
+          if (fallen && !rising) { pwmWrite(i, 0); continue; }        // rest while lying down
           if (testServo >= 0) ang = (i == testServo && now < testUntil) ? 0.3f : 0;
           writeServo(i, ang);
         }
@@ -407,12 +408,50 @@ bool touched() { return digitalRead(PIN_TOUCH); }
 bool waitTouch(unsigned long ms) { unsigned long t0 = millis(); while (millis() - t0 < ms) { if (touched()) return true; service(30); } return false; }
 float skillSeconds(int i) { float T = slots[i].sk.T; return T < 1.6f ? 2 * T : T; }
 
+// ------------------------------------------------------------------ getting up after a fall
+// Which side it lies on picks the learned movement: from a side it first rolls onto its front.
+bool lyingStill(unsigned long ms) {            // false = held in somebody's hand or still rolling
+  unsigned long t0 = millis();
+  while (millis() - t0 < ms) {
+    service(20);
+    float g = 0; for (int i = 0; i < 3; i++) g += tilt.gyro[i] * tilt.gyro[i];
+    if (g > 0.25f || touched()) return false;
+  }
+  return true;
+}
+bool getUp() {
+  if (cfg.stayDown || !cfg.calibrated || !servosOn || !imuOK) return false;
+  for (int tries = 0; tries < 6 && fallen && !wantServos; tries++) {
+    int calm = 0;
+    while (calm < 12 && fallen && !lyingStill(700)) calm++;
+    if (!fallen) return true;
+    if (calm >= 12) return false;
+    float x = tilt.up[0], y = tilt.up[1];       // where "up" is, seen from the body
+    const char* n = fabsf(x) >= fabsf(y) ? (x < 0 ? "getup_front" : "getup_back") : (y < 0 ? "roll_left" : "roll_right");
+    int i = findSkill(n);
+    if (i < 0) return false;
+    setMood(M_FOCUS, "Hup!", 6000);
+    for (int k = 0; k < NJ; k++) servoLive[k] = false;
+    { Lock l; for (int k = 0; k < NJ; k++) brain.target[k] = 0; brain.resetHistory(); }
+    play(iStand, 0); rising = true;
+    for (int k = 0; k < NJ; k++) { servoLive[ON_ORDER[k]] = true; service(90); }     // motors on one after another
+    play(i, slots[i].sk.T + 1.2f);
+    unsigned long t0 = millis(), lim = (unsigned long)((slots[i].sk.T + 1.2f) * 1000);
+    while (millis() - t0 < lim && servosOn && !wantServos) service(30);
+    if (fallen && tilt.up[2] > 0.9f) service(1700);                                    // standing: give it time to settle
+    rising = false;
+    if (!fallen) { setMood(M_HAPPY, "I did it!", 3000); chirp(true); return true; }
+    service(1200);                                                                     // let the motors cool a moment
+  }
+  return !fallen;
+}
+
 // ------------------------------------------------------------------ practising in real life
 // Evolution: change the rhythm a little, walk, measure speed with the distance sensor, keep improvements.
-const float KNOB_STEP[7] = {0.15f, 0.05f, 0.05f, 0.03f, 0.25f, 0.12f, 0.12f};
+const float KNOB_STEP[NGAIT] = {0.12f, 0.03f, 0.015f, 0.012f, 0.2f, 0.15f, 0.02f, 0.015f, 0.02f, 0.1f};
 Gait mutate(const Gait& g) {
   Gait c = g; float *x = (float*)&c; const float* base = (const float*)&slots[iWalk].sk.gait;
-  for (int i = 0; i < 7; i++) {
+  for (int i = 0; i < NGAIT; i++) {
     float u1 = (esp_random() + 1.0f) / 4294967297.0f, u2 = esp_random() / 4294967296.0f;
     x[i] += sqrtf(-2 * logf(u1)) * cosf(TWO_PI_F * u2) * KNOB_STEP[i] * sigma;
     x[i] = clipf(x[i], base[i] - 2 * KNOB_STEP[i], base[i] + 2 * KNOB_STEP[i]);      // stay near what the simulator knows
@@ -444,6 +483,7 @@ float tryWalk(const Gait& g, bool& ok) {        // cm/s minus a penalty for wobb
 void practiseStep() {
   if (!canWalk() && !fallen) { practising = false; setMood(M_SAD, "Set me up first"); chirp(false); return; }
   if (fallen) {
+    if (getUp()) return;
     setMood(M_SAD, "Help me up please", 60000); chirp(false);
     while (fallen && practising) service(100);
     setMood(M_FOCUS, "Thank you!"); service(1000);
@@ -488,7 +528,8 @@ void likesLoad() {
   }
   prefs.end();
 }
-bool isTrick(int i) { return slots[i].sk.kind == K_MOTION && slots[i].sk.cmdV == 0; }   // tricks stay in place: safe on a desk
+bool isGetup(int i) { return !strncmp(slots[i].sk.name, "getup_", 6) || !strncmp(slots[i].sk.name, "roll_", 5); }
+bool isTrick(int i) { return slots[i].sk.kind == K_MOTION && slots[i].sk.cmdV == 0 && !isGetup(i); }   // tricks stay in place: safe on a desk
 int chooseTrick() {
   float w[MAX_SKILLS], sum = 0;
   for (int i = 0; i < nSkills; i++) sum += w[i] = isTrick(i) ? expf(slots[i].like / 0.35f) : 0;
@@ -537,6 +578,7 @@ void handleStatus() {
   j = "{\"state\":" + jsonText(fallen ? "fell over" : practising ? "practising" : playing >= 0 ? slots[playing].sk.name : "starting");
   j += ",\"dist\":" + String(distCm, 1) + ",\"ip\":\"" + (WiFi.status() == WL_CONNECTED ? WiFi.localIP().toString() : String("")) + "\"";
   j += ",\"oled\":" + String(oledOK) + ",\"imu\":" + String(imuOK) + ",\"tof\":" + String(tofOK) + ",\"mic\":" + String(micOK) + ",\"cal\":" + String(cfg.calibrated);
+  j += ",\"stay\":" + String(cfg.stayDown);
   j += ",\"lean\":[" + String(leanFwd, 1) + "," + String(leanLeft, 1) + "],\"trials\":" + String(trials) + ",\"best\":" + String(max(0.0f, gaitBest), 1) + ",\"last\":" + String(lastSpeed, 1);
   j += ",\"loop_us\":" + String(ctrlMaxUs) + ",\"heap\":" + String(ESP.getFreeHeap());
   ctrlMaxUs = 0;
@@ -549,7 +591,6 @@ void handleStatus() {
   server.send(200, "application/json", j + "]}");
 }
 float calStill[3]; bool haveStill = false;
-volatile int wantServos = 0;                     // 1 on, -1 off
 void handleCmd() {
   String c = server.arg("c"); float a = server.arg("a").toFloat(), b = server.arg("b").toFloat();
   int i = (int)a; bool joint = i >= 0 && i < NJ;
@@ -568,6 +609,7 @@ void handleCmd() {
     if (ok) { memcpy(cfg.R, tilt.R, sizeof(cfg.R)); cfg.calibrated = 1; fallen = false; saveSetup(); brain.resetHistory(); setMood(M_HAPPY, "Balance ready!", 4000); }
     else setMood(M_SAD, haveStill ? "Tip me further" : "Press A first", 4000);
   }
+  else if (c == "getup") { cfg.stayDown = a > 0 ? 0 : 1; saveSetup(); }
   else if (c == "flip_screen") { cfg.screenFlip ^= 1; saveSetup(); oled.setRotation(cfg.screenFlip ? 2 : 0); }
   else if (c == "reset") {
     if (iWalk >= 0) gait = slots[iWalk].sk.gait;
@@ -612,8 +654,10 @@ void setup() {
   if (iWalk >= 0) gait = slots[iWalk].sk.gait;
   prefs.begin("momoo", false);
   if (prefs.getBytesLength("cfg") == sizeof(cfg)) prefs.getBytes("cfg", &cfg, sizeof(cfg));
+  if (cfg.design != DESIGN) { memset(&cfg, 0, sizeof(cfg)); cfg.R[0] = cfg.R[4] = cfg.R[8] = 1; cfg.design = DESIGN; }
   if (prefs.getBytesLength("gait") == sizeof(gait)) prefs.getBytes("gait", &gait, sizeof(gait));
   gaitBest = prefs.getFloat("gbest", -1); sigma = prefs.getFloat("sigma", 0.5f); trials = prefs.getInt("trials", 0);
+  if (prefs.getBytesLength("gait") != sizeof(gait)) { gaitBest = -1; sigma = 0.5f; trials = 0; }      // practised with other legs
   wifiName = prefs.getString("ssid", ""); wifiPass = prefs.getString("pw", ""); hubUrl = prefs.getString("hub", "");
   prefs.end();
   likesLoad();
@@ -662,7 +706,14 @@ void setup() {
 void loop() {
   service(10);
   if (wantServos) { int w = wantServos; wantServos = 0; if (w > 0) servosStart(); else servosRelax(); }
-  if (fallen && !practising) { setMood(M_SAD, "I fell. Help me up?", 3000); static unsigned long cry = 0; if (millis() > cry) { chirp(false); cry = millis() + 8000; } lastInteraction = millis(); return; }
+  static bool gaveUp = false;
+  if (!fallen) gaveUp = false;
+  if (fallen && !practising) {
+    lastInteraction = millis(); listenOn = false;
+    if (!gaveUp) { setMood(M_SURPRISED, "Oops!", 3000); chirp(false); gaveUp = !getUp(); return; }
+    setMood(M_SAD, "I fell. Help me up?", 3000); static unsigned long cry = 0; if (millis() > cry) { chirp(false); cry = millis() + 8000; }
+    return;
+  }
   if (practising) { listenOn = false; practiseStep(); listenOn = true; return; }
   if (hubReplied) { hubReplied = false; hubAnswer(); return; }
   if (playing != iStand) { listenOn = false; return; }              // its own servos are loud

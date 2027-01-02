@@ -77,7 +77,7 @@ def train_skill(skill, steps, envs, retrain, single=False):
         init = os.path.join(folder, "final")
     elif skill not in BUILTIN_TASKS and all_skills()[skill].get("cmd") and learned("walk"):
         init = os.path.join("runs", "walk", "final")           # moving skill: start from walking
-    elif skill != "stand" and skill not in GETUPS and learned("stand"):
+    elif skill not in ("stand", "walk") and skill not in GETUPS and learned("stand"):
         init = os.path.join("runs", "stand", "final")          # transfer balance
 
     venv = VecMonitor((DummyVecEnv if single else SubprocVecEnv)([make_env(skill, i) for i in range(envs)]))
@@ -93,7 +93,7 @@ def train_skill(skill, steps, envs, retrain, single=False):
         model.verbose = 0
         print(f"\n=== {skill}: continuing from {init}")
     else:
-        up = skill in GETUPS                     # getting up needs many more, smaller learning steps
+        up = skill in GETUPS or skill == "walk"   # the hard skills need many more, smaller learning steps
         model = PPO("MlpPolicy", venv, n_steps=256 if up else 512, batch_size=512 if up else 4096, n_epochs=8 if up else 4, learning_rate=3e-4,
                     gamma=0.99, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, max_grad_norm=1.0, target_kl=0.03 if up else None,
                     policy_kwargs=dict(net_arch=dict(pi=[64, 64], vf=[128, 128]),

@@ -28,12 +28,13 @@ spoken = {"n": 0, "mp3": b""}            # the page plays this
 
 
 def known_skills():
-    return trainer.known() if trainer else []
+    """Skills to do on request. Getting up after a fall is not one: the robot decides that itself."""
+    return [n for n in trainer.known() if not n.startswith(("getup_", "roll_"))] if trainer else []
 
 
 def think(heard="", language="", event=None):
     d = brain.decide(heard, language, known_skills(), trainer.learning(), voice.voice_candidates(language), event)
-    mv = validate_move(d.get("learn_move"), known_skills() + trainer.learning())
+    mv = validate_move(d.get("learn_move"), trainer.known() + trainer.learning())
     if mv:
         trainer.request(*mv)
     audio = b""
