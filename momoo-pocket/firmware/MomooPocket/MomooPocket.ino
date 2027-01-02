@@ -424,7 +424,7 @@ bool lyingStill(unsigned long ms) {            // false = held in somebody's han
 }
 bool getUp() {
   if (cfg.stayDown || !cfg.calibrated || !servosOn || !imuOK) return false;
-  for (int tries = 0; tries < 6 && fallen && !wantServos; tries++) {
+  for (int tries = 0; tries < 10 && fallen && !wantServos; tries++) {
     int calm = 0;
     while (calm < 12 && fallen && !lyingStill(700)) calm++;
     if (!fallen) return true;
@@ -437,7 +437,9 @@ bool getUp() {
     service(200);                               // all joints are straight now: look which side it ended up on
     float x = tilt.up[0], y = tilt.up[1];       // where "up" is, seen from the body
     const char* n = fabsf(x) >= fabsf(y) ? (x < 0 ? "getup_front" : "getup_back") : (y < 0 ? "roll_left" : "roll_right");
-    int i = findSkill(n);
+    char second[16]; snprintf(second, sizeof(second), "%s2", n);
+    int i = (tries & 1) ? findSkill(second) : -1;                    // what failed once often fails again: switch to the other way
+    if (i < 0) i = findSkill(n);
     if (i < 0) { rising = false; return false; }
     play(i, slots[i].sk.T + 1.2f);
     unsigned long t0 = millis(), lim = (unsigned long)((slots[i].sk.T + 1.2f) * 1000);

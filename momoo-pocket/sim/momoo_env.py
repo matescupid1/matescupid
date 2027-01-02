@@ -84,7 +84,7 @@ class MomooEnv(gym.Env):
         self.gait = dict(GAIT)
         # arms and head follow the reference; the learned correction is for balance
         self.action_scale = np.full(self.nu, 0.25)
-        self.getup = task if task in GETUPS else None
+        self.getup = task.rstrip("2") if task in GETUPS else None   # "..2" is a second way from the same position
         if self.getup:
             self.action_scale[:] = 0.5                   # getting up is a fight: more freedom for the learned part
         self.action_scale[self.idx["neck_yaw"]] = 0.0

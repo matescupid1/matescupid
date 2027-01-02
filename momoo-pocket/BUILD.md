@@ -138,7 +138,7 @@ Hold Momoo in your hand, feet free. On the phone page open **Set-up**:
 2. **Tilt sensor.** Standing on a flat table: A. Tipped forward about 30 degrees: B. Then check that "Lean now" follows
    your hand. Walking stays locked until this is done.
 3. **Screen.** Turn the face around if it is upside down.
-4. **After a fall.** Momoo waits until it lies still, then gets up by itself, up to six tries. It kicks and rolls while
+4. **After a fall.** Momoo waits until it lies still, then gets up by itself, up to ten tries. It kicks and rolls while
    doing that, so give it about 30 cm of free floor. Press *Stay down* when it stands on a table.
 5. **Home Wi-Fi and Hub** (optional), for talking and for sending new skills.
 
