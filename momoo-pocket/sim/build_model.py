@@ -25,7 +25,10 @@ def main(path="robot_description.json", out="momoo_pocket.xml"):
     for p in d["point_masses"]:
         pm_by_body.setdefault(p["body"], []).append(p)
     soles = {s["body"]: s for s in d["soles"]}
-    meshes = {g["mesh"].split("/")[-1][:-4]: g["mesh"] for g in d["geoms"]}
+    coll = {}
+    for c in d.get("collision", []):
+        coll.setdefault(c["body"], []).append(c["mesh"])
+    meshes = {g["mesh"].split("/")[-1][:-4]: g["mesh"] for g in d["geoms"] + d.get("collision", [])}
 
     def p3(v):
         return f"{v[0] * M:.5f} {v[1] * M:.5f} {v[2] * M:.5f}"
@@ -67,9 +70,13 @@ def main(path="robot_description.json", out="momoo_pocket.xml"):
             A(f'{pad}  <joint name="{j["name"]}" axis="{j["axis"][0]} {j["axis"][1]} {j["axis"][2]}" range="{j["range"][0]} {j["range"][1]}"/>')
         for g in geoms_by_body.get(name, []):
             mesh = g["mesh"].split("/")[-1][:-4]
-            c = 4 if mesh.startswith("17_sole") or mesh.startswith("18_sole") else 0    # the feet can bump each other
             A(f'{pad}  <geom type="mesh" mesh="{mesh}" pos="{p3([-o[0], -o[1], -o[2]])}" mass="{g["mass_g"] / 1000:.4f}" '
-              f'rgba="{COL.get(g["colour"], "0.8 0.8 0.8 1")}" contype="{c}" conaffinity="{c}"/>')
+              f'rgba="{COL.get(g["colour"], "0.8 0.8 0.8 1")}" contype="0" conaffinity="0" group="1"/>')
+        for mf in coll.get(name, []):                     # solid shapes: they touch the floor, and the legs touch each other
+            n = mf.split("/")[-1][:-4]
+            bits = ("2", "5") if name[0] == "L" and name[2:] != "arm" else ("4", "3") if name[0] == "R" and name[2:] != "arm" else ("0", "1")
+            A(f'{pad}  <geom name="{n}" type="mesh" mesh="{n}" pos="{p3([-o[0], -o[1], -o[2]])}" mass="0" friction="0.4 0.01 0.001" '
+              f'rgba="0 0 0 0" contype="{bits[0]}" conaffinity="{bits[1]}" group="3"/>')
         for pmass in pm_by_body.get(name, []):
             A(f'{pad}  <geom name="{pmass["name"]}" type="sphere" size="0.004" pos="{rel(pmass["pos"], o)}" '
               f'mass="{pmass["mass_g"] / 1000:.4f}" rgba="0 0 0 0" contype="0" conaffinity="0"/>')
@@ -77,7 +84,7 @@ def main(path="robot_description.json", out="momoo_pocket.xml"):
             s = soles[name]
             side = name.split("_")[0]
             A(f'{pad}  <geom name="{side}_sole" type="box" pos="{rel(s["center"], o)}" '
-              f'size="{p3([(s["size"][0] - 5.5) / 2, (s["size"][1] - 5.5) / 2, s["size"][2] / 2])}" mass="0.0005" friction="0.8 0.02 0.002" '
+              f'size="{p3([(s["size"][0] - 4.0) / 2, (s["size"][1] - 4.0) / 2, s["size"][2] / 2])}" mass="0.0005" friction="0.8 0.02 0.002" '
               f'contype="0" conaffinity="1" rgba="0.93 0.42 0.66 0"/>')
         for ch in children.get(name, []):
             emit(ch, o, indent + 1)

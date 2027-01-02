@@ -9,7 +9,8 @@ enum Joint { J_NECK, J_SHO_L, J_SHO_R, J_HIP_L, J_ANK_L, J_HIP_R, J_ANK_R, NJ };
 const int HIST = 3, FRAME = 6 + NJ, NOBS = FRAME * HIST + 4, HMAX = 64;
 const float DT = 0.02f, TWO_PI_F = 6.28318530718f;
 
-struct Gait { float freq, hip, ankle, lean, phase, hold, turn; };
+struct Gait { float freq, hip, ankle, lean, phase, hold, turn, off, pivot, shift; };
+const int NGAIT = sizeof(Gait) / sizeof(float);
 enum Kind { K_STAND, K_WALK, K_MOTION };
 
 static inline float clipf(float v, float a, float b) { return v < a ? a : (v > b ? b : v); }
@@ -30,14 +31,14 @@ struct Skill {               // points into a policy.bin in flash or RAM (4-byte
     if (!name[0]) return false;
     for (const char* c = name; *c; c++) if (!((*c >= 'a' && *c <= 'z') || (*c >= '0' && *c <= '9') || *c == '_')) return false;
     memcpy(h, p + 32, 32);
-    if (ver != 1 || h[0] < 0 || h[0] > 2 || h[1] != NJ || h[2] != HIST || h[3] != NOBS) return false;
+    if (ver != 2 || h[0] < 0 || h[0] > 2 || h[1] != NJ || h[2] != HIST || h[3] != NOBS) return false;
     kind = h[0]; h1 = h[4]; h2 = h[5]; nkeys = h[6]; loop = h[7] & 1; linear = h[7] & 2;
     if (h1 < 1 || h1 > HMAX || h2 < 1 || h2 > HMAX || nkeys < 0 || nkeys > 400 || (kind == K_MOTION && nkeys < 2)) return false;
-    uint32_t n = 6 + 7 + 3 * NJ + nkeys * (1 + NJ) + 2 * NOBS + h1 * (NOBS + 1) + h2 * (h1 + 1) + NJ * (h2 + 1);
+    uint32_t n = 6 + NGAIT + 3 * NJ + nkeys * (1 + NJ) + 2 * NOBS + h1 * (NOBS + 1) + h2 * (h1 + 1) + NJ * (h2 + 1);
     if (bytes != 64 + 4 * n) return false;
     const float* f = (const float*)(p + 64);
     T = f[0]; cmdV = f[1]; cmdW = f[2]; vmax = f[3]; wmax = f[4]; lowpass = f[5]; f += 6;
-    memcpy(&gait, f, sizeof(Gait)); f += 7;
+    memcpy(&gait, f, sizeof(Gait)); f += NGAIT;
     scale = f; f += NJ; lo = f; f += NJ; hi = f; f += NJ;
     kt = f; f += nkeys; kq = f; f += nkeys * NJ;
     mean = f; f += NOBS; std_ = f; f += NOBS;
@@ -107,12 +108,15 @@ class Brain {
   void reference(float* q) const {          // where the joints should be at the next step
     for (int i = 0; i < NJ; i++) q[i] = 0;
     if (sk->kind == K_WALK) {
-      float s = vs / sk->vmax, tw = gait.turn * ws / sk->wmax, mv = moving(vs, ws);
+      float s = vs / sk->vmax, tw = ws / sk->wmax, mv = moving(vs, ws);
+      float both = fabsf(s) + fabsf(tw), c = fabsf(tw) / (both > 1e-3f ? both : 1e-3f);      // 0 = walking, 1 = turning on the spot
       float ph = phase + TWO_PI_F * gait.freq * DT, k = tanhf(gait.hold);
-      float si = tanhf(gait.hold * sinf(ph)) / k, sa = tanhf(gait.hold * sinf(ph + gait.phase)) / k;
-      q[J_HIP_L] = gait.hip * clipf(s - tw, -1, 1) * si;  q[J_HIP_R] = gait.hip * clipf(s + tw, -1, 1) * si;
-      q[J_ANK_L] = mv * (gait.ankle * sa + gait.lean);    q[J_ANK_R] = mv * (gait.ankle * sa - gait.lean);
-      q[J_SHO_L] = 0.35f * s * si;                        q[J_SHO_R] = -0.35f * s * si;
+      float si = tanhf(gait.hold * sinf(ph)) / k, sa = tanhf(gait.hold * sinf(ph + gait.phase + gait.shift * c)) / k;
+      float rock = gait.ankle + (gait.pivot - gait.ankle) * c;
+      q[J_HIP_L] = -(gait.hip * s - gait.turn * tw) * si + gait.off * mv;
+      q[J_HIP_R] = (gait.hip * s + gait.turn * tw) * si + gait.off * mv;
+      q[J_ANK_L] = mv * (rock * sa + gait.lean);    q[J_ANK_R] = mv * (rock * sa - gait.lean);
+      q[J_SHO_L] = 0.4f * s * si;                   q[J_SHO_R] = -0.4f * s * si;
       q[J_NECK] = -head;                                  // the head stays forward while the body swings
     } else if (sk->kind == K_MOTION) {
       float tt = t + DT; tt = sk->loop ? fmodf(tt, sk->T) : (tt < sk->T ? tt : sk->T);

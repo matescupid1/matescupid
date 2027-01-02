@@ -52,14 +52,14 @@ def main():
 
     env = MomooEnv(task=args.skill, randomize=False)
     policy, stamp, version = None, 0.0, 0
-    state = {"cmd": np.array([0.045, 0.0, 0.0]), "reset": True}
+    state = {"cmd": np.array([0.07, 0.0, 0.0]), "reset": True}
 
     def key(k):
         c = state["cmd"]
-        if k == 265: c[0] = min(c[0] + 0.0125, 0.045)
-        elif k == 264: c[0] = max(c[0] - 0.0125, -0.04)
-        elif k == 263: c[2] = min(c[2] + 0.4, 0.8)
-        elif k == 262: c[2] = max(c[2] - 0.4, -0.8)
+        if k == 265: c[0] = min(c[0] + 0.02, 0.08)
+        elif k == 264: c[0] = max(c[0] - 0.02, -0.07)
+        elif k == 263: c[2] = min(c[2] + 0.15, 0.45)
+        elif k == 262: c[2] = max(c[2] - 0.15, -0.45)
         elif k == 83: c[:] = 0
         elif k == 82: state["reset"] = True
 

@@ -55,7 +55,7 @@ def main():
             act = lambda o: np.clip(W[4] @ np.tanh(W[2] @ np.tanh(W[0] @ np.clip((o - m) / s, -10, 10) + W[1]) + W[3]) + W[5], -1, 1)
         obs, _ = env.reset(seed=1)
         if name == "walk":
-            env.cmd = np.array([0.04, 0, 0.3])
+            env.cmd = np.array([0.06, 0, 0.2])
             obs = env._obs()
         L.b_init(P(env.target), ctypes.c_float(env.gait_phase), ctypes.c_float(env.cmd[0]), ctypes.c_float(env.cmd[2]))
         err, out = 0, np.zeros(7, np.float32)

@@ -17,8 +17,8 @@ from skills import BUILTIN_TASKS, all_skills
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FW = os.path.normpath(os.path.join(HERE, "..", "firmware", "MomooPocket", "skills_data.h"))
-ORDER = ["neck_yaw", "L_shoulder_pitch", "R_shoulder_pitch", "L_hip_yaw", "L_ankle_roll", "R_hip_yaw", "R_ankle_roll"]
-MAGIC, VERSION = b"MOMO", 1
+ORDER = ["neck_yaw", "L_shoulder_pitch", "R_shoulder_pitch", "L_hip_pitch", "L_ankle_roll", "R_hip_pitch", "R_ankle_roll"]
+MAGIC, VERSION = b"MOMO", 2
 
 
 def pack(skill, actor=None):
@@ -48,7 +48,7 @@ def pack(skill, actor=None):
     b += struct.pack("<8i", kind, env.nu, E.HISTORY, nobs, h1, h2, nk,
                      (1 if mt and mt["loop"] else 0) | (2 if mt and mt["interp"] == "linear" else 0))
     b += f([mt["T"] if mt else 0, cmd[0], cmd[2], E.V_MAX, E.W_MAX, E.LOWPASS],
-           [E.GAIT[k] for k in ("freq", "hip", "ankle", "lean", "phase", "hold", "turn")],
+           [E.GAIT[k] for k in ("freq", "hip", "ankle", "lean", "phase", "hold", "turn", "off", "pivot", "shift")],
            env.action_scale, env.jrange[:, 0], env.jrange[:, 1])
     if mt:
         b += f(mt["t"], mt["q"])

@@ -1,4 +1,4 @@
-"""Find a good starting shuffle rhythm for walking (random search + evolution, ~1 minute).
+"""Find a good starting walking rhythm for walking (random search + evolution, ~1 minute).
 Run it again after changing the body in cad/pocket_gen.py. Writes gait.json."""
 import json
 import multiprocessing as mp
@@ -9,9 +9,10 @@ import numpy as np
 
 import momoo_env as E
 
-KEYS = ("freq", "hip", "ankle", "lean", "phase", "hold", "turn")
-LO, HI = np.array([1.4, 0.2, 0.10, -0.07, -2.2, 0.2, -0.8]), np.array([2.3, 0.46, 0.30, 0.05, -0.9, 1.2, -0.1])
-# phase around -90 degrees: lean over one foot, and twist while standing on it. turn < 0 follows from that.
+KEYS = ("freq", "hip", "ankle", "lean", "phase", "hold", "turn", "off", "pivot", "shift")
+LO = np.array([1.8, 0.18, 0.04, -0.04, -2.2, 0.5, -0.4, -0.08, 0.06, -0.6])
+HI = np.array([2.7, 0.34, 0.12, 0.03, -1.1, 1.6, -0.1, 0.02, 0.20, 0.6])
+# phase around -90 degrees: lean over one foot while the other leg swings through
 env = None
 
 
@@ -45,7 +46,7 @@ if __name__ == "__main__":
     t0, budget = time.time(), float(sys.argv[1]) if len(sys.argv) > 1 else 50
     rng = np.random.default_rng(0)
     with mp.Pool() as pool:
-        X = rng.uniform(LO, HI, (240, 7))
+        X = rng.uniform(LO, HI, (240, 10))
         S = np.array(pool.map(score, X))
         mean, std = X[np.argsort(-S)[:12]], None
         best, bs = X[S.argmax()], S.max()

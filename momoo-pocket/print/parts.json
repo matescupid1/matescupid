@@ -2,7 +2,7 @@
  {
   "name": "01_fit_test_PRINT_FIRST",
   "colour": "white",
-  "grams": 14.4,
+  "grams": 14.6,
   "size": [
    48.0,
    41.0,
@@ -15,7 +15,7 @@
  {
   "name": "02_torso_front",
   "colour": "white",
-  "grams": 41.6,
+  "grams": 41.4,
   "size": [
    65.0,
    69.0,
@@ -67,63 +67,63 @@
  {
   "name": "06_leg_left",
   "colour": "white",
-  "grams": 24.6,
+  "grams": 17.4,
   "size": [
-   44.0,
-   28.0,
-   29.5
+   24.0,
+   57.8,
+   30.7
   ],
   "solids": 1,
   "valid": true,
-  "print": "flat front down"
+  "print": "inner side down; small support under the shin plate"
  },
  {
   "name": "07_leg_right",
   "colour": "white",
-  "grams": 24.6,
+  "grams": 17.4,
   "size": [
-   44.0,
-   28.0,
-   29.5
+   24.0,
+   57.8,
+   30.7
   ],
   "solids": 1,
   "valid": true,
-  "print": "flat front down"
+  "print": "inner side down; small support under the shin plate"
  },
  {
-  "name": "08_foot_left",
-  "colour": "white",
-  "grams": 9.5,
+  "name": "08_boot_left",
+  "colour": "pink",
+  "grams": 10.8,
   "size": [
-   63.3,
-   26.5,
-   38.4
+   64.0,
+   38.2,
+   14.8
   ],
   "solids": 1,
   "valid": true,
-  "print": "as is"
+  "print": "top down"
  },
  {
-  "name": "09_foot_right",
-  "colour": "white",
-  "grams": 9.5,
+  "name": "09_boot_right",
+  "colour": "pink",
+  "grams": 10.8,
   "size": [
-   63.3,
-   26.5,
-   38.4
+   64.0,
+   38.2,
+   14.8
   ],
   "solids": 1,
   "valid": true,
-  "print": "as is"
+  "print": "top down"
  },
  {
   "name": "10_arm_left",
   "colour": "pink",
-  "grams": 8.4,
+  "grams": 12.5,
   "size": [
-   22.4,
-   51.5,
-   9.0
+   21.0,
+   74.5,
+   10.0
   ],
   "solids": 1,
   "valid": true,
@@ -132,11 +132,11 @@
  {
   "name": "11_arm_right",
   "colour": "pink",
-  "grams": 8.4,
+  "grams": 12.5,
   "size": [
-   22.4,
-   51.5,
-   9.0
+   21.0,
+   74.5,
+   10.0
   ],
   "solids": 1,
   "valid": true,
@@ -209,12 +209,12 @@
  },
  {
   "name": "17_sole_left",
-  "colour": "pink",
-  "grams": 2.0,
+  "colour": "white",
+  "grams": 6.5,
   "size": [
-   62.5,
-   25.7,
-   1.2
+   64.0,
+   38.2,
+   2.6
   ],
   "solids": 1,
   "valid": true,
@@ -222,90 +222,64 @@
  },
  {
   "name": "18_sole_right",
-  "colour": "pink",
-  "grams": 2.0,
+  "colour": "white",
+  "grams": 6.5,
   "size": [
-   62.5,
-   25.7,
-   1.2
+   64.0,
+   38.2,
+   2.6
   ],
   "solids": 1,
   "valid": true,
   "print": ""
  },
  {
-  "name": "19_ankle_pin_left",
+  "name": "19_hip_plate_left",
   "colour": "pink",
-  "grams": 0.2,
+  "grams": 5.6,
   "size": [
-   9.2,
-   9.2,
-   9.8
+   24.0,
+   51.5,
+   7.0
   ],
   "solids": 1,
   "valid": true,
-  "print": "wide head down"
+  "print": "flat side down"
  },
  {
-  "name": "20_ankle_pin_right",
+  "name": "20_hip_plate_right",
   "colour": "pink",
-  "grams": 0.2,
+  "grams": 5.6,
   "size": [
-   9.2,
-   9.2,
-   9.8
+   24.0,
+   51.5,
+   7.0
   ],
   "solids": 1,
   "valid": true,
-  "print": "wide head down"
+  "print": "flat side down"
  },
  {
-  "name": "21_toe_cap_left",
-  "colour": "pink",
-  "grams": 2.6,
+  "name": "21_leg_cap_left",
+  "colour": "white",
+  "grams": 0.5,
   "size": [
-   18.5,
-   24.3,
-   9.0
-  ],
-  "solids": 1,
-  "valid": true,
-  "print": ""
- },
- {
-  "name": "22_toe_cap_right",
-  "colour": "pink",
-  "grams": 2.6,
-  "size": [
-   18.5,
-   24.3,
-   9.0
+   12.9,
+   20.0,
+   2.1
   ],
   "solids": 1,
   "valid": true,
   "print": ""
  },
  {
-  "name": "23_knee_pad_left",
-  "colour": "pink",
-  "grams": 0.4,
+  "name": "22_leg_cap_right",
+  "colour": "white",
+  "grams": 0.5,
   "size": [
-   11.2,
-   13.6,
-   3.2
-  ],
-  "solids": 1,
-  "valid": true,
-  "print": ""
- },
- {
-  "name": "24_knee_pad_right",
-  "colour": "pink",
-  "grams": 0.4,
-  "size": [
-   11.2,
-   13.6,
-   3.2
+   12.9,
+   20.0,
+   2.1
   ],
   "solids": 1,
   "valid": true,

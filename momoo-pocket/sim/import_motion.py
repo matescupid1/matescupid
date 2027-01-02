@@ -9,9 +9,9 @@ Works with Mixamo (mixamorig:LeftUpLeg ...), CMU mocap and most BVH skeletons. T
 human joint angles are measured frame by frame and copied onto Momoo's joints:
   arms  shoulder pitch from the upper arm
   head  left/right turn
-  legs  Momoo Pocket has no knees: a person's stride becomes a twist of the hips, and the foot
-        a person stands on becomes a lean over that foot. So a run turns into a quick shuffle
-        with running arms - the rhythm and the character of the clip, not its exact legs.
+  legs  the leg swing from the hips, and a small lean over the foot a person stands on.
+        Momoo Pocket has no knees, so a run turns into quick small steps with running arms:
+        the rhythm and the character of the clip, not its exact legs.
 For looping moves (run, walk, dance) one clean cycle is cut out, its tempo is adapted to
 Momoo's size and servo speed, and the forward speed of the clip becomes the skill's speed
 target, so training learns to move like the clip *and* travel like it.
@@ -46,8 +46,8 @@ BONES = {   # Momoo's name -> regex for the source skeleton's bone
     "R_elbow": r"(right_?fore_?arm|r_?forearm|right_?elbow)$",
 }
 SERVO_SPEED = 4.5           # rad/s we allow the reference to ask for (MG90S on one LiPo cell: ~8 no-load)
-ROBOT_LEG = 0.055           # hip height above the sole (m)
-LEAN = 0.22                 # how far to lean over the standing foot (rad)
+ROBOT_LEG = 0.047           # hip height above the sole (m)
+LEAN = 0.07                 # how far to lean over the standing foot (rad)
 
 
 # ----------------------------------------------------------------------------- BVH
@@ -224,15 +224,15 @@ def retarget(names, pos, dt, scale):
             side = a[:, 1] * (1 if s == "L" else -1)
             out = np.arctan2(side, np.hypot(a[:, 0], a[:, 2]))
             q[f"{s}_shoulder_roll"] = np.clip(out - 0.15, 0, None) * (1 if s == "L" else -1)
-    # legs -> hip twist + lean over the standing foot
-    stride = q["L_hip_pitch"] - q["R_hip_pitch"]                   # + = right leg in front
-    twist = np.clip(-0.5 * stride, -0.45, 0.45)               # standing on the left foot, turning left swings the right leg forward
+    # legs: swing from the hips + lean over the standing foot
+    swing = 0.5 * (q["L_hip_pitch"] - q["R_hip_pitch"])            # the same for both legs, so it walks straight
+    swing = np.clip(swing - swing.mean(), -0.4, 0.4)
     low = (P("R_ankle") - P("L_ankle")) @ up                        # + = left foot is the lower one
     lean = LEAN * np.tanh(2.5 * low / max(1e-6, np.percentile(np.abs(low), 90)))
     still = np.percentile(np.abs(low), 90) < 0.04 * np.mean(leg_h)  # feet stay on the floor: no stepping
     lean = lean * 0 if still else lean
     legs_ref = q["L_hip_pitch"]
-    q = {"L_hip_yaw": twist, "R_hip_yaw": twist.copy(), "L_ankle_roll": lean, "R_ankle_roll": lean.copy(),
+    q = {"L_hip_pitch": swing, "R_hip_pitch": -swing, "L_ankle_roll": lean, "R_ankle_roll": lean.copy(),
          "L_shoulder_pitch": q.get("L_shoulder_pitch", 0 * lean), "R_shoulder_pitch": q.get("R_shoulder_pitch", 0 * lean),
          "_cycle": legs_ref}
     if "head" in idx and idx["head"] + 1 < len(names) and "L_arm" in idx:

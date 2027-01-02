@@ -22,13 +22,14 @@ import time
 import torch
 from stable_baselines3 import PPO
 from stable_baselines3.common.callbacks import BaseCallback
-from stable_baselines3.common.vec_env import SubprocVecEnv, VecMonitor, VecNormalize
+from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecMonitor, VecNormalize
 
 from momoo_env import MomooEnv
-from skills import BUILTIN_TASKS, all_skills
+from skills import BUILTIN_TASKS, GETUPS, all_skills
 
 DEFAULT_STEPS = {"stand": 1_000_000, "walk": 8_000_000}
 MOTION_STEPS = 600_000
+GETUP_STEPS = 2_500_000
 TRAVEL_STEPS = 4_000_000      # moving skills (run, walk styles) need longer
 ORDER_FIRST = ["stand"]
 ORDER_LAST = ["walk"]
@@ -66,7 +67,7 @@ def learned(skill):
     return os.path.exists(os.path.join("runs", skill, "final.zip"))
 
 
-def train_skill(skill, steps, envs, retrain):
+def train_skill(skill, steps, envs, retrain, single=False):
     folder = os.path.join("runs", skill)
     os.makedirs(folder, exist_ok=True)
     init = None
@@ -76,10 +77,10 @@ def train_skill(skill, steps, envs, retrain):
         init = os.path.join(folder, "final")
     elif skill not in BUILTIN_TASKS and all_skills()[skill].get("cmd") and learned("walk"):
         init = os.path.join("runs", "walk", "final")           # moving skill: start from walking
-    elif skill != "stand" and learned("stand"):
+    elif skill != "stand" and skill not in GETUPS and learned("stand"):
         init = os.path.join("runs", "stand", "final")          # transfer balance
 
-    venv = VecMonitor(SubprocVecEnv([make_env(skill, i) for i in range(envs)]))
+    venv = VecMonitor((DummyVecEnv if single else SubprocVecEnv)([make_env(skill, i) for i in range(envs)]))
     if init and os.path.exists(init + "_vecnorm.pkl"):
         venv = VecNormalize.load(init + "_vecnorm.pkl", venv)
         venv.training = True
@@ -92,8 +93,9 @@ def train_skill(skill, steps, envs, retrain):
         model.verbose = 0
         print(f"\n=== {skill}: continuing from {init}")
     else:
-        model = PPO("MlpPolicy", venv, n_steps=512, batch_size=4096, n_epochs=4, learning_rate=3e-4,
-                    gamma=0.99, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, max_grad_norm=1.0,
+        up = skill in GETUPS                     # getting up needs many more, smaller learning steps
+        model = PPO("MlpPolicy", venv, n_steps=256 if up else 512, batch_size=512 if up else 4096, n_epochs=8 if up else 4, learning_rate=3e-4,
+                    gamma=0.99, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, max_grad_norm=1.0, target_kl=0.03 if up else None,
                     policy_kwargs=dict(net_arch=dict(pi=[64, 64], vf=[128, 128]),
                                        activation_fn=torch.nn.Tanh, log_std_init=-1.2),
                     tensorboard_log="runs", device="cpu", verbose=0)
@@ -126,6 +128,7 @@ def main():
     ap.add_argument("--steps", type=int, default=None, help="training steps per skill")
     ap.add_argument("--envs", type=int, default=max(4, 2 * mp.cpu_count()),
                     help="parallel simulators (default 2 per CPU core)")
+    ap.add_argument("--single", action="store_true", help="one process per skill: fastest when you train several skills side by side")
     ap.add_argument("--retrain", action="store_true", help="start the skill over")
     args = ap.parse_args()
     torch.set_num_threads(1)          # leave the CPU cores to the simulators
@@ -148,8 +151,8 @@ def main():
         if name not in sk:
             sys.exit(f"Unknown skill '{name}'. Run  python learn.py --list")
     for name in todo:
-        steps = args.steps or DEFAULT_STEPS.get(name, TRAVEL_STEPS if sk[name].get("cmd") else MOTION_STEPS)
-        if not train_skill(name, steps, args.envs, args.retrain):
+        steps = args.steps or DEFAULT_STEPS.get(name, TRAVEL_STEPS if sk[name].get("cmd") else GETUP_STEPS if name in GETUPS else MOTION_STEPS)
+        if not train_skill(name, steps, args.envs, args.retrain, args.single):
             break
 
 

@@ -20,18 +20,19 @@ import mujoco
 import numpy as np
 from gymnasium import spaces
 
-from skills import BUILTIN_TASKS, get_motion
+from skills import BUILTIN_TASKS, GETUPS, get_motion
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONTROL_DT = 0.02            # 50 Hz, the servo frame rate
 HISTORY = 3
 SOFT = 0.05                 # how fast the rhythm follows a new command (share per step)
-V_MAX, W_MAX = 0.045, 0.8     # command that means "full speed" (m/s, rad/s)
+V_MAX, W_MAX = 0.08, 0.45     # command that means "full speed" (m/s, rad/s)
 LOWPASS = 0.5                # servo targets are smoothed by this much every step
-# shuffle rhythm: frequency (Hz), hip swing, ankle rock (rad), outward ankle lean (rad), ankle phase (rad),
-# hold (how long it stays leaned over one foot), turn (hip difference when turning)
+# walking rhythm: frequency (Hz), leg swing, ankle rock (rad), outward ankle lean (rad), ankle phase (rad),
+# hold (how long it stays leaned over one foot), turn (leg swing for turning), off (legs a little forward or back),
+# pivot and shift (ankle rock and its timing when turning on the spot)
 GAIT = json.load(open(os.path.join(HERE, "gait.json"))) if os.path.exists(os.path.join(HERE, "gait.json")) else \
-    dict(freq=1.8, hip=0.42, ankle=0.22, lean=-0.03, phase=-1.57, hold=1.0, turn=-0.35)
+    dict(freq=2.33, hip=0.26, ankle=0.055, lean=-0.008, phase=-1.65, hold=1.09, turn=-0.17, off=-0.04, pivot=0.1, shift=0.16)
 
 
 class MomooEnv(gym.Env):
@@ -53,7 +54,7 @@ class MomooEnv(gym.Env):
         self.jrange = self.m.jnt_range[jids].copy()
         self.default = np.zeros(self.nu)
         self.stand_h = json.load(open(os.path.join(HERE, "robot_description.json")))["stand_height"] / 1000
-        self.legs = [self.idx[n] for n in ("L_hip_yaw", "R_hip_yaw", "L_ankle_roll", "R_ankle_roll")]
+        self.legs = [self.idx[n] for n in ("L_hip_pitch", "R_hip_pitch", "L_ankle_roll", "R_ankle_roll")]
 
         self.motion = None
         if task not in BUILTIN_TASKS:
@@ -72,6 +73,9 @@ class MomooEnv(gym.Env):
         self.gait = dict(GAIT)
         # arms and head follow the reference; the learned correction is for balance
         self.action_scale = np.full(self.nu, 0.25)
+        self.getup = task if task in GETUPS else None
+        if self.getup:
+            self.action_scale[:] = 0.5                   # getting up is a fight: more freedom for the learned part
         self.action_scale[self.idx["neck_yaw"]] = 0.0
 
         self.sole = [mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_GEOM, f"{s}_sole") for s in "RL"]
@@ -100,16 +104,18 @@ class MomooEnv(gym.Env):
         if self.task == "walk":
             g, q = self.gait, self.default.copy()
             c = self.cmd_soft                               # soft starts and stops
-            s, w = c[0] / V_MAX, g["turn"] * c[2] / W_MAX
+            s, w = c[0] / V_MAX, c[2] / W_MAX
             mv = float(np.clip((abs(c[0]) / V_MAX + abs(c[2]) / W_MAX) * 2.5, 0, 1))
             ph = self.gait_phase + 2 * np.pi * g["freq"] * (t - self.t)
-            si, sa = (np.tanh(g["hold"] * np.sin(p)) / np.tanh(g["hold"]) for p in (ph, ph + g["phase"]))
-            q[self.idx["L_hip_yaw"]] = g["hip"] * np.clip(s - w, -1, 1) * si
-            q[self.idx["R_hip_yaw"]] = g["hip"] * np.clip(s + w, -1, 1) * si
-            q[self.idx["L_ankle_roll"]] = mv * (g["ankle"] * sa + g["lean"])
-            q[self.idx["R_ankle_roll"]] = mv * (g["ankle"] * sa - g["lean"])
-            q[self.idx["L_shoulder_pitch"]] = 0.35 * s * si
-            q[self.idx["R_shoulder_pitch"]] = -0.35 * s * si
+            k = abs(w) / max(1e-3, abs(s) + abs(w))                # 0 = walking, 1 = turning on the spot
+            si, sa = (np.tanh(g["hold"] * np.sin(p)) / np.tanh(g["hold"]) for p in (ph, ph + g["phase"] + g["shift"] * k))
+            rock = g["ankle"] + (g["pivot"] - g["ankle"]) * k
+            q[self.idx["L_hip_pitch"]] = -(g["hip"] * s - g["turn"] * w) * si + g["off"] * mv
+            q[self.idx["R_hip_pitch"]] = (g["hip"] * s + g["turn"] * w) * si + g["off"] * mv
+            q[self.idx["L_ankle_roll"]] = mv * (rock * sa + g["lean"])
+            q[self.idx["R_ankle_roll"]] = mv * (rock * sa - g["lean"])
+            q[self.idx["L_shoulder_pitch"]] = 0.4 * s * si
+            q[self.idx["R_shoulder_pitch"]] = -0.4 * s * si
             q[self.idx["neck_yaw"]] = -self.head                # the head stays forward while the body swings
             return q
         if self.motion is None:
@@ -172,7 +178,7 @@ class MomooEnv(gym.Env):
         self.delay = int(r.integers(1, 7))                  # 4 - 24 ms
         self.offset = r.normal(0, 0.025, n).clip(-0.06, 0.06)
         self.tilt_bias = r.normal(0, 0.015, 3)
-        for k in ("freq", "hip", "ankle"):
+        for k in ("freq", "hip", "ankle", "pivot"):
             self.gait[k] = GAIT[k] * r.uniform(0.88, 1.12)   # the real robot tunes these itself later
 
     def _sample_cmd(self):
@@ -209,11 +215,30 @@ class MomooEnv(gym.Env):
         mujoco.mj_forward(self.m, self.d)
         for _ in range(15):
             mujoco.mj_step(self.m, self.d)
+        if self.getup:
+            self._lie_down()
         self.steps = 0
         self.last_action = np.zeros(self.nu)
         self.hist = [self._sense()] * HISTORY
-        self.next_push = self.t + self.rng.uniform(1.5, 4.0)
+        self.next_push = self.t + (1e9 if self.getup else self.rng.uniform(1.5, 4.0))
         return self._obs(), {}
+
+    def _lie_down(self):
+        """Dropped on the floor in the position this skill starts from."""
+        q0 = {"getup_front": (1, 0, 1, 0), "getup_back": (1, 0, -1, 0), "roll_left": (1, -1, 0, 0), "roll_right": (1, 1, 0, 0)}[self.getup]
+        want = {"getup_front": (0, -1), "getup_back": (0, 1), "roll_left": (1, -1), "roll_right": (1, 1)}[self.getup]
+        n = 1.0 if self.randomize else 0.0
+        for _ in range(8):
+            self.d.qvel[:] = 0
+            q = np.array(q0) / np.sqrt(2) + self.rng.normal(0, 0.05 * n, 4)
+            self.d.qpos[:3], self.d.qpos[3:7] = (0, 0, 0.08), q / np.linalg.norm(q)
+            self.d.qpos[self.qadr] = self.rng.uniform(-0.3, 0.3, self.nu) * n
+            self.d.ctrl[:] = self.d.qpos[self.qadr]
+            for _ in range(200):
+                mujoco.mj_step(self.m, self.d)
+            if -self._gravity_body()[want[0]] * want[1] > 0.7:
+                break
+        self.target = self.default.copy()
 
     def step(self, action):
         a = np.clip(action, -1, 1)
@@ -265,7 +290,13 @@ class MomooEnv(gym.Env):
         else:
             r += 1.0 * np.exp(-20 * float(np.sum((self.d.qpos[self.qadr] - self.default) ** 2)))
             r -= 0.05 * float(w[0] ** 2 + w[1] ** 2) + 2.0 * float(v[0] ** 2 + v[1] ** 2)
-        terminated = bool(up < 0.6)
+        terminated = bool(up < 0.6) and not self.getup
+        if self.getup:
+            h = float(np.clip(self.d.qpos[2] / self.stand_h, 0, 1))
+            good = self._gravity_body()[0] if self.getup.startswith("roll") else max(up, 0) * h + 0.3 * up
+            late = self.t > self.motion["T"]
+            r = (3.0 if late else 1.0) * good - 0.02 * rate - 0.01 * torque_sq
+            info["up"] = float(good > 0.9)
         if terminated:
             r -= 10.0
         self.last_action = a.astype(float)

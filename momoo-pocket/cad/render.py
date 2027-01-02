@@ -92,8 +92,8 @@ def main():
     which = sys.argv[1:] or ["hero", "exploded"]
     if "hero" in which:
         sc, M = reset(1600, 1000); floor(M)
-        add_robot(M, dict(R_shoulder_pitch=-2.6, neck_yaw=0.1), at=(0, 95, 0), yaw=-0.25)
-        add_robot(M, dict(L_hip_yaw=-0.35, R_hip_yaw=-0.35, L_ankle_roll=0.14, R_ankle_roll=0.14, L_shoulder_pitch=0.4, R_shoulder_pitch=-0.5), at=(20, -20, 0), yaw=0.35)
+        add_robot(M, dict(R_shoulder_pitch=-1.5, neck_yaw=0.1), at=(0, 95, 0), yaw=-0.3)
+        add_robot(M, dict(L_hip_pitch=0.22, R_hip_pitch=-0.22, L_shoulder_pitch=-0.5, R_shoulder_pitch=0.5), at=(20, -20, 0), yaw=0.55)
         add_robot(M, dict(neck_yaw=-0.5), at=(-10, -140, 0), yaw=2.7)
         camera(sc, (560, 30, 190), (0, -22, 82), 50); shot(sc, "momoo_pocket.png")
     if "exploded" in which:
@@ -101,10 +101,10 @@ def main():
         ex = {"04_head": (25, 0, 55), "13_face_ring": (60, 0, 55), "14_pat_button": (25, 0, 85), "05_head_back": (-40, 0, 55), "15_ear_left": (25, 30, 55), "16_ear_right": (25, -30, 55),
               "servo_neck": (0, 0, 32), "12_heart": (55, 0, 0), "02_torso_front": (20, 0, 0), "03_torso_back": (-50, 0, 0), "25_battery_lid": (-32, 0, 0),
               "servo_L_shoulder": (20, 32, 0), "servo_R_shoulder": (20, -32, 0), "10_arm_left": (20, 62, 0), "11_arm_right": (20, -62, 0),
-              "servo_L_hip": (20, 0, -42), "servo_R_hip": (20, 0, -42), "06_leg_left": (20, 22, -62), "07_leg_right": (20, -22, -62),
-              "servo_L_ankle": (-22, 22, -62), "servo_R_ankle": (-22, -22, -62), "08_foot_left": (20, 22, -100), "09_foot_right": (20, -22, -100),
-              "17_sole_left": (20, 22, -116), "18_sole_right": (20, -22, -116), "19_ankle_pin_left": (62, 22, -62), "20_ankle_pin_right": (62, -22, -62),
-              "21_toe_cap_left": (55, 22, -100), "22_toe_cap_right": (55, -22, -100), "23_knee_pad_left": (45, 22, -62), "24_knee_pad_right": (45, -22, -62)}
+              "19_hip_plate_left": (20, 34, -34), "20_hip_plate_right": (20, -34, -34), "servo_L_hip": (20, 66, -62), "servo_R_hip": (20, -66, -62),
+              "21_leg_cap_left": (20, 92, -62), "22_leg_cap_right": (20, -92, -62), "06_leg_left": (20, 22, -62), "07_leg_right": (20, -22, -62),
+              "08_boot_left": (20, 22, -84), "09_boot_right": (20, -22, -84), "servo_L_ankle": (20, 22, -106), "servo_R_ankle": (20, -22, -106),
+              "17_sole_left": (20, 22, -128), "18_sole_right": (20, -22, -128)}
         add_robot(M, explode=ex)
         camera(sc, (620, 330, 190), (0, 0, 60), 50); shot(sc, "exploded.png")
 

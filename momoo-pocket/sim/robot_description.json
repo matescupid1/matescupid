@@ -8,13 +8,13 @@
   "note": "1-cell LiPo: weaker and slower than the 4.8 V datasheet figures"
  },
  "feedback": false,
- "ground": -54.60000000000001,
+ "ground": -62.3,
  "imu": [
   -4.5,
   0,
   4
  ],
- "stand_height": 54.60000000000001,
+ "stand_height": 62.3,
  "bodies": {
   "torso": {
    "parent": null,
@@ -54,38 +54,38 @@
   },
   "L_leg": {
    "parent": "torso",
-   "joint": "L_hip_yaw",
+   "joint": "L_hip_pitch",
    "origin": [
-    -1.0,
-    21.0,
-    -5.0
+    0,
+    16.4,
+    -15.0
    ]
   },
   "L_foot": {
    "parent": "L_leg",
    "joint": "L_ankle_roll",
    "origin": [
-    -1.0,
-    21.0,
-    -35.0
+    0,
+    16.4,
+    -53.3
    ]
   },
   "R_leg": {
    "parent": "torso",
-   "joint": "R_hip_yaw",
+   "joint": "R_hip_pitch",
    "origin": [
-    -1.0,
-    -21.0,
-    -5.0
+    0,
+    -16.4,
+    -15.0
    ]
   },
   "R_foot": {
    "parent": "R_leg",
    "joint": "R_ankle_roll",
    "origin": [
-    -1.0,
-    -21.0,
-    -35.0
+    0,
+    -16.4,
+    -53.3
    ]
   }
  },
@@ -110,8 +110,8 @@
     0
    ],
    "range": [
-    -2.9671,
-    1.0472
+    -1.5708,
+    1.5708
    ]
   },
   {
@@ -122,20 +122,20 @@
     0
    ],
    "range": [
-    -2.9671,
-    1.0472
+    -1.5708,
+    1.5708
    ]
   },
   {
-   "name": "L_hip_yaw",
+   "name": "L_hip_pitch",
    "axis": [
     0,
-    0,
-    1
+    1,
+    0
    ],
    "range": [
-    -0.4887,
-    0.4887
+    -1.5708,
+    1.5708
    ]
   },
   {
@@ -146,20 +146,20 @@
     0
    ],
    "range": [
-    -0.4887,
-    0.4887
+    -0.3142,
+    0.3142
    ]
   },
   {
-   "name": "R_hip_yaw",
+   "name": "R_hip_pitch",
    "axis": [
     0,
-    0,
-    1
+    1,
+    0
    ],
    "range": [
-    -0.4887,
-    0.4887
+    -1.5708,
+    1.5708
    ]
   },
   {
@@ -170,8 +170,8 @@
     0
    ],
    "range": [
-    -0.4887,
-    0.4887
+    -0.3142,
+    0.3142
    ]
   }
  ],
@@ -179,7 +179,7 @@
   {
    "body": "torso",
    "mesh": "meshes/02_torso_front.stl",
-   "mass_g": 41.62,
+   "mass_g": 41.36,
    "colour": "white"
   },
   {
@@ -203,37 +203,37 @@
   {
    "body": "L_leg",
    "mesh": "meshes/06_leg_left.stl",
-   "mass_g": 24.63,
+   "mass_g": 17.4,
    "colour": "white"
   },
   {
    "body": "R_leg",
    "mesh": "meshes/07_leg_right.stl",
-   "mass_g": 24.63,
+   "mass_g": 17.4,
    "colour": "white"
   },
   {
    "body": "L_foot",
-   "mesh": "meshes/08_foot_left.stl",
-   "mass_g": 9.54,
-   "colour": "white"
+   "mesh": "meshes/08_boot_left.stl",
+   "mass_g": 10.83,
+   "colour": "pink"
   },
   {
    "body": "R_foot",
-   "mesh": "meshes/09_foot_right.stl",
-   "mass_g": 9.54,
-   "colour": "white"
+   "mesh": "meshes/09_boot_right.stl",
+   "mass_g": 10.83,
+   "colour": "pink"
   },
   {
    "body": "L_arm",
    "mesh": "meshes/10_arm_left.stl",
-   "mass_g": 8.42,
+   "mass_g": 12.55,
    "colour": "pink"
   },
   {
    "body": "R_arm",
    "mesh": "meshes/11_arm_right.stl",
-   "mass_g": 8.42,
+   "mass_g": 12.55,
    "colour": "pink"
   },
   {
@@ -269,50 +269,38 @@
   {
    "body": "L_foot",
    "mesh": "meshes/17_sole_left.stl",
-   "mass_g": 1.97,
-   "colour": "pink"
+   "mass_g": 6.54,
+   "colour": "white"
   },
   {
    "body": "R_foot",
    "mesh": "meshes/18_sole_right.stl",
-   "mass_g": 1.97,
+   "mass_g": 6.54,
+   "colour": "white"
+  },
+  {
+   "body": "torso",
+   "mesh": "meshes/19_hip_plate_left.stl",
+   "mass_g": 5.62,
+   "colour": "pink"
+  },
+  {
+   "body": "torso",
+   "mesh": "meshes/20_hip_plate_right.stl",
+   "mass_g": 5.62,
    "colour": "pink"
   },
   {
    "body": "L_leg",
-   "mesh": "meshes/19_ankle_pin_left.stl",
-   "mass_g": 0.2,
-   "colour": "pink"
+   "mesh": "meshes/21_leg_cap_left.stl",
+   "mass_g": 0.5,
+   "colour": "white"
   },
   {
    "body": "R_leg",
-   "mesh": "meshes/20_ankle_pin_right.stl",
-   "mass_g": 0.2,
-   "colour": "pink"
-  },
-  {
-   "body": "L_foot",
-   "mesh": "meshes/21_toe_cap_left.stl",
-   "mass_g": 2.6,
-   "colour": "pink"
-  },
-  {
-   "body": "R_foot",
-   "mesh": "meshes/22_toe_cap_right.stl",
-   "mass_g": 2.6,
-   "colour": "pink"
-  },
-  {
-   "body": "L_leg",
-   "mesh": "meshes/23_knee_pad_left.stl",
-   "mass_g": 0.39,
-   "colour": "pink"
-  },
-  {
-   "body": "R_leg",
-   "mesh": "meshes/24_knee_pad_right.stl",
-   "mass_g": 0.39,
-   "colour": "pink"
+   "mesh": "meshes/22_leg_cap_right.stl",
+   "mass_g": 0.5,
+   "colour": "white"
   },
   {
    "body": "torso",
@@ -321,13 +309,13 @@
    "colour": "white"
   },
   {
-   "body": "torso",
+   "body": "L_leg",
    "mesh": "meshes/servo_L_hip.stl",
    "mass_g": 13.6,
    "colour": "servo"
   },
   {
-   "body": "torso",
+   "body": "R_leg",
    "mesh": "meshes/servo_R_hip.stl",
    "mass_g": 13.6,
    "colour": "servo"
@@ -351,16 +339,58 @@
    "colour": "servo"
   },
   {
-   "body": "L_leg",
+   "body": "L_foot",
    "mesh": "meshes/servo_L_ankle.stl",
    "mass_g": 13.6,
    "colour": "servo"
   },
   {
-   "body": "R_leg",
+   "body": "R_foot",
    "mesh": "meshes/servo_R_ankle.stl",
    "mass_g": 13.6,
    "colour": "servo"
+  }
+ ],
+ "collision": [
+  {
+   "body": "torso",
+   "mesh": "meshes/hull_torso.stl"
+  },
+  {
+   "body": "torso",
+   "mesh": "meshes/hull_hip_plates_19.stl"
+  },
+  {
+   "body": "torso",
+   "mesh": "meshes/hull_hip_plates_20.stl"
+  },
+  {
+   "body": "head",
+   "mesh": "meshes/hull_head.stl"
+  },
+  {
+   "body": "L_arm",
+   "mesh": "meshes/hull_L_arm.stl"
+  },
+  {
+   "body": "R_arm",
+   "mesh": "meshes/hull_R_arm.stl"
+  },
+  {
+   "body": "L_leg",
+   "mesh": "meshes/hull_L_leg.stl"
+  },
+  {
+   "body": "R_leg",
+   "mesh": "meshes/hull_R_leg.stl"
+  },
+  {
+   "body": "L_foot",
+   "mesh": "meshes/hull_L_foot.stl"
+  },
+  {
+   "body": "R_foot",
+   "mesh": "meshes/hull_R_foot.stl"
   }
  ],
  "point_masses": [
@@ -398,8 +428,8 @@
    "name": "MPU6050",
    "body": "torso",
    "pos": [
-    -3.7,
-    -0.0,
+    -1.9,
+    18.4,
     3.8
    ],
    "mass_g": 2
@@ -480,31 +510,31 @@
    "body": "L_foot",
    "mesh": "meshes/17_sole_left.stl",
    "center": [
-    3.3000000000000007,
-    24.75,
-    -54.00000000000001
+    2.0,
+    21.5,
+    -61.699999999999996
    ],
    "size": [
-    63.300000000000004,
-    26.5,
+    64.0,
+    38.2,
     1.2
    ],
-   "r": 9.0
+   "r": 10
   },
   {
    "body": "R_foot",
    "mesh": "meshes/18_sole_right.stl",
    "center": [
-    3.3000000000000007,
-    -24.75,
-    -54.00000000000001
+    2.0,
+    -21.5,
+    -61.699999999999996
    ],
    "size": [
-    63.300000000000004,
-    26.5,
+    64.0,
+    38.2,
     1.2
    ],
-   "r": 9.0
+   "r": 10
   }
  ]
 }

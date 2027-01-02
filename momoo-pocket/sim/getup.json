@@ -1,0 +1,506 @@
+{
+"getup_front": [
+[
+0,
+{}
+],
+[
+0.4,
+{}
+],
+[
+0.603,
+{
+"L_shoulder_pitch": -1.5,
+"R_shoulder_pitch": -1.5,
+"L_hip_pitch": -0.42,
+"R_hip_pitch": -0.42
+}
+],
+[
+0.671,
+{
+"L_shoulder_pitch": -1.5,
+"R_shoulder_pitch": -1.5,
+"L_hip_pitch": -0.42,
+"R_hip_pitch": -0.42
+}
+],
+[
+0.779,
+{
+"L_shoulder_pitch": 0.025,
+"R_shoulder_pitch": 0.025,
+"L_hip_pitch": 0.236,
+"R_hip_pitch": 0.236
+}
+],
+[
+0.815,
+{
+"L_shoulder_pitch": 0.025,
+"R_shoulder_pitch": 0.025,
+"L_hip_pitch": 0.236,
+"R_hip_pitch": 0.236
+}
+],
+[
+0.968,
+{
+"L_shoulder_pitch": 1.028,
+"R_shoulder_pitch": 1.028,
+"L_hip_pitch": -0.349,
+"R_hip_pitch": -0.349
+}
+],
+[
+1.018,
+{
+"L_shoulder_pitch": 1.028,
+"R_shoulder_pitch": 1.028,
+"L_hip_pitch": -0.349,
+"R_hip_pitch": -0.349
+}
+],
+[
+1.123,
+{
+"L_shoulder_pitch": 0.092,
+"R_shoulder_pitch": 0.092,
+"L_hip_pitch": 0.094,
+"R_hip_pitch": 0.094
+}
+],
+[
+1.158,
+{
+"L_shoulder_pitch": 0.092,
+"R_shoulder_pitch": 0.092,
+"L_hip_pitch": 0.094,
+"R_hip_pitch": 0.094
+}
+],
+[
+1.606,
+{
+"L_shoulder_pitch": -1.5,
+"R_shoulder_pitch": -1.5,
+"L_hip_pitch": 1.259,
+"R_hip_pitch": 1.259
+}
+],
+[
+1.755,
+{
+"L_shoulder_pitch": -1.5,
+"R_shoulder_pitch": -1.5,
+"L_hip_pitch": 1.259,
+"R_hip_pitch": 1.259
+}
+],
+[
+2.128,
+{
+"L_shoulder_pitch": -1.5,
+"R_shoulder_pitch": -1.5,
+"L_hip_pitch": -1.14,
+"R_hip_pitch": -1.14
+}
+],
+[
+2.253,
+{
+"L_shoulder_pitch": -1.5,
+"R_shoulder_pitch": -1.5,
+"L_hip_pitch": -1.14,
+"R_hip_pitch": -1.14
+}
+],
+[
+2.628,
+{}
+],
+[
+2.753,
+{}
+]
+],
+"getup_back": [
+[
+0,
+{}
+],
+[
+0.4,
+{}
+],
+[
+0.821,
+{
+"L_shoulder_pitch": 1.186,
+"R_shoulder_pitch": 1.186,
+"L_hip_pitch": -0.604,
+"R_hip_pitch": -0.604
+}
+],
+[
+0.961,
+{
+"L_shoulder_pitch": 1.186,
+"R_shoulder_pitch": 1.186,
+"L_hip_pitch": -0.604,
+"R_hip_pitch": -0.604
+}
+],
+[
+1.06,
+{
+"L_shoulder_pitch": 1.439,
+"R_shoulder_pitch": 1.439,
+"L_hip_pitch": -0.748,
+"R_hip_pitch": -0.748
+}
+],
+[
+1.093,
+{
+"L_shoulder_pitch": 1.439,
+"R_shoulder_pitch": 1.439,
+"L_hip_pitch": -0.748,
+"R_hip_pitch": -0.748
+}
+],
+[
+1.39,
+{
+"L_shoulder_pitch": 1.5,
+"R_shoulder_pitch": 1.5,
+"L_hip_pitch": 1.192,
+"R_hip_pitch": 1.192
+}
+],
+[
+1.489,
+{
+"L_shoulder_pitch": 1.5,
+"R_shoulder_pitch": 1.5,
+"L_hip_pitch": 1.192,
+"R_hip_pitch": 1.192
+}
+],
+[
+1.991,
+{
+"L_shoulder_pitch": 1.383,
+"R_shoulder_pitch": 1.383,
+"L_hip_pitch": 0.259,
+"R_hip_pitch": 0.259
+}
+],
+[
+2.158,
+{
+"L_shoulder_pitch": 1.383,
+"R_shoulder_pitch": 1.383,
+"L_hip_pitch": 0.259,
+"R_hip_pitch": 0.259
+}
+],
+[
+2.439,
+{
+"L_shoulder_pitch": -0.116,
+"R_shoulder_pitch": -0.116,
+"L_hip_pitch": -0.137,
+"R_hip_pitch": -0.137
+}
+],
+[
+2.533,
+{
+"L_shoulder_pitch": -0.116,
+"R_shoulder_pitch": -0.116,
+"L_hip_pitch": -0.137,
+"R_hip_pitch": -0.137
+}
+],
+[
+2.98,
+{
+"L_shoulder_pitch": 0.87,
+"R_shoulder_pitch": 0.87,
+"L_hip_pitch": -0.563,
+"R_hip_pitch": -0.563
+}
+],
+[
+3.129,
+{
+"L_shoulder_pitch": 0.87,
+"R_shoulder_pitch": 0.87,
+"L_hip_pitch": -0.563,
+"R_hip_pitch": -0.563
+}
+],
+[
+3.504,
+{}
+],
+[
+3.629,
+{}
+]
+],
+"roll_left": [
+[
+0,
+{}
+],
+[
+0.4,
+{}
+],
+[
+0.49,
+{
+"L_shoulder_pitch": 1.047,
+"R_shoulder_pitch": 0.021,
+"L_hip_pitch": -0.365,
+"R_hip_pitch": -1.354
+}
+],
+[
+0.52,
+{
+"L_shoulder_pitch": 1.047,
+"R_shoulder_pitch": 0.021,
+"L_hip_pitch": -0.365,
+"R_hip_pitch": -1.354
+}
+],
+[
+0.61,
+{
+"L_shoulder_pitch": -0.452,
+"R_shoulder_pitch": 1.424,
+"L_hip_pitch": 1.459,
+"R_hip_pitch": -0.962
+}
+],
+[
+0.64,
+{
+"L_shoulder_pitch": -0.452,
+"R_shoulder_pitch": 1.424,
+"L_hip_pitch": 1.459,
+"R_hip_pitch": -0.962
+}
+],
+[
+0.73,
+{
+"L_shoulder_pitch": 0.266,
+"R_shoulder_pitch": 0.22,
+"L_hip_pitch": -1.36,
+"R_hip_pitch": 1.373
+}
+],
+[
+0.76,
+{
+"L_shoulder_pitch": 0.266,
+"R_shoulder_pitch": 0.22,
+"L_hip_pitch": -1.36,
+"R_hip_pitch": 1.373
+}
+],
+[
+0.85,
+{
+"L_shoulder_pitch": 1.5,
+"R_shoulder_pitch": 0.649,
+"L_hip_pitch": 1.389,
+"R_hip_pitch": 0.056
+}
+],
+[
+0.88,
+{
+"L_shoulder_pitch": 1.5,
+"R_shoulder_pitch": 0.649,
+"L_hip_pitch": 1.389,
+"R_hip_pitch": 0.056
+}
+],
+[
+0.97,
+{
+"L_shoulder_pitch": 1.079,
+"R_shoulder_pitch": -1.22,
+"L_hip_pitch": 1.5,
+"R_hip_pitch": 1.467
+}
+],
+[
+1.0,
+{
+"L_shoulder_pitch": 1.079,
+"R_shoulder_pitch": -1.22,
+"L_hip_pitch": 1.5,
+"R_hip_pitch": 1.467
+}
+],
+[
+1.09,
+{
+"L_shoulder_pitch": 1.441,
+"R_shoulder_pitch": -1.227,
+"L_hip_pitch": -1.129,
+"R_hip_pitch": -0.468
+}
+],
+[
+1.12,
+{
+"L_shoulder_pitch": 1.441,
+"R_shoulder_pitch": -1.227,
+"L_hip_pitch": -1.129,
+"R_hip_pitch": -0.468
+}
+],
+[
+1.495,
+{}
+],
+[
+1.62,
+{}
+]
+],
+"roll_right": [
+[
+0,
+{}
+],
+[
+0.4,
+{}
+],
+[
+0.49,
+{
+"R_shoulder_pitch": 1.047,
+"L_shoulder_pitch": 0.021,
+"R_hip_pitch": -0.365,
+"L_hip_pitch": -1.354
+}
+],
+[
+0.52,
+{
+"R_shoulder_pitch": 1.047,
+"L_shoulder_pitch": 0.021,
+"R_hip_pitch": -0.365,
+"L_hip_pitch": -1.354
+}
+],
+[
+0.61,
+{
+"R_shoulder_pitch": -0.452,
+"L_shoulder_pitch": 1.424,
+"R_hip_pitch": 1.459,
+"L_hip_pitch": -0.962
+}
+],
+[
+0.64,
+{
+"R_shoulder_pitch": -0.452,
+"L_shoulder_pitch": 1.424,
+"R_hip_pitch": 1.459,
+"L_hip_pitch": -0.962
+}
+],
+[
+0.73,
+{
+"R_shoulder_pitch": 0.266,
+"L_shoulder_pitch": 0.22,
+"R_hip_pitch": -1.36,
+"L_hip_pitch": 1.373
+}
+],
+[
+0.76,
+{
+"R_shoulder_pitch": 0.266,
+"L_shoulder_pitch": 0.22,
+"R_hip_pitch": -1.36,
+"L_hip_pitch": 1.373
+}
+],
+[
+0.85,
+{
+"R_shoulder_pitch": 1.5,
+"L_shoulder_pitch": 0.649,
+"R_hip_pitch": 1.389,
+"L_hip_pitch": 0.056
+}
+],
+[
+0.88,
+{
+"R_shoulder_pitch": 1.5,
+"L_shoulder_pitch": 0.649,
+"R_hip_pitch": 1.389,
+"L_hip_pitch": 0.056
+}
+],
+[
+0.97,
+{
+"R_shoulder_pitch": 1.079,
+"L_shoulder_pitch": -1.22,
+"R_hip_pitch": 1.5,
+"L_hip_pitch": 1.467
+}
+],
+[
+1.0,
+{
+"R_shoulder_pitch": 1.079,
+"L_shoulder_pitch": -1.22,
+"R_hip_pitch": 1.5,
+"L_hip_pitch": 1.467
+}
+],
+[
+1.09,
+{
+"R_shoulder_pitch": 1.441,
+"L_shoulder_pitch": -1.227,
+"R_hip_pitch": -1.129,
+"L_hip_pitch": -0.468
+}
+],
+[
+1.12,
+{
+"R_shoulder_pitch": 1.441,
+"L_shoulder_pitch": -1.227,
+"R_hip_pitch": -1.129,
+"L_hip_pitch": -0.468
+}
+],
+[
+1.495,
+{}
+],
+[
+1.62,
+{}
+]
+]
+}
