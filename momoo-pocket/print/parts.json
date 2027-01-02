@@ -93,9 +93,9 @@
  {
   "name": "08_boot_left",
   "colour": "pink",
-  "grams": 10.8,
+  "grams": 13.2,
   "size": [
-   64.0,
+   80.0,
    38.2,
    14.8
   ],
@@ -106,9 +106,9 @@
  {
   "name": "09_boot_right",
   "colour": "pink",
-  "grams": 10.8,
+  "grams": 13.2,
   "size": [
-   64.0,
+   80.0,
    38.2,
    14.8
   ],
@@ -119,10 +119,10 @@
  {
   "name": "10_arm_left",
   "colour": "pink",
-  "grams": 12.5,
+  "grams": 12.3,
   "size": [
    21.0,
-   74.5,
+   64.5,
    10.0
   ],
   "solids": 1,
@@ -132,10 +132,10 @@
  {
   "name": "11_arm_right",
   "colour": "pink",
-  "grams": 12.5,
+  "grams": 12.3,
   "size": [
    21.0,
-   74.5,
+   64.5,
    10.0
   ],
   "solids": 1,
@@ -210,9 +210,9 @@
  {
   "name": "17_sole_left",
   "colour": "white",
-  "grams": 6.5,
+  "grams": 8.3,
   "size": [
-   64.0,
+   80.0,
    38.2,
    2.6
   ],
@@ -223,9 +223,9 @@
  {
   "name": "18_sole_right",
   "colour": "white",
-  "grams": 6.5,
+  "grams": 8.3,
   "size": [
-   64.0,
+   80.0,
    38.2,
    2.6
   ],

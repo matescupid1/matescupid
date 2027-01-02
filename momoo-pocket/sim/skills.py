@@ -62,12 +62,9 @@ MOTIONS = {
 
 # Getting up after a fall (movements found by search in the simulator, then practised like every other skill).
 GETUPS = {"getup_front": "get up from the face", "getup_back": "get up from the back",
-          "roll_left": "roll from the left side onto the front", "roll_right": "roll from the right side onto the front",
-          "getup_front2": "get up from the face, second way", "getup_back2": "get up from the back, second way"}
+          "roll_left": "roll from the left side onto the front", "roll_right": "roll from the right side onto the front"}
 for _n, _k in json.load(open(os.path.join(HERE, "getup.json"))).items():
-    MOTIONS[_n] = dict(desc=GETUPS[_n], loop=False, keys=[(t, p) for t, p in _k])
-for _n in ("getup_front2", "getup_back2"):       # learned separately: where one way fails, the other often works
-    MOTIONS[_n] = dict(MOTIONS[_n[:-1]], desc=GETUPS[_n])
+    MOTIONS[_n] = dict(desc=GETUPS[_n], loop=False, interp="linear", keys=[(t, p) for t, p in _k])
 
 
 def load_custom():

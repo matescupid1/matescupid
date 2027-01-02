@@ -9,7 +9,7 @@ import numpy as np
 import momoo_env as E
 from watch import load, newest
 
-NAMES = ("getup_front", "getup_back", "roll_left", "roll_right", "getup_front2", "getup_back2")
+NAMES = ("getup_front", "getup_back", "roll_left", "roll_right")
 
 
 def take_over(env, src):
@@ -54,8 +54,6 @@ def main():
                 up = True
                 break
             s = ("getup_front" if x < 0 else "getup_back") if abs(x) >= abs(y) else ("roll_left" if y < 0 else "roll_right")
-            if tries % 2 and s + "2" in pol:
-                s += "2"                                         # what failed once often fails again: switch to the other way
             take_over(envs[s], base)
             run(envs[s], pol[s], int((envs[s].motion["T"] + 1.2) / E.CONTROL_DT))
             log.setdefault(s, []).append(-base._gravity_body()[2] > 0.9 if s.startswith("getup") else base._gravity_body()[0] > 0.7)

@@ -215,25 +215,25 @@
   {
    "body": "L_foot",
    "mesh": "meshes/08_boot_left.stl",
-   "mass_g": 10.83,
+   "mass_g": 13.19,
    "colour": "pink"
   },
   {
    "body": "R_foot",
    "mesh": "meshes/09_boot_right.stl",
-   "mass_g": 10.83,
+   "mass_g": 13.19,
    "colour": "pink"
   },
   {
    "body": "L_arm",
    "mesh": "meshes/10_arm_left.stl",
-   "mass_g": 12.55,
+   "mass_g": 12.31,
    "colour": "pink"
   },
   {
    "body": "R_arm",
    "mesh": "meshes/11_arm_right.stl",
-   "mass_g": 12.55,
+   "mass_g": 12.31,
    "colour": "pink"
   },
   {
@@ -269,13 +269,13 @@
   {
    "body": "L_foot",
    "mesh": "meshes/17_sole_left.stl",
-   "mass_g": 6.54,
+   "mass_g": 8.26,
    "colour": "white"
   },
   {
    "body": "R_foot",
    "mesh": "meshes/18_sole_right.stl",
-   "mass_g": 6.54,
+   "mass_g": 8.26,
    "colour": "white"
   },
   {
@@ -515,7 +515,7 @@
     -61.699999999999996
    ],
    "size": [
-    64.0,
+    80.0,
     38.2,
     1.2
    ],
@@ -530,7 +530,7 @@
     -61.699999999999996
    ],
    "size": [
-    64.0,
+    80.0,
     38.2,
     1.2
    ],

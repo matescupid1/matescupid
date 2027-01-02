@@ -94,8 +94,8 @@ def train_skill(skill, steps, envs, retrain, single=False):
         print(f"\n=== {skill}: continuing from {init}")
     else:
         up = skill in GETUPS or skill == "walk"   # the hard skills need many more, smaller learning steps
-        model = PPO("MlpPolicy", venv, n_steps=256 if up else 512, batch_size=512 if up else 4096, n_epochs=8 if up else 4, learning_rate=3e-4,
-                    gamma=0.99, gae_lambda=0.95, clip_range=0.2, ent_coef=0.0, max_grad_norm=1.0, target_kl=0.03 if up else None,
+        model = PPO("MlpPolicy", venv, n_steps=(1024 if skill in GETUPS else 256) if up else 512, batch_size=(2048 if skill in GETUPS else 512) if up else 4096, n_epochs=8 if up else 4, learning_rate=3e-4,
+                    gamma=0.995 if skill in GETUPS else 0.99, gae_lambda=0.95, clip_range=0.2, ent_coef=0.004 if skill in GETUPS else 0.0, max_grad_norm=1.0, target_kl=0.03 if up else None,
                     policy_kwargs=dict(net_arch=dict(pi=[64, 64], vf=[128, 128]),
                                        activation_fn=torch.nn.Tanh, log_std_init=-1.2),
                     tensorboard_log="runs", device="cpu", verbose=0)

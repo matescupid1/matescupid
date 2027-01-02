@@ -212,7 +212,7 @@ class MomooEnv(gym.Env):
         self._randomize()
         self.cmd = np.zeros(3)
         self.t = 0.0
-        if self.motion and self.randomize:
+        if self.motion and self.randomize and not self.getup:          # getting up always starts at the beginning
             self.t = float(self.rng.uniform(0, self.motion["T"])) if self.travel or self.rng.random() < 0.3 else 0.0
         self.gait_phase = float(self.rng.uniform(0, 2 * np.pi)) if self.randomize else 0.0
         self.cmd = self._sample_cmd()

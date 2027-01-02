@@ -45,9 +45,9 @@ ROOF_Z = ANK_Z + 8.4     # top of the boot
 SOLE_Z = ANK_Z - 6.4     # the sole plate starts here
 SOLE_T = 2.6
 GROUND = SOLE_Z - SOLE_T
-BOOT_X0, BOOT_X1, BOOT_IN, BOOT_OUT = -30.0, 34.0, 14.0, 24.2
+BOOT_X0, BOOT_X1, BOOT_IN, BOOT_OUT = -38.0, 42.0, 14.0, 24.2     # long boots: it stands up over them after a fall
 ANK_X = -1.0             # where the leg's shin plate meets the ankle servo
-ARM_L = 64.0
+ARM_L = 54.0             # not longer: pushing up with longer arms tips it onto its head instead of its feet
 HEAD_X, HEAD_Y, HEAD_Z = 42.0, 54.0, 50.0
 HEAD_CX, HEAD_SPLIT = 1.0, -13.0
 DENSITY, FILL = 1.24, 0.88      # PLA, average fill of 4 walls + 25 % infill
@@ -349,9 +349,9 @@ def make_ear(s):
 
 # =============================================================== ARM / LEG / FOOT
 def make_arm(s=1):
-    """Longer than before: the hands push Momoo up again after a fall."""
-    y0, tip = T_Y / 2 + GAP, ARM_L - 8.5
-    sk = cq.Sketch().arc((0, 0), 10.5, 0.0, 360.0).arc((0, -tip), 8.5, 0.0, 360.0).hull()
+    """The hands push Momoo up again after a fall: broad, flat ends, so that it tips onto its feet."""
+    y0, q = T_Y / 2 + GAP, 10.5 - 4.0
+    sk = (cq.Sketch().arc((0, 0), 10.5, 0.0, 360.0).arc((-q, -ARM_L + 4.0), 4.0, 0.0, 360.0).arc((q, -ARM_L + 4.0), 4.0, 0.0, 360.0).hull())
     a = cq.Workplane("XZ", origin=(SHO_X, y0, SHO_Z)).placeSketch(sk).extrude(-10.0)
     a = a.faces(">Y").edges().chamfer(1.8)
     a = a.cut(box(-20, 20, y0 + 9.2, y0 + 11, SHO_Z - 31.5, SHO_Z - 30.5))                # elbow line
@@ -447,11 +447,11 @@ def make_boot(s=1):
     for x, y in BOOT_SCREWS:
         b = b.union(cyl(2.8, 9, (x, y, SOLE_Z), (0, 0, 1)).intersect(boot_shape(SOLE_Z, ROOF_Z - 1)))
         b = b.cut(cyl(0.8, 7, (x, y, SOLE_Z - 0.5), (0, 0, 1)))
-    b = b.cut(cyl(2.7, 30, (BOOT_X0 - 5, LEG_C, ANK_Z), (1, 0, 0)))
+    b = b.cut(cyl(2.7, BOOT_X0 * -1, (BOOT_X0 - 5, LEG_C, ANK_Z), (1, 0, 0)))
     return b if s > 0 else mirror_y(b)
 
 
-BOOT_SCREWS = [(-22.5, LEG_C - 7.5), (-22.5, LEG_C + 17.0), (26.0, LEG_C - 9.2), (3.0, LEG_C + 19.6)]
+BOOT_SCREWS = [(-30.5, LEG_C - 7.5), (-30.5, LEG_C + 17.0), (34.0, LEG_C - 9.2), (3.0, LEG_C + 19.6)]
 
 
 def make_sole(s=1):
