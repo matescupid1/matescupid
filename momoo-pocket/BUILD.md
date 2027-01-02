@@ -26,7 +26,7 @@ Work in this order. Each step ends with a check; do not go on until it passes.
 
 ## 1. Print
 
-Bambu A1, PLA, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % infill. About 132 g white and 61 g pink.
+Bambu A1, PLA, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % infill. About 135 g white and 66 g pink.
 Parts from before the leg redesign do not fit any more: print all of them fresh.
 
 1. Print `print/stl/01_fit_test_PRINT_FIRST.stl` (white). A servo must slide into the frame, and a

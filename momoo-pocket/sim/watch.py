@@ -58,8 +58,8 @@ def main():
         c = state["cmd"]
         if k == 265: c[0] = min(c[0] + 0.02, 0.06)
         elif k == 264: c[0] = max(c[0] - 0.02, -0.048)
-        elif k == 263: c[2] = min(c[2] + 0.15, 0.4)
-        elif k == 262: c[2] = max(c[2] - 0.15, -0.4)
+        elif k == 263: c[2] = min(c[2] + 0.15, 0.3)
+        elif k == 262: c[2] = max(c[2] - 0.15, -0.3)
         elif k == 83: c[:] = 0
         elif k == 82: state["reset"] = True
 

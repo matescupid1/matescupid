@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CONTROL_DT = 0.02            # 50 Hz, the servo frame rate
 HISTORY = 3
 SOFT = 0.05                 # how fast the rhythm follows a new command (share per step)
-V_MAX, W_MAX = 0.06, 0.4     # command that means "full speed" (m/s, rad/s)
+V_MAX, W_MAX = 0.06, 0.3     # command that means "full speed" (m/s, rad/s)
 LOWPASS = 0.5                # servo targets are smoothed by this much every step
 # walking rhythm: frequency (Hz), leg swing, ankle rock (rad), outward ankle lean (rad), ankle phase (rad),
 # hold (how long it stays leaned over one foot), turn (leg swing for turning), off (legs a little forward or back),
