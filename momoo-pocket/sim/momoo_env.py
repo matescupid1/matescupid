@@ -284,7 +284,7 @@ class MomooEnv(gym.Env):
             e = ((self.v_avg[0] - self.cmd[0]) / V_MAX) ** 2 + (self.v_avg[1] / V_MAX) ** 2 * 0.5
             r += 1.5 * np.exp(-e / 0.3) + 1.0 * np.exp(-((self.w_avg - self.cmd[2]) / W_MAX) ** 2 / 0.06)
             if abs(self.cmd[0]) > 1e-6:          # share of the asked speed and turn that it really reaches
-                r += 2.0 * np.clip(self.v_avg[0] / self.cmd[0], -0.5, 1)
+                r += 4.5 * np.clip(self.v_avg[0] / self.cmd[0], -0.5, 1)
             if abs(self.cmd[2]) > 1e-6:
                 r += 2.0 * np.clip(self.w_avg / self.cmd[2], -0.5, 1)
             r -= 0.05 * float(w[0] ** 2 + w[1] ** 2) + 0.03 * float((w[2] - self.cmd[2]) ** 2)      # glide, do not wobble

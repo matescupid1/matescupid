@@ -8,7 +8,7 @@ Seven MG90S servos, one XIAO ESP32S3 Sense, no Raspberry Pi.
 
 > **Status:** all 16 skills are trained and packed into the firmware, and it compiles. In the simulator, with uneven servos:
 > dropped 120 times in random positions it stood up again 120 times, 106 of them at the first try. With random pushes it fell
-> in 1 of 50 walks (15 s each) and in none of the tricks. It walks at about 2.7 cm/s and turns in small curves of about 9 degrees a second.
+> in 1 of 50 walks (15 s each) and in none of the tricks. It walks at about 3 cm/s and turns in small curves of about 10 degrees a second.
 > **Nothing has been printed, wired or run on a real robot yet**, so expect some tuning.
 
 **Building it? Follow [BUILD.md](BUILD.md).** The firmware in `firmware/MomooPocket` already contains
