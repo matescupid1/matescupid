@@ -1,5 +1,5 @@
 """Drop Momoo in random positions and let it get up the way the robot's firmware does: look which side
-is up, play that skill, try again if needed (up to 10 times), then stand for 3 seconds.
+is up, play that skill, try again if needed (up to 30 times), then stand for 3 seconds.
     python test_getup.py [tries] [first seed]"""
 import sys
 
@@ -45,7 +45,7 @@ def main():
         for _ in range(400):
             mujoco.mj_step(base.m, base.d)
         tries, up = 0, False
-        while tries < 10:
+        while tries < 30:
             base.d.ctrl[:] = base.default + base.offset          # like the firmware: first straighten all joints
             for _ in range(int(0.8 / base.m.opt.timestep)):
                 mujoco.mj_step(base.m, base.d)
@@ -67,7 +67,7 @@ def main():
             up = -base._gravity_body()[2] > 0.9
         used.append(tries if up else 99)
     u = np.array(used)
-    print(f"dropped {n} times: stood up again {np.sum(u < 99)}, with {', '.join(f'{np.sum(u == i)}x {i} tries' for i in range(0, 11) if np.sum(u == i))}; gave up {np.sum(u == 99)}")
+    print(f"dropped {n} times: stood up again {np.sum(u < 99)}, with {', '.join(f'{np.sum(u == i)}x {i} tries' for i in range(0, 31) if np.sum(u == i))}; gave up {np.sum(u == 99)}")
     for s, v in sorted(log.items()):
         print(f"   {s:12s} worked {np.sum(v)} of {len(v)}")
 

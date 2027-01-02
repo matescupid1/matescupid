@@ -422,9 +422,15 @@ bool lyingStill(unsigned long ms) {            // false = held in somebody's han
   }
   return true;
 }
+const int GETUP_TRIES = 30;                    // it keeps trying, but something that holds it down must not cook the motors
 bool getUp() {
   if (cfg.stayDown || !cfg.calibrated || !servosOn || !imuOK) return false;
-  for (int tries = 0; tries < 10 && fallen && !wantServos; tries++) {
+  for (int tries = 0; tries < GETUP_TRIES && fallen && !wantServos && !cfg.stayDown; tries++) {
+    if (tries && tries % 5 == 0) {                                     // rest, so that the motors can cool down
+      { Lock l; for (int k = 0; k < NJ; k++) servoLive[k] = false; }
+      setMood(M_SLEEPY, "phew...", 20000); service(20000);
+      if (cfg.stayDown || wantServos) return false;
+    }
     int calm = 0;
     while (calm < 12 && fallen && !lyingStill(700)) calm++;
     if (!fallen) return true;
